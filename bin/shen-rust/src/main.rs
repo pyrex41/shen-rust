@@ -101,7 +101,18 @@ fn main() -> ExitCode {
         let handle = std::thread::Builder::new()
             .name("launcher".to_string())
             .stack_size(1024 * 1024 * 1024)
-            .spawn(move || run_launcher(&args))
+            .spawn(move || {
+                let code = run_launcher(&args);
+                // Timing aid (kernel deref-hoist trials): skip the TLS heap
+                // teardown at thread exit, which can dominate wall and CPU.
+                if std::env::var_os("KH_FAST_EXIT").is_some() {
+                    use std::io::Write;
+                    let _ = std::io::stdout().flush();
+                    let _ = std::io::stderr().flush();
+                    std::process::exit(if code == ExitCode::SUCCESS { 0 } else { 1 });
+                }
+                code
+            })
             .expect("spawn launcher thread");
         return handle.join().unwrap_or(ExitCode::from(2));
     }
