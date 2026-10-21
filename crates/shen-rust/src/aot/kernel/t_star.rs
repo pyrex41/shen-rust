@@ -4358,134 +4358,188 @@ pub fn aot_shen_x2e_by_x2d_hypothesis(interp: &mut Interp, args: &[Value]) -> Sh
         )));
     }
     #[allow(unused_mut)]
-    let mut v_V5248 = args[0].clone();
+    let mut v_V5261 = args[0].clone();
     #[allow(unused_mut)]
-    let mut v_V5249 = args[1].clone();
+    let mut v_V5262 = args[1].clone();
     #[allow(unused_mut)]
-    let mut v_V5250 = args[2].clone();
+    let mut v_V5263 = args[2].clone();
     #[allow(unused_mut)]
-    let mut v_V5251 = args[3].clone();
+    let mut v_V5264 = args[3].clone();
     #[allow(unused_mut)]
-    let mut v_V5252 = args[4].clone();
+    let mut v_V5265 = args[4].clone();
     #[allow(unused_mut)]
-    let mut v_V5253 = args[5].clone();
+    let mut v_V5266 = args[5].clone();
     #[allow(unused_mut)]
-    let mut v_V5254 = args[6].clone();
+    let mut v_V5267 = args[6].clone();
+    #[allow(clippy::never_loop)]
+    loop {
+        break Ok({
+            let __t2032 = {
+                let __t2030 = v_V5261.clone();
+                let __t2031 = v_V5264.clone();
+                rt::apply_direct(interp, "shen.deref", &[__t2030, __t2031])?
+            };
+            let __t2033 = v_V5262.clone();
+            let __t2034 = v_V5263.clone();
+            let __t2035 = v_V5264.clone();
+            let __t2036 = v_V5265.clone();
+            let __t2037 = v_V5266.clone();
+            let __t2038 = v_V5267.clone();
+            aot_shen_x2e_by_x2d_hypothesis_x2d_h(
+                interp,
+                &[
+                    __t2032, __t2033, __t2034, __t2035, __t2036, __t2037, __t2038,
+                ],
+            )?
+        });
+    }
+}
+
+fn install_shen_x2e_by_x2d_hypothesis(interp: &mut Interp) {
+    interp.register_native("shen.by-hypothesis", 7, aot_shen_x2e_by_x2d_hypothesis);
+    interp.register_aot_direct("shen.by-hypothesis", aot_shen_x2e_by_x2d_hypothesis);
+}
+
+/// AOT-compiled from KL `(defun shen.by-hypothesis-h ...)`
+pub fn aot_shen_x2e_by_x2d_hypothesis_x2d_h(
+    interp: &mut Interp,
+    args: &[Value],
+) -> ShenResult<Value> {
+    if args.len() != 7 {
+        return Err(ShenError::new(format!(
+            "shen.by-hypothesis-h: expected 7 args, got {}",
+            args.len()
+        )));
+    }
+    #[allow(unused_mut)]
+    let mut v_V5268 = args[0].clone();
+    #[allow(unused_mut)]
+    let mut v_V5269 = args[1].clone();
+    #[allow(unused_mut)]
+    let mut v_V5270 = args[2].clone();
+    #[allow(unused_mut)]
+    let mut v_V5271 = args[3].clone();
+    #[allow(unused_mut)]
+    let mut v_V5272 = args[4].clone();
+    #[allow(unused_mut)]
+    let mut v_V5273 = args[5].clone();
+    #[allow(unused_mut)]
+    let mut v_V5274 = args[6].clone();
     #[allow(clippy::never_loop)]
     loop {
         {
-            let v_W5255 = {
-                let __t2075 = {
-                    let __t2030 = v_V5252.clone();
-                    rt::apply_direct(interp, "shen.unlocked?", &[__t2030])?
+            let v_W5275 = {
+                let __t2082 = {
+                    let __t2039 = v_V5272.clone();
+                    rt::apply_direct(interp, "shen.unlocked?", &[__t2039])?
                 };
-                if rt::is_truthy(interp, &__t2075)? {
+                if rt::is_truthy(interp, &__t2082)? {
                     {
-                        let v_W5256 = {
-                            let __t2031 = v_V5250.clone();
-                            let __t2032 = v_V5251.clone();
-                            rt::apply_direct(interp, "shen.lazyderef", &[__t2031, __t2032])?
+                        let v_W5276 = {
+                            let __t2040 = v_V5270.clone();
+                            let __t2041 = v_V5271.clone();
+                            rt::apply_direct(interp, "shen.lazyderef", &[__t2040, __t2041])?
                         };
                         {
-                            let __t2074 = {
-                                let __t2033 = v_W5256.clone();
-                                rt::is_cons(&__t2033)
+                            let __t2081 = {
+                                let __t2042 = v_W5276.clone();
+                                rt::is_cons(&__t2042)
                             };
-                            if rt::is_truthy(interp, &__t2074)? {
+                            if rt::is_truthy(interp, &__t2081)? {
                                 {
-                                    let v_W5257 = {
-                                        let __t2035 = {
-                                            let __t2034 = v_W5256.clone();
-                                            rt::hd(&__t2034)?
+                                    let v_W5277 = {
+                                        let __t2044 = {
+                                            let __t2043 = v_W5276.clone();
+                                            rt::hd(&__t2043)?
                                         };
-                                        let __t2036 = v_V5251.clone();
+                                        let __t2045 = v_V5271.clone();
                                         rt::apply_direct(
                                             interp,
                                             "shen.lazyderef",
-                                            &[__t2035, __t2036],
+                                            &[__t2044, __t2045],
                                         )?
                                     };
                                     {
-                                        let __t2073 = {
-                                            let __t2037 = v_W5257.clone();
-                                            rt::is_cons(&__t2037)
+                                        let __t2080 = {
+                                            let __t2046 = v_W5277.clone();
+                                            rt::is_cons(&__t2046)
                                         };
-                                        if rt::is_truthy(interp, &__t2073)? {
+                                        if rt::is_truthy(interp, &__t2080)? {
                                             {
-                                                let v_W5258 = {
-                                                    let __t2038 = v_W5257.clone();
-                                                    rt::hd(&__t2038)?
+                                                let v_W5278 = {
+                                                    let __t2047 = v_W5277.clone();
+                                                    rt::hd(&__t2047)?
                                                 };
                                                 {
-                                                    let v_W5259 = {
-                                                        let __t2040 = {
-                                                            let __t2039 = v_W5257.clone();
-                                                            rt::tl(&__t2039)?
+                                                    let v_W5279 = {
+                                                        let __t2049 = {
+                                                            let __t2048 = v_W5277.clone();
+                                                            rt::tl(&__t2048)?
                                                         };
-                                                        let __t2041 = v_V5251.clone();
+                                                        let __t2050 = v_V5271.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.lazyderef",
-                                                            &[__t2040, __t2041],
+                                                            &[__t2049, __t2050],
                                                         )?
                                                     };
                                                     {
-                                                        let __t2072 = {
-                                                            let __t2042 = v_W5259.clone();
-                                                            rt::is_cons(&__t2042)
+                                                        let __t2079 = {
+                                                            let __t2051 = v_W5279.clone();
+                                                            rt::is_cons(&__t2051)
                                                         };
-                                                        if rt::is_truthy(interp, &__t2072)? {
+                                                        if rt::is_truthy(interp, &__t2079)? {
                                                             {
-                                                                let v_W5260 = {
-                                                                    let __t2043 = v_W5259.clone();
-                                                                    rt::hd(&__t2043)?
+                                                                let v_W5280 = {
+                                                                    let __t2052 = v_W5279.clone();
+                                                                    rt::hd(&__t2052)?
                                                                 };
                                                                 {
-                                                                    let v_W5261 = {
-                                                                        let __t2045 = {
-                                                                            let __t2044 =
-                                                                                v_W5259.clone();
-                                                                            rt::tl(&__t2044)?
+                                                                    let v_W5281 = {
+                                                                        let __t2054 = {
+                                                                            let __t2053 =
+                                                                                v_W5279.clone();
+                                                                            rt::tl(&__t2053)?
                                                                         };
-                                                                        let __t2046 =
-                                                                            v_V5251.clone();
+                                                                        let __t2055 =
+                                                                            v_V5271.clone();
                                                                         rt::apply_direct(
                                                                             interp,
                                                                             "shen.lazyderef",
-                                                                            &[__t2045, __t2046],
+                                                                            &[__t2054, __t2055],
                                                                         )?
                                                                     };
                                                                     {
-                                                                        let __t2071 = {
-                                                                            let __t2047 =
-                                                                                v_W5261.clone();
-                                                                            rt::is_cons(&__t2047)
+                                                                        let __t2078 = {
+                                                                            let __t2056 =
+                                                                                v_W5281.clone();
+                                                                            rt::is_cons(&__t2056)
                                                                         };
                                                                         if rt::is_truthy(
-                                                                            interp, &__t2071,
+                                                                            interp, &__t2078,
                                                                         )? {
                                                                             {
-                                                                                let v_W5262 = {
-                                                                                    let __t2048 =
-                                                                                        v_W5261
+                                                                                let v_W5282 = {
+                                                                                    let __t2057 =
+                                                                                        v_W5281
                                                                                             .clone(
                                                                                             );
                                                                                     rt::hd(
-                                                                                        &__t2048,
+                                                                                        &__t2057,
                                                                                     )?
                                                                                 };
                                                                                 {
-                                                                                    let v_W5263 = {
-                                                                                        let __t2050 = {
-                                                                                            let __t2049 = v_W5261.clone();
-                                                                                            rt::tl(&__t2049)?
+                                                                                    let v_W5283 = {
+                                                                                        let __t2059 = {
+                                                                                            let __t2058 = v_W5281.clone();
+                                                                                            rt::tl(&__t2058)?
                                                                                         };
-                                                                                        let __t2051 = v_V5251.clone();
-                                                                                        rt::apply_direct(interp, "shen.lazyderef", &[__t2050, __t2051])?
+                                                                                        let __t2060 = v_V5271.clone();
+                                                                                        rt::apply_direct(interp, "shen.lazyderef", &[__t2059, __t2060])?
                                                                                     };
                                                                                     {
-                                                                                        let __t2070 = Value::bool((v_W5263.clone()).is_nil());
-                                                                                        if rt::is_truthy(interp, &__t2070)? { { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t2069 = { let __t2054 = { let __t2052 = v_W5260.clone(); let __t2053 = v_V5251.clone(); rt::apply_direct(interp, "shen.deref", &[__t2052, __t2053])? }; let __t2055 = Value::sym(interp.intern_static(":")); rt::eq(&__t2054, &__t2055) }; let _ = v_V5251.clone(); let _ = v_V5252.clone(); let _ = v_V5253.clone(); if rt::is_truthy(interp, &__t2069)? { { let __t2068 = { let __t2058 = { let __t2056 = v_V5248.clone(); let __t2057 = v_V5251.clone(); rt::apply_direct(interp, "shen.deref", &[__t2056, __t2057])? }; let __t2061 = { let __t2059 = v_W5258.clone(); let __t2060 = v_V5251.clone(); rt::apply_direct(interp, "shen.deref", &[__t2059, __t2060])? }; rt::eq(&__t2058, &__t2061) }; let _ = v_V5251.clone(); let _ = v_V5252.clone(); let _ = v_V5253.clone(); if rt::is_truthy(interp, &__t2068)? { { let __t2062 = v_V5249.clone(); let __t2063 = v_W5262.clone(); let __t2064 = v_V5251.clone(); let __t2065 = v_V5252.clone(); let __t2066 = v_V5253.clone(); let __t2067 = v_V5254.clone(); rt::apply_direct(interp, "is!", &[__t2062, __t2063, __t2064, __t2065, __t2066, __t2067])? } } else { Value::bool(false) } } } else { Value::bool(false) } } } } else { Value::bool(false) }
+                                                                                        let __t2077 = Value::bool((v_W5283.clone()).is_nil());
+                                                                                        if rt::is_truthy(interp, &__t2077)? { { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t2076 = { let __t2063 = { let __t2061 = v_W5280.clone(); let __t2062 = v_V5271.clone(); rt::apply_direct(interp, "shen.deref", &[__t2061, __t2062])? }; let __t2064 = Value::sym(interp.intern_static(":")); rt::eq(&__t2063, &__t2064) }; let _ = v_V5271.clone(); let _ = v_V5272.clone(); let _ = v_V5273.clone(); if rt::is_truthy(interp, &__t2076)? { { let __t2075 = { let __t2065 = v_V5268.clone(); let __t2068 = { let __t2066 = v_W5278.clone(); let __t2067 = v_V5271.clone(); rt::apply_direct(interp, "shen.deref", &[__t2066, __t2067])? }; rt::eq(&__t2065, &__t2068) }; let _ = v_V5271.clone(); let _ = v_V5272.clone(); let _ = v_V5273.clone(); if rt::is_truthy(interp, &__t2075)? { { let __t2069 = v_V5269.clone(); let __t2070 = v_W5282.clone(); let __t2071 = v_V5271.clone(); let __t2072 = v_V5272.clone(); let __t2073 = v_V5273.clone(); let __t2074 = v_V5274.clone(); rt::apply_direct(interp, "is!", &[__t2069, __t2070, __t2071, __t2072, __t2073, __t2074])? } } else { Value::bool(false) } } } else { Value::bool(false) } } } } else { Value::bool(false) }
                                                                                     }
                                                                                 }
                                                                             }
@@ -4516,63 +4570,63 @@ pub fn aot_shen_x2e_by_x2d_hypothesis(interp: &mut Interp, args: &[Value]) -> Sh
                 }
             };
             {
-                let __t2078 = {
-                    let __t2076 = v_W5255.clone();
-                    let __t2077 = Value::bool(false);
-                    rt::eq(&__t2076, &__t2077)
+                let __t2085 = {
+                    let __t2083 = v_W5275.clone();
+                    let __t2084 = Value::bool(false);
+                    rt::eq(&__t2083, &__t2084)
                 };
-                if match rt::is_truthy(interp, &__t2078) {
+                if match rt::is_truthy(interp, &__t2085) {
                     Ok(b) => b,
                     Err(e) => break Err(e),
                 } {
                     {
-                        let __t2080 = {
-                            let __t2079 = v_V5252.clone();
-                            rt::apply_direct(interp, "shen.unlocked?", &[__t2079])?
+                        let __t2087 = {
+                            let __t2086 = v_V5272.clone();
+                            rt::apply_direct(interp, "shen.unlocked?", &[__t2086])?
                         };
-                        if match rt::is_truthy(interp, &__t2080) {
+                        if match rt::is_truthy(interp, &__t2087) {
                             Ok(b) => b,
                             Err(e) => break Err(e),
                         } {
                             {
-                                let v_W5264 = {
-                                    let __t2081 = v_V5250.clone();
-                                    let __t2082 = v_V5251.clone();
-                                    rt::apply_direct(interp, "shen.lazyderef", &[__t2081, __t2082])?
+                                let v_W5284 = {
+                                    let __t2088 = v_V5270.clone();
+                                    let __t2089 = v_V5271.clone();
+                                    rt::apply_direct(interp, "shen.lazyderef", &[__t2088, __t2089])?
                                 };
                                 {
-                                    let __t2084 = {
-                                        let __t2083 = v_W5264.clone();
-                                        rt::is_cons(&__t2083)
+                                    let __t2091 = {
+                                        let __t2090 = v_W5284.clone();
+                                        rt::is_cons(&__t2090)
                                     };
-                                    if match rt::is_truthy(interp, &__t2084) {
+                                    if match rt::is_truthy(interp, &__t2091) {
                                         Ok(b) => b,
                                         Err(e) => break Err(e),
                                     } {
                                         {
-                                            let v_W5265 = {
-                                                let __t2085 = v_W5264.clone();
-                                                rt::tl(&__t2085)?
+                                            let v_W5285 = {
+                                                let __t2092 = v_W5284.clone();
+                                                rt::tl(&__t2092)?
                                             };
                                             {
                                                 let _ = {
                                                     rt::apply_direct(interp, "shen.incinfs", &[])?
                                                 };
                                                 {
-                                                    let __t2086 = v_V5248.clone();
-                                                    let __t2087 = v_V5249.clone();
-                                                    let __t2088 = v_W5265.clone();
-                                                    let __t2089 = v_V5251.clone();
-                                                    let __t2090 = v_V5252.clone();
-                                                    let __t2091 = v_V5253.clone();
-                                                    let __t2092 = v_V5254.clone();
-                                                    v_V5248 = __t2086;
-                                                    v_V5249 = __t2087;
-                                                    v_V5250 = __t2088;
-                                                    v_V5251 = __t2089;
-                                                    v_V5252 = __t2090;
-                                                    v_V5253 = __t2091;
-                                                    v_V5254 = __t2092;
+                                                    let __t2093 = v_V5268.clone();
+                                                    let __t2094 = v_V5269.clone();
+                                                    let __t2095 = v_W5285.clone();
+                                                    let __t2096 = v_V5271.clone();
+                                                    let __t2097 = v_V5272.clone();
+                                                    let __t2098 = v_V5273.clone();
+                                                    let __t2099 = v_V5274.clone();
+                                                    v_V5268 = __t2093;
+                                                    v_V5269 = __t2094;
+                                                    v_V5270 = __t2095;
+                                                    v_V5271 = __t2096;
+                                                    v_V5272 = __t2097;
+                                                    v_V5273 = __t2098;
+                                                    v_V5274 = __t2099;
                                                     continue;
                                                 }
                                             }
@@ -4587,16 +4641,20 @@ pub fn aot_shen_x2e_by_x2d_hypothesis(interp: &mut Interp, args: &[Value]) -> Sh
                         }
                     }
                 } else {
-                    break Ok(v_W5255.clone());
+                    break Ok(v_W5275.clone());
                 }
             }
         }
     }
 }
 
-fn install_shen_x2e_by_x2d_hypothesis(interp: &mut Interp) {
-    interp.register_native("shen.by-hypothesis", 7, aot_shen_x2e_by_x2d_hypothesis);
-    interp.register_aot_direct("shen.by-hypothesis", aot_shen_x2e_by_x2d_hypothesis);
+fn install_shen_x2e_by_x2d_hypothesis_x2d_h(interp: &mut Interp) {
+    interp.register_native(
+        "shen.by-hypothesis-h",
+        7,
+        aot_shen_x2e_by_x2d_hypothesis_x2d_h,
+    );
+    interp.register_aot_direct("shen.by-hypothesis-h", aot_shen_x2e_by_x2d_hypothesis_x2d_h);
 }
 
 /// AOT-compiled from KL `(defun shen.lookupsig ...)`
@@ -4622,30 +4680,30 @@ pub fn aot_shen_x2e_lookupsig(interp: &mut Interp, args: &[Value]) -> ShenResult
     #[allow(clippy::never_loop)]
     loop {
         {
-            let __t2094 = {
-                let __t2093 = v_V5269.clone();
-                rt::apply_direct(interp, "shen.unlocked?", &[__t2093])?
+            let __t2101 = {
+                let __t2100 = v_V5269.clone();
+                rt::apply_direct(interp, "shen.unlocked?", &[__t2100])?
             };
-            if match rt::is_truthy(interp, &__t2094) {
+            if match rt::is_truthy(interp, &__t2101) {
                 Ok(b) => b,
                 Err(e) => break Err(e),
             } {
                 {
                     let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? };
                     break Ok({
-                        let __t2097 = {
-                            let __t2095 = v_V5266.clone();
-                            let __t2096 = rt::global_value(interp, "shen.*sigf*")?;
-                            rt::apply_direct(interp, "assoc", &[__t2095, __t2096])?
+                        let __t2104 = {
+                            let __t2102 = v_V5266.clone();
+                            let __t2103 = rt::global_value(interp, "shen.*sigf*")?;
+                            rt::apply_direct(interp, "assoc", &[__t2102, __t2103])?
                         };
-                        let __t2098 = v_V5267.clone();
-                        let __t2099 = v_V5268.clone();
-                        let __t2100 = v_V5269.clone();
-                        let __t2101 = v_V5270.clone();
-                        let __t2102 = v_V5271.clone();
+                        let __t2105 = v_V5267.clone();
+                        let __t2106 = v_V5268.clone();
+                        let __t2107 = v_V5269.clone();
+                        let __t2108 = v_V5270.clone();
+                        let __t2109 = v_V5271.clone();
                         aot_shen_x2e_sigf(
                             interp,
-                            &[__t2097, __t2098, __t2099, __t2100, __t2101, __t2102],
+                            &[__t2104, __t2105, __t2106, __t2107, __t2108, __t2109],
                         )?
                     });
                 }
@@ -4684,42 +4742,42 @@ pub fn aot_shen_x2e_sigf(interp: &mut Interp, args: &[Value]) -> ShenResult<Valu
     #[allow(clippy::never_loop)]
     loop {
         {
-            let __t2116 = {
-                let __t2104 = v_V5286.clone();
-                rt::is_cons(&__t2104)
+            let __t2123 = {
+                let __t2111 = v_V5286.clone();
+                rt::is_cons(&__t2111)
             };
-            if match rt::is_truthy(interp, &__t2116) {
+            if match rt::is_truthy(interp, &__t2123) {
                 Ok(b) => b,
                 Err(e) => break Err(e),
             } {
                 break Ok({
-                    let __t2114 = {
-                        let __t2112 = {
-                            let __t2110 = {
-                                let __t2108 = {
-                                    let __t2106 = {
-                                        let __t2105 = v_V5286.clone();
-                                        rt::tl(&__t2105)?
+                    let __t2121 = {
+                        let __t2119 = {
+                            let __t2117 = {
+                                let __t2115 = {
+                                    let __t2113 = {
+                                        let __t2112 = v_V5286.clone();
+                                        rt::tl(&__t2112)?
                                     };
-                                    let __t2107 = v_V5287.clone();
-                                    rt::apply_value(interp, __t2106, &[__t2107])?
+                                    let __t2114 = v_V5287.clone();
+                                    rt::apply_value(interp, __t2113, &[__t2114])?
                                 };
-                                let __t2109 = v_V5288.clone();
-                                rt::apply_value(interp, __t2108, &[__t2109])?
+                                let __t2116 = v_V5288.clone();
+                                rt::apply_value(interp, __t2115, &[__t2116])?
                             };
-                            let __t2111 = v_V5289.clone();
-                            rt::apply_value(interp, __t2110, &[__t2111])?
+                            let __t2118 = v_V5289.clone();
+                            rt::apply_value(interp, __t2117, &[__t2118])?
                         };
-                        let __t2113 = v_V5290.clone();
-                        rt::apply_value(interp, __t2112, &[__t2113])?
+                        let __t2120 = v_V5290.clone();
+                        rt::apply_value(interp, __t2119, &[__t2120])?
                     };
-                    let __t2115 = v_V5291.clone();
-                    rt::apply_value(interp, __t2114, &[__t2115])?
+                    let __t2122 = v_V5291.clone();
+                    rt::apply_value(interp, __t2121, &[__t2122])?
                 });
             } else {
                 {
-                    let __t2103 = Value::bool(true);
-                    if match rt::is_truthy(interp, &__t2103) {
+                    let __t2110 = Value::bool(true);
+                    if match rt::is_truthy(interp, &__t2110) {
                         Ok(b) => b,
                         Err(e) => break Err(e),
                     } {
@@ -4752,36 +4810,36 @@ pub fn aot_shen_x2e_freshterm(interp: &mut Interp, args: &[Value]) -> ShenResult
     loop {
         {
             let v_W5293 = {
-                let __t2117 = Value::int(3i64);
-                rt::apply_direct(interp, "absvector", &[__t2117])?
+                let __t2124 = Value::int(3i64);
+                rt::apply_direct(interp, "absvector", &[__t2124])?
             };
             {
                 let v_W5294 = {
-                    let __t2118 = v_W5293.clone();
-                    let __t2119 = Value::int(0i64);
-                    let __t2120 = Value::sym(interp.intern_static("shen.print-freshterm"));
-                    rt::address_set(&__t2118, &__t2119, &__t2120)?
+                    let __t2125 = v_W5293.clone();
+                    let __t2126 = Value::int(0i64);
+                    let __t2127 = Value::sym(interp.intern_static("shen.print-freshterm"));
+                    rt::address_set(&__t2125, &__t2126, &__t2127)?
                 };
                 {
                     let v_W5295 = {
-                        let __t2121 = v_W5294.clone();
-                        let __t2122 = Value::int(1i64);
-                        let __t2123 = v_V5292.clone();
-                        rt::address_set(&__t2121, &__t2122, &__t2123)?
+                        let __t2128 = v_W5294.clone();
+                        let __t2129 = Value::int(1i64);
+                        let __t2130 = v_V5292.clone();
+                        rt::address_set(&__t2128, &__t2129, &__t2130)?
                     };
                     {
                         let v_W5296 = {
-                            let __t2124 = v_W5295.clone();
-                            let __t2125 = Value::int(2i64);
-                            let __t2128 = {
+                            let __t2131 = v_W5295.clone();
+                            let __t2132 = Value::int(2i64);
+                            let __t2135 = {
                                 let __v = {
-                                    let __t2126 = Value::int(1i64);
-                                    let __t2127 = rt::global_value(interp, "shen.*gensym*")?;
-                                    rt::add(&__t2126, &__t2127)?
+                                    let __t2133 = Value::int(1i64);
+                                    let __t2134 = rt::global_value(interp, "shen.*gensym*")?;
+                                    rt::add(&__t2133, &__t2134)?
                                 };
                                 rt::set_global(interp, "shen.*gensym*", __v)
                             };
-                            rt::address_set(&__t2124, &__t2125, &__t2128)?
+                            rt::address_set(&__t2131, &__t2132, &__t2135)?
                         };
                         break Ok(v_W5296.clone());
                     }
@@ -4809,18 +4867,18 @@ pub fn aot_shen_x2e_print_x2d_freshterm(interp: &mut Interp, args: &[Value]) -> 
     #[allow(clippy::never_loop)]
     loop {
         break Ok({
-            let __t2129 = Value::str("&&");
-            let __t2135 = {
-                let __t2132 = {
-                    let __t2130 = v_V5297.clone();
-                    let __t2131 = Value::int(1i64);
-                    rt::address_ref(&__t2130, &__t2131)?
+            let __t2136 = Value::str("&&");
+            let __t2142 = {
+                let __t2139 = {
+                    let __t2137 = v_V5297.clone();
+                    let __t2138 = Value::int(1i64);
+                    rt::address_ref(&__t2137, &__t2138)?
                 };
-                let __t2133 = Value::str("");
-                let __t2134 = Value::sym(interp.intern_static("shen.a"));
-                rt::apply_direct(interp, "shen.app", &[__t2132, __t2133, __t2134])?
+                let __t2140 = Value::str("");
+                let __t2141 = Value::sym(interp.intern_static("shen.a"));
+                rt::apply_direct(interp, "shen.app", &[__t2139, __t2140, __t2141])?
             };
-            rt::cn(&__t2129, &__t2135)?
+            rt::cn(&__t2136, &__t2142)?
         });
     }
 }
@@ -4842,63 +4900,128 @@ pub fn aot_shen_x2e_search_x2d_user_x2d_datatypes(
         )));
     }
     #[allow(unused_mut)]
-    let mut v_V5298 = args[0].clone();
+    let mut v_V5318 = args[0].clone();
     #[allow(unused_mut)]
-    let mut v_V5299 = args[1].clone();
+    let mut v_V5319 = args[1].clone();
     #[allow(unused_mut)]
-    let mut v_V5300 = args[2].clone();
+    let mut v_V5320 = args[2].clone();
     #[allow(unused_mut)]
-    let mut v_V5301 = args[3].clone();
+    let mut v_V5321 = args[3].clone();
     #[allow(unused_mut)]
-    let mut v_V5302 = args[4].clone();
+    let mut v_V5322 = args[4].clone();
     #[allow(unused_mut)]
-    let mut v_V5303 = args[5].clone();
+    let mut v_V5323 = args[5].clone();
     #[allow(unused_mut)]
-    let mut v_V5304 = args[6].clone();
+    let mut v_V5324 = args[6].clone();
+    #[allow(clippy::never_loop)]
+    loop {
+        break Ok({
+            let __t2145 = {
+                let __t2143 = v_V5318.clone();
+                let __t2144 = v_V5321.clone();
+                rt::apply_direct(interp, "shen.deref", &[__t2143, __t2144])?
+            };
+            let __t2148 = {
+                let __t2146 = v_V5319.clone();
+                let __t2147 = v_V5321.clone();
+                rt::apply_direct(interp, "shen.deref", &[__t2146, __t2147])?
+            };
+            let __t2149 = v_V5320.clone();
+            let __t2150 = v_V5321.clone();
+            let __t2151 = v_V5322.clone();
+            let __t2152 = v_V5323.clone();
+            let __t2153 = v_V5324.clone();
+            aot_shen_x2e_search_x2d_user_x2d_datatypes_x2d_h(
+                interp,
+                &[
+                    __t2145, __t2148, __t2149, __t2150, __t2151, __t2152, __t2153,
+                ],
+            )?
+        });
+    }
+}
+
+fn install_shen_x2e_search_x2d_user_x2d_datatypes(interp: &mut Interp) {
+    interp.register_native(
+        "shen.search-user-datatypes",
+        7,
+        aot_shen_x2e_search_x2d_user_x2d_datatypes,
+    );
+    interp.register_aot_direct(
+        "shen.search-user-datatypes",
+        aot_shen_x2e_search_x2d_user_x2d_datatypes,
+    );
+}
+
+/// AOT-compiled from KL `(defun shen.search-user-datatypes-h ...)`
+pub fn aot_shen_x2e_search_x2d_user_x2d_datatypes_x2d_h(
+    interp: &mut Interp,
+    args: &[Value],
+) -> ShenResult<Value> {
+    if args.len() != 7 {
+        return Err(ShenError::new(format!(
+            "shen.search-user-datatypes-h: expected 7 args, got {}",
+            args.len()
+        )));
+    }
+    #[allow(unused_mut)]
+    let mut v_V5325 = args[0].clone();
+    #[allow(unused_mut)]
+    let mut v_V5326 = args[1].clone();
+    #[allow(unused_mut)]
+    let mut v_V5327 = args[2].clone();
+    #[allow(unused_mut)]
+    let mut v_V5328 = args[3].clone();
+    #[allow(unused_mut)]
+    let mut v_V5329 = args[4].clone();
+    #[allow(unused_mut)]
+    let mut v_V5330 = args[5].clone();
+    #[allow(unused_mut)]
+    let mut v_V5331 = args[6].clone();
     #[allow(clippy::never_loop)]
     loop {
         {
-            let v_W5305 = {
-                let __t2162 = {
-                    let __t2136 = v_V5302.clone();
-                    rt::apply_direct(interp, "shen.unlocked?", &[__t2136])?
+            let v_W5332 = {
+                let __t2176 = {
+                    let __t2154 = v_V5329.clone();
+                    rt::apply_direct(interp, "shen.unlocked?", &[__t2154])?
                 };
-                if rt::is_truthy(interp, &__t2162)? {
+                if rt::is_truthy(interp, &__t2176)? {
                     {
-                        let v_W5306 = {
-                            let __t2137 = v_V5300.clone();
-                            let __t2138 = v_V5301.clone();
-                            rt::apply_direct(interp, "shen.lazyderef", &[__t2137, __t2138])?
+                        let v_W5333 = {
+                            let __t2155 = v_V5327.clone();
+                            let __t2156 = v_V5328.clone();
+                            rt::apply_direct(interp, "shen.lazyderef", &[__t2155, __t2156])?
                         };
                         {
-                            let __t2161 = {
-                                let __t2139 = v_W5306.clone();
-                                rt::is_cons(&__t2139)
+                            let __t2175 = {
+                                let __t2157 = v_W5333.clone();
+                                rt::is_cons(&__t2157)
                             };
-                            if rt::is_truthy(interp, &__t2161)? {
+                            if rt::is_truthy(interp, &__t2175)? {
                                 {
-                                    let v_W5307 = {
-                                        let __t2141 = {
-                                            let __t2140 = v_W5306.clone();
-                                            rt::hd(&__t2140)?
+                                    let v_W5334 = {
+                                        let __t2159 = {
+                                            let __t2158 = v_W5333.clone();
+                                            rt::hd(&__t2158)?
                                         };
-                                        let __t2142 = v_V5301.clone();
+                                        let __t2160 = v_V5328.clone();
                                         rt::apply_direct(
                                             interp,
                                             "shen.lazyderef",
-                                            &[__t2141, __t2142],
+                                            &[__t2159, __t2160],
                                         )?
                                     };
                                     {
-                                        let __t2160 = {
-                                            let __t2143 = v_W5307.clone();
-                                            rt::is_cons(&__t2143)
+                                        let __t2174 = {
+                                            let __t2161 = v_W5334.clone();
+                                            rt::is_cons(&__t2161)
                                         };
-                                        if rt::is_truthy(interp, &__t2160)? {
+                                        if rt::is_truthy(interp, &__t2174)? {
                                             {
-                                                let v_W5308 = {
-                                                    let __t2144 = v_W5307.clone();
-                                                    rt::tl(&__t2144)?
+                                                let v_W5335 = {
+                                                    let __t2162 = v_W5334.clone();
+                                                    rt::tl(&__t2162)?
                                                 };
                                                 {
                                                     let _ = {
@@ -4909,57 +5032,41 @@ pub fn aot_shen_x2e_search_x2d_user_x2d_datatypes(
                                                         )?
                                                     };
                                                     {
-                                                        let __t2155 = {
-                                                            let __t2151 = {
-                                                                let __t2147 = {
-                                                                    let __t2145 = v_W5308.clone();
-                                                                    let __t2146 = v_V5301.clone();
+                                                        let __t2169 = {
+                                                            let __t2167 = {
+                                                                let __t2165 = {
+                                                                    let __t2163 = v_W5335.clone();
+                                                                    let __t2164 = v_V5328.clone();
                                                                     rt::apply_direct(
                                                                         interp,
                                                                         "shen.deref",
-                                                                        &[__t2145, __t2146],
+                                                                        &[__t2163, __t2164],
                                                                     )?
                                                                 };
-                                                                let __t2150 = {
-                                                                    let __t2148 = v_V5298.clone();
-                                                                    let __t2149 = v_V5301.clone();
-                                                                    rt::apply_direct(
-                                                                        interp,
-                                                                        "shen.deref",
-                                                                        &[__t2148, __t2149],
-                                                                    )?
-                                                                };
+                                                                let __t2166 = v_V5325.clone();
                                                                 rt::apply_value(
                                                                     interp,
-                                                                    __t2147,
-                                                                    &[__t2150],
+                                                                    __t2165,
+                                                                    &[__t2166],
                                                                 )?
                                                             };
-                                                            let __t2154 = {
-                                                                let __t2152 = v_V5299.clone();
-                                                                let __t2153 = v_V5301.clone();
-                                                                rt::apply_direct(
-                                                                    interp,
-                                                                    "shen.deref",
-                                                                    &[__t2152, __t2153],
-                                                                )?
-                                                            };
+                                                            let __t2168 = v_V5326.clone();
                                                             rt::apply_value(
                                                                 interp,
-                                                                __t2151,
-                                                                &[__t2154],
+                                                                __t2167,
+                                                                &[__t2168],
                                                             )?
                                                         };
-                                                        let __t2156 = v_V5301.clone();
-                                                        let __t2157 = v_V5302.clone();
-                                                        let __t2158 = v_V5303.clone();
-                                                        let __t2159 = v_V5304.clone();
+                                                        let __t2170 = v_V5328.clone();
+                                                        let __t2171 = v_V5329.clone();
+                                                        let __t2172 = v_V5330.clone();
+                                                        let __t2173 = v_V5331.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "call",
                                                             &[
-                                                                __t2155, __t2156, __t2157, __t2158,
-                                                                __t2159,
+                                                                __t2169, __t2170, __t2171, __t2172,
+                                                                __t2173,
                                                             ],
                                                         )?
                                                     }
@@ -4980,63 +5087,63 @@ pub fn aot_shen_x2e_search_x2d_user_x2d_datatypes(
                 }
             };
             {
-                let __t2165 = {
-                    let __t2163 = v_W5305.clone();
-                    let __t2164 = Value::bool(false);
-                    rt::eq(&__t2163, &__t2164)
+                let __t2179 = {
+                    let __t2177 = v_W5332.clone();
+                    let __t2178 = Value::bool(false);
+                    rt::eq(&__t2177, &__t2178)
                 };
-                if match rt::is_truthy(interp, &__t2165) {
+                if match rt::is_truthy(interp, &__t2179) {
                     Ok(b) => b,
                     Err(e) => break Err(e),
                 } {
                     {
-                        let __t2167 = {
-                            let __t2166 = v_V5302.clone();
-                            rt::apply_direct(interp, "shen.unlocked?", &[__t2166])?
+                        let __t2181 = {
+                            let __t2180 = v_V5329.clone();
+                            rt::apply_direct(interp, "shen.unlocked?", &[__t2180])?
                         };
-                        if match rt::is_truthy(interp, &__t2167) {
+                        if match rt::is_truthy(interp, &__t2181) {
                             Ok(b) => b,
                             Err(e) => break Err(e),
                         } {
                             {
-                                let v_W5309 = {
-                                    let __t2168 = v_V5300.clone();
-                                    let __t2169 = v_V5301.clone();
-                                    rt::apply_direct(interp, "shen.lazyderef", &[__t2168, __t2169])?
+                                let v_W5336 = {
+                                    let __t2182 = v_V5327.clone();
+                                    let __t2183 = v_V5328.clone();
+                                    rt::apply_direct(interp, "shen.lazyderef", &[__t2182, __t2183])?
                                 };
                                 {
-                                    let __t2171 = {
-                                        let __t2170 = v_W5309.clone();
-                                        rt::is_cons(&__t2170)
+                                    let __t2185 = {
+                                        let __t2184 = v_W5336.clone();
+                                        rt::is_cons(&__t2184)
                                     };
-                                    if match rt::is_truthy(interp, &__t2171) {
+                                    if match rt::is_truthy(interp, &__t2185) {
                                         Ok(b) => b,
                                         Err(e) => break Err(e),
                                     } {
                                         {
-                                            let v_W5310 = {
-                                                let __t2172 = v_W5309.clone();
-                                                rt::tl(&__t2172)?
+                                            let v_W5337 = {
+                                                let __t2186 = v_W5336.clone();
+                                                rt::tl(&__t2186)?
                                             };
                                             {
                                                 let _ = {
                                                     rt::apply_direct(interp, "shen.incinfs", &[])?
                                                 };
                                                 {
-                                                    let __t2173 = v_V5298.clone();
-                                                    let __t2174 = v_V5299.clone();
-                                                    let __t2175 = v_W5310.clone();
-                                                    let __t2176 = v_V5301.clone();
-                                                    let __t2177 = v_V5302.clone();
-                                                    let __t2178 = v_V5303.clone();
-                                                    let __t2179 = v_V5304.clone();
-                                                    v_V5298 = __t2173;
-                                                    v_V5299 = __t2174;
-                                                    v_V5300 = __t2175;
-                                                    v_V5301 = __t2176;
-                                                    v_V5302 = __t2177;
-                                                    v_V5303 = __t2178;
-                                                    v_V5304 = __t2179;
+                                                    let __t2187 = v_V5325.clone();
+                                                    let __t2188 = v_V5326.clone();
+                                                    let __t2189 = v_W5337.clone();
+                                                    let __t2190 = v_V5328.clone();
+                                                    let __t2191 = v_V5329.clone();
+                                                    let __t2192 = v_V5330.clone();
+                                                    let __t2193 = v_V5331.clone();
+                                                    v_V5325 = __t2187;
+                                                    v_V5326 = __t2188;
+                                                    v_V5327 = __t2189;
+                                                    v_V5328 = __t2190;
+                                                    v_V5329 = __t2191;
+                                                    v_V5330 = __t2192;
+                                                    v_V5331 = __t2193;
                                                     continue;
                                                 }
                                             }
@@ -5051,22 +5158,22 @@ pub fn aot_shen_x2e_search_x2d_user_x2d_datatypes(
                         }
                     }
                 } else {
-                    break Ok(v_W5305.clone());
+                    break Ok(v_W5332.clone());
                 }
             }
         }
     }
 }
 
-fn install_shen_x2e_search_x2d_user_x2d_datatypes(interp: &mut Interp) {
+fn install_shen_x2e_search_x2d_user_x2d_datatypes_x2d_h(interp: &mut Interp) {
     interp.register_native(
-        "shen.search-user-datatypes",
+        "shen.search-user-datatypes-h",
         7,
-        aot_shen_x2e_search_x2d_user_x2d_datatypes,
+        aot_shen_x2e_search_x2d_user_x2d_datatypes_x2d_h,
     );
     interp.register_aot_direct(
-        "shen.search-user-datatypes",
-        aot_shen_x2e_search_x2d_user_x2d_datatypes,
+        "shen.search-user-datatypes-h",
+        aot_shen_x2e_search_x2d_user_x2d_datatypes_x2d_h,
     );
 }
 
@@ -5096,43 +5203,43 @@ pub fn aot_shen_x2e_l_x2d_rules(interp: &mut Interp, args: &[Value]) -> ShenResu
     loop {
         {
             let v_W5318 = {
-                let __t2180 = v_V5316.clone();
-                let __t2181 = Value::int(1i64);
-                rt::add(&__t2180, &__t2181)?
+                let __t2194 = v_V5316.clone();
+                let __t2195 = Value::int(1i64);
+                rt::add(&__t2194, &__t2195)?
             };
             {
                 let v_W5319 = {
-                    let __t2199 = {
-                        let __t2182 = v_V5315.clone();
-                        rt::apply_direct(interp, "shen.unlocked?", &[__t2182])?
+                    let __t2213 = {
+                        let __t2196 = v_V5315.clone();
+                        rt::apply_direct(interp, "shen.unlocked?", &[__t2196])?
                     };
-                    if rt::is_truthy(interp, &__t2199)? {
+                    if rt::is_truthy(interp, &__t2213)? {
                         {
                             let v_W5320 = {
-                                let __t2183 = v_V5311.clone();
-                                let __t2184 = v_V5314.clone();
-                                rt::apply_direct(interp, "shen.lazyderef", &[__t2183, __t2184])?
+                                let __t2197 = v_V5311.clone();
+                                let __t2198 = v_V5314.clone();
+                                rt::apply_direct(interp, "shen.lazyderef", &[__t2197, __t2198])?
                             };
                             {
-                                let __t2198 = Value::bool((v_W5320.clone()).is_nil());
-                                if rt::is_truthy(interp, &__t2198)? {
+                                let __t2212 = Value::bool((v_W5320.clone()).is_nil());
+                                if rt::is_truthy(interp, &__t2212)? {
                                     {
                                         let v_W5321 = {
-                                            let __t2185 = v_V5313.clone();
-                                            let __t2186 = v_V5314.clone();
+                                            let __t2199 = v_V5313.clone();
+                                            let __t2200 = v_V5314.clone();
                                             rt::apply_direct(
                                                 interp,
                                                 "shen.lazyderef",
-                                                &[__t2185, __t2186],
+                                                &[__t2199, __t2200],
                                             )?
                                         };
                                         {
-                                            let __t2197 = {
-                                                let __t2187 = v_W5321.clone();
-                                                let __t2188 = Value::bool(true);
-                                                rt::eq(&__t2187, &__t2188)
+                                            let __t2211 = {
+                                                let __t2201 = v_W5321.clone();
+                                                let __t2202 = Value::bool(true);
+                                                rt::eq(&__t2201, &__t2202)
                                             };
-                                            if rt::is_truthy(interp, &__t2197)? {
+                                            if rt::is_truthy(interp, &__t2211)? {
                                                 {
                                                     let _ = {
                                                         rt::apply_direct(
@@ -5143,42 +5250,42 @@ pub fn aot_shen_x2e_l_x2d_rules(interp: &mut Interp, args: &[Value]) -> ShenResu
                                                     };
                                                     {
                                                         let _ = v_V5314.clone();
-                                                        let __t2196 = v_V5315.clone();
+                                                        let __t2210 = v_V5315.clone();
                                                         let __n = v_W5318.clone();
-                                                        let __t2195 = {
-                                                            let __t2189 = v_V5312.clone();
-                                                            let __t2190 = Value::nil();
-                                                            let __t2191 = v_V5314.clone();
-                                                            let __t2192 = v_V5315.clone();
-                                                            let __t2193 = v_W5318.clone();
-                                                            let __t2194 = v_V5317.clone();
+                                                        let __t2209 = {
+                                                            let __t2203 = v_V5312.clone();
+                                                            let __t2204 = Value::nil();
+                                                            let __t2205 = v_V5314.clone();
+                                                            let __t2206 = v_V5315.clone();
+                                                            let __t2207 = v_W5318.clone();
+                                                            let __t2208 = v_V5317.clone();
                                                             rt::apply_direct(
                                                                 interp,
                                                                 "bind",
                                                                 &[
-                                                                    __t2189, __t2190, __t2191,
-                                                                    __t2192, __t2193, __t2194,
+                                                                    __t2203, __t2204, __t2205,
+                                                                    __t2206, __t2207, __t2208,
                                                                 ],
                                                             )?
                                                         };
                                                         if rt::is_truthy(
                                                             interp,
-                                                            &rt::eq(&__t2195, &Value::bool(false)),
+                                                            &rt::eq(&__t2209, &Value::bool(false)),
                                                         )? {
                                                             let __u = rt::apply_direct(
                                                                 interp,
                                                                 "shen.unlocked?",
-                                                                &[__t2196],
+                                                                &[__t2210],
                                                             )?;
                                                             if rt::is_truthy(interp, &__u)? {
                                                                 let _ = rt::apply_direct(
                                                                     interp,
                                                                     "shen.lock",
-                                                                    &[__n, __t2196],
+                                                                    &[__n, __t2210],
                                                                 )?;
                                                             }
                                                         }
-                                                        __t2195
+                                                        __t2209
                                                     }
                                                 }
                                             } else {
@@ -5196,116 +5303,116 @@ pub fn aot_shen_x2e_l_x2d_rules(interp: &mut Interp, args: &[Value]) -> ShenResu
                     }
                 };
                 {
-                    let __t2202 = {
-                        let __t2200 = v_W5319.clone();
-                        let __t2201 = Value::bool(false);
-                        rt::eq(&__t2200, &__t2201)
+                    let __t2216 = {
+                        let __t2214 = v_W5319.clone();
+                        let __t2215 = Value::bool(false);
+                        rt::eq(&__t2214, &__t2215)
                     };
-                    if match rt::is_truthy(interp, &__t2202) {
+                    if match rt::is_truthy(interp, &__t2216) {
                         Ok(b) => b,
                         Err(e) => break Err(e),
                     } {
                         {
                             let v_W5322 = {
-                                let __t2307 = {
-                                    let __t2203 = v_V5315.clone();
-                                    rt::apply_direct(interp, "shen.unlocked?", &[__t2203])?
+                                let __t2321 = {
+                                    let __t2217 = v_V5315.clone();
+                                    rt::apply_direct(interp, "shen.unlocked?", &[__t2217])?
                                 };
-                                if rt::is_truthy(interp, &__t2307)? {
+                                if rt::is_truthy(interp, &__t2321)? {
                                     {
                                         let v_W5323 = {
-                                            let __t2204 = v_V5311.clone();
-                                            let __t2205 = v_V5314.clone();
+                                            let __t2218 = v_V5311.clone();
+                                            let __t2219 = v_V5314.clone();
                                             rt::apply_direct(
                                                 interp,
                                                 "shen.lazyderef",
-                                                &[__t2204, __t2205],
+                                                &[__t2218, __t2219],
                                             )?
                                         };
                                         {
-                                            let __t2306 = {
-                                                let __t2206 = v_W5323.clone();
-                                                rt::is_cons(&__t2206)
+                                            let __t2320 = {
+                                                let __t2220 = v_W5323.clone();
+                                                rt::is_cons(&__t2220)
                                             };
-                                            if rt::is_truthy(interp, &__t2306)? {
+                                            if rt::is_truthy(interp, &__t2320)? {
                                                 {
                                                     let v_W5324 = {
-                                                        let __t2208 = {
-                                                            let __t2207 = v_W5323.clone();
-                                                            rt::hd(&__t2207)?
+                                                        let __t2222 = {
+                                                            let __t2221 = v_W5323.clone();
+                                                            rt::hd(&__t2221)?
                                                         };
-                                                        let __t2209 = v_V5314.clone();
+                                                        let __t2223 = v_V5314.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.lazyderef",
-                                                            &[__t2208, __t2209],
+                                                            &[__t2222, __t2223],
                                                         )?
                                                     };
                                                     {
-                                                        let __t2305 = {
-                                                            let __t2210 = v_W5324.clone();
-                                                            rt::is_cons(&__t2210)
+                                                        let __t2319 = {
+                                                            let __t2224 = v_W5324.clone();
+                                                            rt::is_cons(&__t2224)
                                                         };
-                                                        if rt::is_truthy(interp, &__t2305)? {
+                                                        if rt::is_truthy(interp, &__t2319)? {
                                                             {
                                                                 let v_W5325 = {
-                                                                    let __t2212 = {
-                                                                        let __t2211 =
+                                                                    let __t2226 = {
+                                                                        let __t2225 =
                                                                             v_W5324.clone();
-                                                                        rt::hd(&__t2211)?
+                                                                        rt::hd(&__t2225)?
                                                                     };
-                                                                    let __t2213 = v_V5314.clone();
+                                                                    let __t2227 = v_V5314.clone();
                                                                     rt::apply_direct(
                                                                         interp,
                                                                         "shen.lazyderef",
-                                                                        &[__t2212, __t2213],
+                                                                        &[__t2226, __t2227],
                                                                     )?
                                                                 };
                                                                 {
-                                                                    let __t2304 = {
-                                                                        let __t2214 =
+                                                                    let __t2318 = {
+                                                                        let __t2228 =
                                                                             v_W5325.clone();
-                                                                        rt::is_cons(&__t2214)
+                                                                        rt::is_cons(&__t2228)
                                                                     };
                                                                     if rt::is_truthy(
-                                                                        interp, &__t2304,
+                                                                        interp, &__t2318,
                                                                     )? {
                                                                         {
                                                                             let v_W5326 = {
-                                                                                let __t2216 = {
-                                                                                    let __t2215 =
+                                                                                let __t2230 = {
+                                                                                    let __t2229 =
                                                                                         v_W5325
                                                                                             .clone(
                                                                                             );
                                                                                     rt::hd(
-                                                                                        &__t2215,
+                                                                                        &__t2229,
                                                                                     )?
                                                                                 };
-                                                                                let __t2217 =
+                                                                                let __t2231 =
                                                                                     v_V5314.clone();
-                                                                                rt::apply_direct(interp, "shen.lazyderef", &[__t2216, __t2217])?
+                                                                                rt::apply_direct(interp, "shen.lazyderef", &[__t2230, __t2231])?
                                                                             };
                                                                             {
-                                                                                let __t2303 = Value::bool((v_W5326.clone()).as_sym() == Some(interp.intern_static("cons")));
+                                                                                let __t2317 = Value::bool((v_W5326.clone()).as_sym() == Some(interp.intern_static("cons")));
                                                                                 if rt::is_truthy(
                                                                                     interp,
-                                                                                    &__t2303,
+                                                                                    &__t2317,
                                                                                 )? {
                                                                                     {
                                                                                         let v_W5327 = {
-                                                                                            let __t2219 = {
-                                                                                                let __t2218 = v_W5325.clone();
-                                                                                                rt::tl(&__t2218)?
+                                                                                            let __t2233 = {
+                                                                                                let __t2232 = v_W5325.clone();
+                                                                                                rt::tl(&__t2232)?
                                                                                             };
-                                                                                            let __t2220 = v_V5314.clone();
-                                                                                            rt::apply_direct(interp, "shen.lazyderef", &[__t2219, __t2220])?
+                                                                                            let __t2234 = v_V5314.clone();
+                                                                                            rt::apply_direct(interp, "shen.lazyderef", &[__t2233, __t2234])?
                                                                                         };
                                                                                         {
-                                                                                            let __t2302 = {
-                                                                                                let __t2221 = v_W5327.clone();
-                                                                                                rt::is_cons(&__t2221)
+                                                                                            let __t2316 = {
+                                                                                                let __t2235 = v_W5327.clone();
+                                                                                                rt::is_cons(&__t2235)
                                                                                             };
-                                                                                            if rt::is_truthy(interp, &__t2302)? { { let v_W5328 = { let __t2222 = v_W5327.clone(); rt::hd(&__t2222)? }; { let v_W5329 = { let __t2224 = { let __t2223 = v_W5327.clone(); rt::tl(&__t2223)? }; let __t2225 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2224, __t2225])? }; { let __t2301 = { let __t2226 = v_W5329.clone(); rt::is_cons(&__t2226) }; if rt::is_truthy(interp, &__t2301)? { { let v_W5330 = { let __t2227 = v_W5329.clone(); rt::hd(&__t2227)? }; { let v_W5331 = { let __t2229 = { let __t2228 = v_W5329.clone(); rt::tl(&__t2228)? }; let __t2230 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2229, __t2230])? }; { let __t2300 = Value::bool((v_W5331.clone()).is_nil()); if rt::is_truthy(interp, &__t2300)? { { let v_W5332 = { let __t2232 = { let __t2231 = v_W5324.clone(); rt::tl(&__t2231)? }; let __t2233 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2232, __t2233])? }; { let __t2299 = { let __t2234 = v_W5332.clone(); rt::is_cons(&__t2234) }; if rt::is_truthy(interp, &__t2299)? { { let v_W5333 = { let __t2235 = v_W5332.clone(); rt::hd(&__t2235)? }; { let v_W5334 = { let __t2237 = { let __t2236 = v_W5332.clone(); rt::tl(&__t2236)? }; let __t2238 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2237, __t2238])? }; { let __t2298 = { let __t2239 = v_W5334.clone(); rt::is_cons(&__t2239) }; if rt::is_truthy(interp, &__t2298)? { { let v_W5335 = { let __t2241 = { let __t2240 = v_W5334.clone(); rt::hd(&__t2240)? }; let __t2242 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2241, __t2242])? }; { let __t2297 = { let __t2243 = v_W5335.clone(); rt::is_cons(&__t2243) }; if rt::is_truthy(interp, &__t2297)? { { let v_W5336 = { let __t2245 = { let __t2244 = v_W5335.clone(); rt::hd(&__t2244)? }; let __t2246 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2245, __t2246])? }; { let __t2296 = Value::bool((v_W5336.clone()).as_sym() == Some(interp.intern_static("list"))); if rt::is_truthy(interp, &__t2296)? { { let v_W5337 = { let __t2248 = { let __t2247 = v_W5335.clone(); rt::tl(&__t2247)? }; let __t2249 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2248, __t2249])? }; { let __t2295 = { let __t2250 = v_W5337.clone(); rt::is_cons(&__t2250) }; if rt::is_truthy(interp, &__t2295)? { { let v_W5338 = { let __t2251 = v_W5337.clone(); rt::hd(&__t2251)? }; { let v_W5339 = { let __t2253 = { let __t2252 = v_W5337.clone(); rt::tl(&__t2252)? }; let __t2254 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2253, __t2254])? }; { let __t2294 = Value::bool((v_W5339.clone()).is_nil()); if rt::is_truthy(interp, &__t2294)? { { let v_W5340 = { let __t2256 = { let __t2255 = v_W5334.clone(); rt::tl(&__t2255)? }; let __t2257 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2256, __t2257])? }; { let __t2293 = Value::bool((v_W5340.clone()).is_nil()); if rt::is_truthy(interp, &__t2293)? { { let v_W5341 = { let __t2258 = v_W5323.clone(); rt::tl(&__t2258)? }; { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t2292 = { let __t2261 = { let __t2259 = v_W5333.clone(); let __t2260 = v_V5314.clone(); rt::apply_direct(interp, "shen.deref", &[__t2259, __t2260])? }; let __t2262 = Value::sym(interp.intern_static(":")); rt::eq(&__t2261, &__t2262) }; let _ = v_V5314.clone(); let _ = v_V5315.clone(); let _ = v_W5318.clone(); if rt::is_truthy(interp, &__t2292)? { { let _ = v_V5314.clone(); let __t2291 = v_V5315.clone(); let __n = v_W5318.clone(); let __t2290 = { let __t2283 = { let __t2269 = { let __t2263 = v_W5328.clone(); let __t2268 = { let __t2264 = v_W5333.clone(); let __t2267 = { let __t2265 = v_W5338.clone(); let __t2266 = Value::nil(); rt::cons(&__t2265, &__t2266) }; rt::cons(&__t2264, &__t2267) }; rt::cons(&__t2263, &__t2268) }; let __t2282 = { let __t2280 = { let __t2270 = v_W5330.clone(); let __t2279 = { let __t2271 = v_W5333.clone(); let __t2278 = { let __t2276 = { let __t2272 = Value::sym(interp.intern_static("list")); let __t2275 = { let __t2273 = v_W5338.clone(); let __t2274 = Value::nil(); rt::cons(&__t2273, &__t2274) }; rt::cons(&__t2272, &__t2275) }; let __t2277 = Value::nil(); rt::cons(&__t2276, &__t2277) }; rt::cons(&__t2271, &__t2278) }; rt::cons(&__t2270, &__t2279) }; let __t2281 = v_W5341.clone(); rt::cons(&__t2280, &__t2281) }; rt::cons(&__t2269, &__t2282) }; let __t2284 = v_V5312.clone(); let __t2285 = Value::bool(true); let __t2286 = v_V5314.clone(); let __t2287 = v_V5315.clone(); let __t2288 = v_W5318.clone(); let __t2289 = v_V5317.clone(); aot_shen_x2e_l_x2d_rules(interp, &[__t2283, __t2284, __t2285, __t2286, __t2287, __t2288, __t2289])? }; if rt::is_truthy(interp, &rt::eq(&__t2290, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t2291])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t2291])?; } } __t2290 } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } } else { Value::bool(false) }
+                                                                                            if rt::is_truthy(interp, &__t2316)? { { let v_W5328 = { let __t2236 = v_W5327.clone(); rt::hd(&__t2236)? }; { let v_W5329 = { let __t2238 = { let __t2237 = v_W5327.clone(); rt::tl(&__t2237)? }; let __t2239 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2238, __t2239])? }; { let __t2315 = { let __t2240 = v_W5329.clone(); rt::is_cons(&__t2240) }; if rt::is_truthy(interp, &__t2315)? { { let v_W5330 = { let __t2241 = v_W5329.clone(); rt::hd(&__t2241)? }; { let v_W5331 = { let __t2243 = { let __t2242 = v_W5329.clone(); rt::tl(&__t2242)? }; let __t2244 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2243, __t2244])? }; { let __t2314 = Value::bool((v_W5331.clone()).is_nil()); if rt::is_truthy(interp, &__t2314)? { { let v_W5332 = { let __t2246 = { let __t2245 = v_W5324.clone(); rt::tl(&__t2245)? }; let __t2247 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2246, __t2247])? }; { let __t2313 = { let __t2248 = v_W5332.clone(); rt::is_cons(&__t2248) }; if rt::is_truthy(interp, &__t2313)? { { let v_W5333 = { let __t2249 = v_W5332.clone(); rt::hd(&__t2249)? }; { let v_W5334 = { let __t2251 = { let __t2250 = v_W5332.clone(); rt::tl(&__t2250)? }; let __t2252 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2251, __t2252])? }; { let __t2312 = { let __t2253 = v_W5334.clone(); rt::is_cons(&__t2253) }; if rt::is_truthy(interp, &__t2312)? { { let v_W5335 = { let __t2255 = { let __t2254 = v_W5334.clone(); rt::hd(&__t2254)? }; let __t2256 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2255, __t2256])? }; { let __t2311 = { let __t2257 = v_W5335.clone(); rt::is_cons(&__t2257) }; if rt::is_truthy(interp, &__t2311)? { { let v_W5336 = { let __t2259 = { let __t2258 = v_W5335.clone(); rt::hd(&__t2258)? }; let __t2260 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2259, __t2260])? }; { let __t2310 = Value::bool((v_W5336.clone()).as_sym() == Some(interp.intern_static("list"))); if rt::is_truthy(interp, &__t2310)? { { let v_W5337 = { let __t2262 = { let __t2261 = v_W5335.clone(); rt::tl(&__t2261)? }; let __t2263 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2262, __t2263])? }; { let __t2309 = { let __t2264 = v_W5337.clone(); rt::is_cons(&__t2264) }; if rt::is_truthy(interp, &__t2309)? { { let v_W5338 = { let __t2265 = v_W5337.clone(); rt::hd(&__t2265)? }; { let v_W5339 = { let __t2267 = { let __t2266 = v_W5337.clone(); rt::tl(&__t2266)? }; let __t2268 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2267, __t2268])? }; { let __t2308 = Value::bool((v_W5339.clone()).is_nil()); if rt::is_truthy(interp, &__t2308)? { { let v_W5340 = { let __t2270 = { let __t2269 = v_W5334.clone(); rt::tl(&__t2269)? }; let __t2271 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2270, __t2271])? }; { let __t2307 = Value::bool((v_W5340.clone()).is_nil()); if rt::is_truthy(interp, &__t2307)? { { let v_W5341 = { let __t2272 = v_W5323.clone(); rt::tl(&__t2272)? }; { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t2306 = { let __t2275 = { let __t2273 = v_W5333.clone(); let __t2274 = v_V5314.clone(); rt::apply_direct(interp, "shen.deref", &[__t2273, __t2274])? }; let __t2276 = Value::sym(interp.intern_static(":")); rt::eq(&__t2275, &__t2276) }; let _ = v_V5314.clone(); let _ = v_V5315.clone(); let _ = v_W5318.clone(); if rt::is_truthy(interp, &__t2306)? { { let _ = v_V5314.clone(); let __t2305 = v_V5315.clone(); let __n = v_W5318.clone(); let __t2304 = { let __t2297 = { let __t2283 = { let __t2277 = v_W5328.clone(); let __t2282 = { let __t2278 = v_W5333.clone(); let __t2281 = { let __t2279 = v_W5338.clone(); let __t2280 = Value::nil(); rt::cons(&__t2279, &__t2280) }; rt::cons(&__t2278, &__t2281) }; rt::cons(&__t2277, &__t2282) }; let __t2296 = { let __t2294 = { let __t2284 = v_W5330.clone(); let __t2293 = { let __t2285 = v_W5333.clone(); let __t2292 = { let __t2290 = { let __t2286 = Value::sym(interp.intern_static("list")); let __t2289 = { let __t2287 = v_W5338.clone(); let __t2288 = Value::nil(); rt::cons(&__t2287, &__t2288) }; rt::cons(&__t2286, &__t2289) }; let __t2291 = Value::nil(); rt::cons(&__t2290, &__t2291) }; rt::cons(&__t2285, &__t2292) }; rt::cons(&__t2284, &__t2293) }; let __t2295 = v_W5341.clone(); rt::cons(&__t2294, &__t2295) }; rt::cons(&__t2283, &__t2296) }; let __t2298 = v_V5312.clone(); let __t2299 = Value::bool(true); let __t2300 = v_V5314.clone(); let __t2301 = v_V5315.clone(); let __t2302 = v_W5318.clone(); let __t2303 = v_V5317.clone(); aot_shen_x2e_l_x2d_rules(interp, &[__t2297, __t2298, __t2299, __t2300, __t2301, __t2302, __t2303])? }; if rt::is_truthy(interp, &rt::eq(&__t2304, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t2305])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t2305])?; } } __t2304 } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } } else { Value::bool(false) }
                                                                                         }
                                                                                     }
                                                                                 } else {
@@ -5335,106 +5442,106 @@ pub fn aot_shen_x2e_l_x2d_rules(interp: &mut Interp, args: &[Value]) -> ShenResu
                                 }
                             };
                             {
-                                let __t2310 = {
-                                    let __t2308 = v_W5322.clone();
-                                    let __t2309 = Value::bool(false);
-                                    rt::eq(&__t2308, &__t2309)
+                                let __t2324 = {
+                                    let __t2322 = v_W5322.clone();
+                                    let __t2323 = Value::bool(false);
+                                    rt::eq(&__t2322, &__t2323)
                                 };
-                                if match rt::is_truthy(interp, &__t2310) {
+                                if match rt::is_truthy(interp, &__t2324) {
                                     Ok(b) => b,
                                     Err(e) => break Err(e),
                                 } {
                                     {
                                         let v_W5342 = {
-                                            let __t2417 = {
-                                                let __t2311 = v_V5315.clone();
+                                            let __t2431 = {
+                                                let __t2325 = v_V5315.clone();
                                                 rt::apply_direct(
                                                     interp,
                                                     "shen.unlocked?",
-                                                    &[__t2311],
+                                                    &[__t2325],
                                                 )?
                                             };
-                                            if rt::is_truthy(interp, &__t2417)? {
+                                            if rt::is_truthy(interp, &__t2431)? {
                                                 {
                                                     let v_W5343 = {
-                                                        let __t2312 = v_V5311.clone();
-                                                        let __t2313 = v_V5314.clone();
+                                                        let __t2326 = v_V5311.clone();
+                                                        let __t2327 = v_V5314.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.lazyderef",
-                                                            &[__t2312, __t2313],
+                                                            &[__t2326, __t2327],
                                                         )?
                                                     };
                                                     {
-                                                        let __t2416 = {
-                                                            let __t2314 = v_W5343.clone();
-                                                            rt::is_cons(&__t2314)
+                                                        let __t2430 = {
+                                                            let __t2328 = v_W5343.clone();
+                                                            rt::is_cons(&__t2328)
                                                         };
-                                                        if rt::is_truthy(interp, &__t2416)? {
+                                                        if rt::is_truthy(interp, &__t2430)? {
                                                             {
                                                                 let v_W5344 = {
-                                                                    let __t2316 = {
-                                                                        let __t2315 =
+                                                                    let __t2330 = {
+                                                                        let __t2329 =
                                                                             v_W5343.clone();
-                                                                        rt::hd(&__t2315)?
+                                                                        rt::hd(&__t2329)?
                                                                     };
-                                                                    let __t2317 = v_V5314.clone();
+                                                                    let __t2331 = v_V5314.clone();
                                                                     rt::apply_direct(
                                                                         interp,
                                                                         "shen.lazyderef",
-                                                                        &[__t2316, __t2317],
+                                                                        &[__t2330, __t2331],
                                                                     )?
                                                                 };
                                                                 {
-                                                                    let __t2415 = {
-                                                                        let __t2318 =
+                                                                    let __t2429 = {
+                                                                        let __t2332 =
                                                                             v_W5344.clone();
-                                                                        rt::is_cons(&__t2318)
+                                                                        rt::is_cons(&__t2332)
                                                                     };
                                                                     if rt::is_truthy(
-                                                                        interp, &__t2415,
+                                                                        interp, &__t2429,
                                                                     )? {
                                                                         {
                                                                             let v_W5345 = {
-                                                                                let __t2320 = {
-                                                                                    let __t2319 =
+                                                                                let __t2334 = {
+                                                                                    let __t2333 =
                                                                                         v_W5344
                                                                                             .clone(
                                                                                             );
                                                                                     rt::hd(
-                                                                                        &__t2319,
+                                                                                        &__t2333,
                                                                                     )?
                                                                                 };
-                                                                                let __t2321 =
+                                                                                let __t2335 =
                                                                                     v_V5314.clone();
-                                                                                rt::apply_direct(interp, "shen.lazyderef", &[__t2320, __t2321])?
+                                                                                rt::apply_direct(interp, "shen.lazyderef", &[__t2334, __t2335])?
                                                                             };
                                                                             {
-                                                                                let __t2414 = {
-                                                                                    let __t2322 =
+                                                                                let __t2428 = {
+                                                                                    let __t2336 =
                                                                                         v_W5345
                                                                                             .clone(
                                                                                             );
                                                                                     rt::is_cons(
-                                                                                        &__t2322,
+                                                                                        &__t2336,
                                                                                     )
                                                                                 };
                                                                                 if rt::is_truthy(
                                                                                     interp,
-                                                                                    &__t2414,
+                                                                                    &__t2428,
                                                                                 )? {
                                                                                     {
                                                                                         let v_W5346 = {
-                                                                                            let __t2324 = {
-                                                                                                let __t2323 = v_W5345.clone();
-                                                                                                rt::hd(&__t2323)?
+                                                                                            let __t2338 = {
+                                                                                                let __t2337 = v_W5345.clone();
+                                                                                                rt::hd(&__t2337)?
                                                                                             };
-                                                                                            let __t2325 = v_V5314.clone();
-                                                                                            rt::apply_direct(interp, "shen.lazyderef", &[__t2324, __t2325])?
+                                                                                            let __t2339 = v_V5314.clone();
+                                                                                            rt::apply_direct(interp, "shen.lazyderef", &[__t2338, __t2339])?
                                                                                         };
                                                                                         {
-                                                                                            let __t2413 = Value::bool((v_W5346.clone()).as_sym() == Some(interp.intern_static("@p")));
-                                                                                            if rt::is_truthy(interp, &__t2413)? { { let v_W5347 = { let __t2327 = { let __t2326 = v_W5345.clone(); rt::tl(&__t2326)? }; let __t2328 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2327, __t2328])? }; { let __t2412 = { let __t2329 = v_W5347.clone(); rt::is_cons(&__t2329) }; if rt::is_truthy(interp, &__t2412)? { { let v_W5348 = { let __t2330 = v_W5347.clone(); rt::hd(&__t2330)? }; { let v_W5349 = { let __t2332 = { let __t2331 = v_W5347.clone(); rt::tl(&__t2331)? }; let __t2333 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2332, __t2333])? }; { let __t2411 = { let __t2334 = v_W5349.clone(); rt::is_cons(&__t2334) }; if rt::is_truthy(interp, &__t2411)? { { let v_W5350 = { let __t2335 = v_W5349.clone(); rt::hd(&__t2335)? }; { let v_W5351 = { let __t2337 = { let __t2336 = v_W5349.clone(); rt::tl(&__t2336)? }; let __t2338 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2337, __t2338])? }; { let __t2410 = Value::bool((v_W5351.clone()).is_nil()); if rt::is_truthy(interp, &__t2410)? { { let v_W5352 = { let __t2340 = { let __t2339 = v_W5344.clone(); rt::tl(&__t2339)? }; let __t2341 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2340, __t2341])? }; { let __t2409 = { let __t2342 = v_W5352.clone(); rt::is_cons(&__t2342) }; if rt::is_truthy(interp, &__t2409)? { { let v_W5353 = { let __t2343 = v_W5352.clone(); rt::hd(&__t2343)? }; { let v_W5354 = { let __t2345 = { let __t2344 = v_W5352.clone(); rt::tl(&__t2344)? }; let __t2346 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2345, __t2346])? }; { let __t2408 = { let __t2347 = v_W5354.clone(); rt::is_cons(&__t2347) }; if rt::is_truthy(interp, &__t2408)? { { let v_W5355 = { let __t2349 = { let __t2348 = v_W5354.clone(); rt::hd(&__t2348)? }; let __t2350 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2349, __t2350])? }; { let __t2407 = { let __t2351 = v_W5355.clone(); rt::is_cons(&__t2351) }; if rt::is_truthy(interp, &__t2407)? { { let v_W5356 = { let __t2352 = v_W5355.clone(); rt::hd(&__t2352)? }; { let v_W5357 = { let __t2354 = { let __t2353 = v_W5355.clone(); rt::tl(&__t2353)? }; let __t2355 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2354, __t2355])? }; { let __t2406 = { let __t2356 = v_W5357.clone(); rt::is_cons(&__t2356) }; if rt::is_truthy(interp, &__t2406)? { { let v_W5358 = { let __t2358 = { let __t2357 = v_W5357.clone(); rt::hd(&__t2357)? }; let __t2359 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2358, __t2359])? }; { let __t2405 = Value::bool((v_W5358.clone()).as_sym() == Some(interp.intern_static("*"))); if rt::is_truthy(interp, &__t2405)? { { let v_W5359 = { let __t2361 = { let __t2360 = v_W5357.clone(); rt::tl(&__t2360)? }; let __t2362 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2361, __t2362])? }; { let __t2404 = { let __t2363 = v_W5359.clone(); rt::is_cons(&__t2363) }; if rt::is_truthy(interp, &__t2404)? { { let v_W5360 = { let __t2364 = v_W5359.clone(); rt::hd(&__t2364)? }; { let v_W5361 = { let __t2366 = { let __t2365 = v_W5359.clone(); rt::tl(&__t2365)? }; let __t2367 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2366, __t2367])? }; { let __t2403 = Value::bool((v_W5361.clone()).is_nil()); if rt::is_truthy(interp, &__t2403)? { { let v_W5362 = { let __t2369 = { let __t2368 = v_W5354.clone(); rt::tl(&__t2368)? }; let __t2370 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2369, __t2370])? }; { let __t2402 = Value::bool((v_W5362.clone()).is_nil()); if rt::is_truthy(interp, &__t2402)? { { let v_W5363 = { let __t2371 = v_W5343.clone(); rt::tl(&__t2371)? }; { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t2401 = { let __t2374 = { let __t2372 = v_W5353.clone(); let __t2373 = v_V5314.clone(); rt::apply_direct(interp, "shen.deref", &[__t2372, __t2373])? }; let __t2375 = Value::sym(interp.intern_static(":")); rt::eq(&__t2374, &__t2375) }; let _ = v_V5314.clone(); let _ = v_V5315.clone(); let _ = v_W5318.clone(); if rt::is_truthy(interp, &__t2401)? { { let _ = v_V5314.clone(); let __t2400 = v_V5315.clone(); let __n = v_W5318.clone(); let __t2399 = { let __t2392 = { let __t2382 = { let __t2376 = v_W5348.clone(); let __t2381 = { let __t2377 = v_W5353.clone(); let __t2380 = { let __t2378 = v_W5356.clone(); let __t2379 = Value::nil(); rt::cons(&__t2378, &__t2379) }; rt::cons(&__t2377, &__t2380) }; rt::cons(&__t2376, &__t2381) }; let __t2391 = { let __t2389 = { let __t2383 = v_W5350.clone(); let __t2388 = { let __t2384 = v_W5353.clone(); let __t2387 = { let __t2385 = v_W5360.clone(); let __t2386 = Value::nil(); rt::cons(&__t2385, &__t2386) }; rt::cons(&__t2384, &__t2387) }; rt::cons(&__t2383, &__t2388) }; let __t2390 = v_W5363.clone(); rt::cons(&__t2389, &__t2390) }; rt::cons(&__t2382, &__t2391) }; let __t2393 = v_V5312.clone(); let __t2394 = Value::bool(true); let __t2395 = v_V5314.clone(); let __t2396 = v_V5315.clone(); let __t2397 = v_W5318.clone(); let __t2398 = v_V5317.clone(); aot_shen_x2e_l_x2d_rules(interp, &[__t2392, __t2393, __t2394, __t2395, __t2396, __t2397, __t2398])? }; if rt::is_truthy(interp, &rt::eq(&__t2399, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t2400])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t2400])?; } } __t2399 } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) }
+                                                                                            let __t2427 = Value::bool((v_W5346.clone()).as_sym() == Some(interp.intern_static("@p")));
+                                                                                            if rt::is_truthy(interp, &__t2427)? { { let v_W5347 = { let __t2341 = { let __t2340 = v_W5345.clone(); rt::tl(&__t2340)? }; let __t2342 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2341, __t2342])? }; { let __t2426 = { let __t2343 = v_W5347.clone(); rt::is_cons(&__t2343) }; if rt::is_truthy(interp, &__t2426)? { { let v_W5348 = { let __t2344 = v_W5347.clone(); rt::hd(&__t2344)? }; { let v_W5349 = { let __t2346 = { let __t2345 = v_W5347.clone(); rt::tl(&__t2345)? }; let __t2347 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2346, __t2347])? }; { let __t2425 = { let __t2348 = v_W5349.clone(); rt::is_cons(&__t2348) }; if rt::is_truthy(interp, &__t2425)? { { let v_W5350 = { let __t2349 = v_W5349.clone(); rt::hd(&__t2349)? }; { let v_W5351 = { let __t2351 = { let __t2350 = v_W5349.clone(); rt::tl(&__t2350)? }; let __t2352 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2351, __t2352])? }; { let __t2424 = Value::bool((v_W5351.clone()).is_nil()); if rt::is_truthy(interp, &__t2424)? { { let v_W5352 = { let __t2354 = { let __t2353 = v_W5344.clone(); rt::tl(&__t2353)? }; let __t2355 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2354, __t2355])? }; { let __t2423 = { let __t2356 = v_W5352.clone(); rt::is_cons(&__t2356) }; if rt::is_truthy(interp, &__t2423)? { { let v_W5353 = { let __t2357 = v_W5352.clone(); rt::hd(&__t2357)? }; { let v_W5354 = { let __t2359 = { let __t2358 = v_W5352.clone(); rt::tl(&__t2358)? }; let __t2360 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2359, __t2360])? }; { let __t2422 = { let __t2361 = v_W5354.clone(); rt::is_cons(&__t2361) }; if rt::is_truthy(interp, &__t2422)? { { let v_W5355 = { let __t2363 = { let __t2362 = v_W5354.clone(); rt::hd(&__t2362)? }; let __t2364 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2363, __t2364])? }; { let __t2421 = { let __t2365 = v_W5355.clone(); rt::is_cons(&__t2365) }; if rt::is_truthy(interp, &__t2421)? { { let v_W5356 = { let __t2366 = v_W5355.clone(); rt::hd(&__t2366)? }; { let v_W5357 = { let __t2368 = { let __t2367 = v_W5355.clone(); rt::tl(&__t2367)? }; let __t2369 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2368, __t2369])? }; { let __t2420 = { let __t2370 = v_W5357.clone(); rt::is_cons(&__t2370) }; if rt::is_truthy(interp, &__t2420)? { { let v_W5358 = { let __t2372 = { let __t2371 = v_W5357.clone(); rt::hd(&__t2371)? }; let __t2373 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2372, __t2373])? }; { let __t2419 = Value::bool((v_W5358.clone()).as_sym() == Some(interp.intern_static("*"))); if rt::is_truthy(interp, &__t2419)? { { let v_W5359 = { let __t2375 = { let __t2374 = v_W5357.clone(); rt::tl(&__t2374)? }; let __t2376 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2375, __t2376])? }; { let __t2418 = { let __t2377 = v_W5359.clone(); rt::is_cons(&__t2377) }; if rt::is_truthy(interp, &__t2418)? { { let v_W5360 = { let __t2378 = v_W5359.clone(); rt::hd(&__t2378)? }; { let v_W5361 = { let __t2380 = { let __t2379 = v_W5359.clone(); rt::tl(&__t2379)? }; let __t2381 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2380, __t2381])? }; { let __t2417 = Value::bool((v_W5361.clone()).is_nil()); if rt::is_truthy(interp, &__t2417)? { { let v_W5362 = { let __t2383 = { let __t2382 = v_W5354.clone(); rt::tl(&__t2382)? }; let __t2384 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2383, __t2384])? }; { let __t2416 = Value::bool((v_W5362.clone()).is_nil()); if rt::is_truthy(interp, &__t2416)? { { let v_W5363 = { let __t2385 = v_W5343.clone(); rt::tl(&__t2385)? }; { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t2415 = { let __t2388 = { let __t2386 = v_W5353.clone(); let __t2387 = v_V5314.clone(); rt::apply_direct(interp, "shen.deref", &[__t2386, __t2387])? }; let __t2389 = Value::sym(interp.intern_static(":")); rt::eq(&__t2388, &__t2389) }; let _ = v_V5314.clone(); let _ = v_V5315.clone(); let _ = v_W5318.clone(); if rt::is_truthy(interp, &__t2415)? { { let _ = v_V5314.clone(); let __t2414 = v_V5315.clone(); let __n = v_W5318.clone(); let __t2413 = { let __t2406 = { let __t2396 = { let __t2390 = v_W5348.clone(); let __t2395 = { let __t2391 = v_W5353.clone(); let __t2394 = { let __t2392 = v_W5356.clone(); let __t2393 = Value::nil(); rt::cons(&__t2392, &__t2393) }; rt::cons(&__t2391, &__t2394) }; rt::cons(&__t2390, &__t2395) }; let __t2405 = { let __t2403 = { let __t2397 = v_W5350.clone(); let __t2402 = { let __t2398 = v_W5353.clone(); let __t2401 = { let __t2399 = v_W5360.clone(); let __t2400 = Value::nil(); rt::cons(&__t2399, &__t2400) }; rt::cons(&__t2398, &__t2401) }; rt::cons(&__t2397, &__t2402) }; let __t2404 = v_W5363.clone(); rt::cons(&__t2403, &__t2404) }; rt::cons(&__t2396, &__t2405) }; let __t2407 = v_V5312.clone(); let __t2408 = Value::bool(true); let __t2409 = v_V5314.clone(); let __t2410 = v_V5315.clone(); let __t2411 = v_W5318.clone(); let __t2412 = v_V5317.clone(); aot_shen_x2e_l_x2d_rules(interp, &[__t2406, __t2407, __t2408, __t2409, __t2410, __t2411, __t2412])? }; if rt::is_truthy(interp, &rt::eq(&__t2413, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t2414])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t2414])?; } } __t2413 } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) }
                                                                                         }
                                                                                     }
                                                                                 } else {
@@ -5459,89 +5566,89 @@ pub fn aot_shen_x2e_l_x2d_rules(interp: &mut Interp, args: &[Value]) -> ShenResu
                                             }
                                         };
                                         {
-                                            let __t2420 = {
-                                                let __t2418 = v_W5342.clone();
-                                                let __t2419 = Value::bool(false);
-                                                rt::eq(&__t2418, &__t2419)
+                                            let __t2434 = {
+                                                let __t2432 = v_W5342.clone();
+                                                let __t2433 = Value::bool(false);
+                                                rt::eq(&__t2432, &__t2433)
                                             };
-                                            if match rt::is_truthy(interp, &__t2420) {
+                                            if match rt::is_truthy(interp, &__t2434) {
                                                 Ok(b) => b,
                                                 Err(e) => break Err(e),
                                             } {
                                                 {
                                                     let v_W5364 = {
-                                                        let __t2506 = {
-                                                            let __t2421 = v_V5315.clone();
+                                                        let __t2520 = {
+                                                            let __t2435 = v_V5315.clone();
                                                             rt::apply_direct(
                                                                 interp,
                                                                 "shen.unlocked?",
-                                                                &[__t2421],
+                                                                &[__t2435],
                                                             )?
                                                         };
-                                                        if rt::is_truthy(interp, &__t2506)? {
+                                                        if rt::is_truthy(interp, &__t2520)? {
                                                             {
                                                                 let v_W5365 = {
-                                                                    let __t2422 = v_V5311.clone();
-                                                                    let __t2423 = v_V5314.clone();
+                                                                    let __t2436 = v_V5311.clone();
+                                                                    let __t2437 = v_V5314.clone();
                                                                     rt::apply_direct(
                                                                         interp,
                                                                         "shen.lazyderef",
-                                                                        &[__t2422, __t2423],
+                                                                        &[__t2436, __t2437],
                                                                     )?
                                                                 };
                                                                 {
-                                                                    let __t2505 = {
-                                                                        let __t2424 =
+                                                                    let __t2519 = {
+                                                                        let __t2438 =
                                                                             v_W5365.clone();
-                                                                        rt::is_cons(&__t2424)
+                                                                        rt::is_cons(&__t2438)
                                                                     };
                                                                     if rt::is_truthy(
-                                                                        interp, &__t2505,
+                                                                        interp, &__t2519,
                                                                     )? {
                                                                         {
                                                                             let v_W5366 = {
-                                                                                let __t2426 = {
-                                                                                    let __t2425 =
+                                                                                let __t2440 = {
+                                                                                    let __t2439 =
                                                                                         v_W5365
                                                                                             .clone(
                                                                                             );
                                                                                     rt::hd(
-                                                                                        &__t2425,
+                                                                                        &__t2439,
                                                                                     )?
                                                                                 };
-                                                                                let __t2427 =
+                                                                                let __t2441 =
                                                                                     v_V5314.clone();
-                                                                                rt::apply_direct(interp, "shen.lazyderef", &[__t2426, __t2427])?
+                                                                                rt::apply_direct(interp, "shen.lazyderef", &[__t2440, __t2441])?
                                                                             };
                                                                             {
-                                                                                let __t2504 = {
-                                                                                    let __t2428 =
+                                                                                let __t2518 = {
+                                                                                    let __t2442 =
                                                                                         v_W5366
                                                                                             .clone(
                                                                                             );
                                                                                     rt::is_cons(
-                                                                                        &__t2428,
+                                                                                        &__t2442,
                                                                                     )
                                                                                 };
                                                                                 if rt::is_truthy(
                                                                                     interp,
-                                                                                    &__t2504,
+                                                                                    &__t2518,
                                                                                 )? {
                                                                                     {
                                                                                         let v_W5367 = {
-                                                                                            let __t2430 = {
-                                                                                                let __t2429 = v_W5366.clone();
-                                                                                                rt::hd(&__t2429)?
+                                                                                            let __t2444 = {
+                                                                                                let __t2443 = v_W5366.clone();
+                                                                                                rt::hd(&__t2443)?
                                                                                             };
-                                                                                            let __t2431 = v_V5314.clone();
-                                                                                            rt::apply_direct(interp, "shen.lazyderef", &[__t2430, __t2431])?
+                                                                                            let __t2445 = v_V5314.clone();
+                                                                                            rt::apply_direct(interp, "shen.lazyderef", &[__t2444, __t2445])?
                                                                                         };
                                                                                         {
-                                                                                            let __t2503 = {
-                                                                                                let __t2432 = v_W5367.clone();
-                                                                                                rt::is_cons(&__t2432)
+                                                                                            let __t2517 = {
+                                                                                                let __t2446 = v_W5367.clone();
+                                                                                                rt::is_cons(&__t2446)
                                                                                             };
-                                                                                            if rt::is_truthy(interp, &__t2503)? { { let v_W5368 = { let __t2434 = { let __t2433 = v_W5367.clone(); rt::hd(&__t2433)? }; let __t2435 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2434, __t2435])? }; { let __t2502 = Value::bool((v_W5368.clone()).as_sym() == Some(interp.intern_static("@s"))); if rt::is_truthy(interp, &__t2502)? { { let v_W5369 = { let __t2437 = { let __t2436 = v_W5367.clone(); rt::tl(&__t2436)? }; let __t2438 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2437, __t2438])? }; { let __t2501 = { let __t2439 = v_W5369.clone(); rt::is_cons(&__t2439) }; if rt::is_truthy(interp, &__t2501)? { { let v_W5370 = { let __t2440 = v_W5369.clone(); rt::hd(&__t2440)? }; { let v_W5371 = { let __t2442 = { let __t2441 = v_W5369.clone(); rt::tl(&__t2441)? }; let __t2443 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2442, __t2443])? }; { let __t2500 = { let __t2444 = v_W5371.clone(); rt::is_cons(&__t2444) }; if rt::is_truthy(interp, &__t2500)? { { let v_W5372 = { let __t2445 = v_W5371.clone(); rt::hd(&__t2445)? }; { let v_W5373 = { let __t2447 = { let __t2446 = v_W5371.clone(); rt::tl(&__t2446)? }; let __t2448 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2447, __t2448])? }; { let __t2499 = Value::bool((v_W5373.clone()).is_nil()); if rt::is_truthy(interp, &__t2499)? { { let v_W5374 = { let __t2450 = { let __t2449 = v_W5366.clone(); rt::tl(&__t2449)? }; let __t2451 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2450, __t2451])? }; { let __t2498 = { let __t2452 = v_W5374.clone(); rt::is_cons(&__t2452) }; if rt::is_truthy(interp, &__t2498)? { { let v_W5375 = { let __t2453 = v_W5374.clone(); rt::hd(&__t2453)? }; { let v_W5376 = { let __t2455 = { let __t2454 = v_W5374.clone(); rt::tl(&__t2454)? }; let __t2456 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2455, __t2456])? }; { let __t2497 = { let __t2457 = v_W5376.clone(); rt::is_cons(&__t2457) }; if rt::is_truthy(interp, &__t2497)? { { let v_W5377 = { let __t2459 = { let __t2458 = v_W5376.clone(); rt::hd(&__t2458)? }; let __t2460 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2459, __t2460])? }; { let __t2496 = Value::bool((v_W5377.clone()).as_sym() == Some(interp.intern_static("string"))); if rt::is_truthy(interp, &__t2496)? { { let v_W5378 = { let __t2462 = { let __t2461 = v_W5376.clone(); rt::tl(&__t2461)? }; let __t2463 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2462, __t2463])? }; { let __t2495 = Value::bool((v_W5378.clone()).is_nil()); if rt::is_truthy(interp, &__t2495)? { { let v_W5379 = { let __t2464 = v_W5365.clone(); rt::tl(&__t2464)? }; { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t2494 = { let __t2467 = { let __t2465 = v_W5375.clone(); let __t2466 = v_V5314.clone(); rt::apply_direct(interp, "shen.deref", &[__t2465, __t2466])? }; let __t2468 = Value::sym(interp.intern_static(":")); rt::eq(&__t2467, &__t2468) }; let _ = v_V5314.clone(); let _ = v_V5315.clone(); let _ = v_W5318.clone(); if rt::is_truthy(interp, &__t2494)? { { let _ = v_V5314.clone(); let __t2493 = v_V5315.clone(); let __n = v_W5318.clone(); let __t2492 = { let __t2485 = { let __t2475 = { let __t2469 = v_W5370.clone(); let __t2474 = { let __t2470 = v_W5375.clone(); let __t2473 = { let __t2471 = Value::sym(interp.intern_static("string")); let __t2472 = Value::nil(); rt::cons(&__t2471, &__t2472) }; rt::cons(&__t2470, &__t2473) }; rt::cons(&__t2469, &__t2474) }; let __t2484 = { let __t2482 = { let __t2476 = v_W5372.clone(); let __t2481 = { let __t2477 = v_W5375.clone(); let __t2480 = { let __t2478 = Value::sym(interp.intern_static("string")); let __t2479 = Value::nil(); rt::cons(&__t2478, &__t2479) }; rt::cons(&__t2477, &__t2480) }; rt::cons(&__t2476, &__t2481) }; let __t2483 = v_W5379.clone(); rt::cons(&__t2482, &__t2483) }; rt::cons(&__t2475, &__t2484) }; let __t2486 = v_V5312.clone(); let __t2487 = Value::bool(true); let __t2488 = v_V5314.clone(); let __t2489 = v_V5315.clone(); let __t2490 = v_W5318.clone(); let __t2491 = v_V5317.clone(); aot_shen_x2e_l_x2d_rules(interp, &[__t2485, __t2486, __t2487, __t2488, __t2489, __t2490, __t2491])? }; if rt::is_truthy(interp, &rt::eq(&__t2492, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t2493])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t2493])?; } } __t2492 } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) }
+                                                                                            if rt::is_truthy(interp, &__t2517)? { { let v_W5368 = { let __t2448 = { let __t2447 = v_W5367.clone(); rt::hd(&__t2447)? }; let __t2449 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2448, __t2449])? }; { let __t2516 = Value::bool((v_W5368.clone()).as_sym() == Some(interp.intern_static("@s"))); if rt::is_truthy(interp, &__t2516)? { { let v_W5369 = { let __t2451 = { let __t2450 = v_W5367.clone(); rt::tl(&__t2450)? }; let __t2452 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2451, __t2452])? }; { let __t2515 = { let __t2453 = v_W5369.clone(); rt::is_cons(&__t2453) }; if rt::is_truthy(interp, &__t2515)? { { let v_W5370 = { let __t2454 = v_W5369.clone(); rt::hd(&__t2454)? }; { let v_W5371 = { let __t2456 = { let __t2455 = v_W5369.clone(); rt::tl(&__t2455)? }; let __t2457 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2456, __t2457])? }; { let __t2514 = { let __t2458 = v_W5371.clone(); rt::is_cons(&__t2458) }; if rt::is_truthy(interp, &__t2514)? { { let v_W5372 = { let __t2459 = v_W5371.clone(); rt::hd(&__t2459)? }; { let v_W5373 = { let __t2461 = { let __t2460 = v_W5371.clone(); rt::tl(&__t2460)? }; let __t2462 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2461, __t2462])? }; { let __t2513 = Value::bool((v_W5373.clone()).is_nil()); if rt::is_truthy(interp, &__t2513)? { { let v_W5374 = { let __t2464 = { let __t2463 = v_W5366.clone(); rt::tl(&__t2463)? }; let __t2465 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2464, __t2465])? }; { let __t2512 = { let __t2466 = v_W5374.clone(); rt::is_cons(&__t2466) }; if rt::is_truthy(interp, &__t2512)? { { let v_W5375 = { let __t2467 = v_W5374.clone(); rt::hd(&__t2467)? }; { let v_W5376 = { let __t2469 = { let __t2468 = v_W5374.clone(); rt::tl(&__t2468)? }; let __t2470 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2469, __t2470])? }; { let __t2511 = { let __t2471 = v_W5376.clone(); rt::is_cons(&__t2471) }; if rt::is_truthy(interp, &__t2511)? { { let v_W5377 = { let __t2473 = { let __t2472 = v_W5376.clone(); rt::hd(&__t2472)? }; let __t2474 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2473, __t2474])? }; { let __t2510 = Value::bool((v_W5377.clone()).as_sym() == Some(interp.intern_static("string"))); if rt::is_truthy(interp, &__t2510)? { { let v_W5378 = { let __t2476 = { let __t2475 = v_W5376.clone(); rt::tl(&__t2475)? }; let __t2477 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2476, __t2477])? }; { let __t2509 = Value::bool((v_W5378.clone()).is_nil()); if rt::is_truthy(interp, &__t2509)? { { let v_W5379 = { let __t2478 = v_W5365.clone(); rt::tl(&__t2478)? }; { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t2508 = { let __t2481 = { let __t2479 = v_W5375.clone(); let __t2480 = v_V5314.clone(); rt::apply_direct(interp, "shen.deref", &[__t2479, __t2480])? }; let __t2482 = Value::sym(interp.intern_static(":")); rt::eq(&__t2481, &__t2482) }; let _ = v_V5314.clone(); let _ = v_V5315.clone(); let _ = v_W5318.clone(); if rt::is_truthy(interp, &__t2508)? { { let _ = v_V5314.clone(); let __t2507 = v_V5315.clone(); let __n = v_W5318.clone(); let __t2506 = { let __t2499 = { let __t2489 = { let __t2483 = v_W5370.clone(); let __t2488 = { let __t2484 = v_W5375.clone(); let __t2487 = { let __t2485 = Value::sym(interp.intern_static("string")); let __t2486 = Value::nil(); rt::cons(&__t2485, &__t2486) }; rt::cons(&__t2484, &__t2487) }; rt::cons(&__t2483, &__t2488) }; let __t2498 = { let __t2496 = { let __t2490 = v_W5372.clone(); let __t2495 = { let __t2491 = v_W5375.clone(); let __t2494 = { let __t2492 = Value::sym(interp.intern_static("string")); let __t2493 = Value::nil(); rt::cons(&__t2492, &__t2493) }; rt::cons(&__t2491, &__t2494) }; rt::cons(&__t2490, &__t2495) }; let __t2497 = v_W5379.clone(); rt::cons(&__t2496, &__t2497) }; rt::cons(&__t2489, &__t2498) }; let __t2500 = v_V5312.clone(); let __t2501 = Value::bool(true); let __t2502 = v_V5314.clone(); let __t2503 = v_V5315.clone(); let __t2504 = v_W5318.clone(); let __t2505 = v_V5317.clone(); aot_shen_x2e_l_x2d_rules(interp, &[__t2499, __t2500, __t2501, __t2502, __t2503, __t2504, __t2505])? }; if rt::is_truthy(interp, &rt::eq(&__t2506, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t2507])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t2507])?; } } __t2506 } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) }
                                                                                         }
                                                                                     }
                                                                                 } else {
@@ -5561,66 +5668,66 @@ pub fn aot_shen_x2e_l_x2d_rules(interp: &mut Interp, args: &[Value]) -> ShenResu
                                                         }
                                                     };
                                                     {
-                                                        let __t2509 = {
-                                                            let __t2507 = v_W5364.clone();
-                                                            let __t2508 = Value::bool(false);
-                                                            rt::eq(&__t2507, &__t2508)
+                                                        let __t2523 = {
+                                                            let __t2521 = v_W5364.clone();
+                                                            let __t2522 = Value::bool(false);
+                                                            rt::eq(&__t2521, &__t2522)
                                                         };
-                                                        if match rt::is_truthy(interp, &__t2509) {
+                                                        if match rt::is_truthy(interp, &__t2523) {
                                                             Ok(b) => b,
                                                             Err(e) => break Err(e),
                                                         } {
                                                             {
                                                                 let v_W5380 = {
-                                                                    let __t2614 = {
-                                                                        let __t2510 =
+                                                                    let __t2628 = {
+                                                                        let __t2524 =
                                                                             v_V5315.clone();
                                                                         rt::apply_direct(
                                                                             interp,
                                                                             "shen.unlocked?",
-                                                                            &[__t2510],
+                                                                            &[__t2524],
                                                                         )?
                                                                     };
                                                                     if rt::is_truthy(
-                                                                        interp, &__t2614,
+                                                                        interp, &__t2628,
                                                                     )? {
                                                                         {
                                                                             let v_W5381 = {
-                                                                                let __t2511 =
+                                                                                let __t2525 =
                                                                                     v_V5311.clone();
-                                                                                let __t2512 =
+                                                                                let __t2526 =
                                                                                     v_V5314.clone();
-                                                                                rt::apply_direct(interp, "shen.lazyderef", &[__t2511, __t2512])?
+                                                                                rt::apply_direct(interp, "shen.lazyderef", &[__t2525, __t2526])?
                                                                             };
                                                                             {
-                                                                                let __t2613 = {
-                                                                                    let __t2513 =
+                                                                                let __t2627 = {
+                                                                                    let __t2527 =
                                                                                         v_W5381
                                                                                             .clone(
                                                                                             );
                                                                                     rt::is_cons(
-                                                                                        &__t2513,
+                                                                                        &__t2527,
                                                                                     )
                                                                                 };
                                                                                 if rt::is_truthy(
                                                                                     interp,
-                                                                                    &__t2613,
+                                                                                    &__t2627,
                                                                                 )? {
                                                                                     {
                                                                                         let v_W5382 = {
-                                                                                            let __t2515 = {
-                                                                                                let __t2514 = v_W5381.clone();
-                                                                                                rt::hd(&__t2514)?
+                                                                                            let __t2529 = {
+                                                                                                let __t2528 = v_W5381.clone();
+                                                                                                rt::hd(&__t2528)?
                                                                                             };
-                                                                                            let __t2516 = v_V5314.clone();
-                                                                                            rt::apply_direct(interp, "shen.lazyderef", &[__t2515, __t2516])?
+                                                                                            let __t2530 = v_V5314.clone();
+                                                                                            rt::apply_direct(interp, "shen.lazyderef", &[__t2529, __t2530])?
                                                                                         };
                                                                                         {
-                                                                                            let __t2612 = {
-                                                                                                let __t2517 = v_W5382.clone();
-                                                                                                rt::is_cons(&__t2517)
+                                                                                            let __t2626 = {
+                                                                                                let __t2531 = v_W5382.clone();
+                                                                                                rt::is_cons(&__t2531)
                                                                                             };
-                                                                                            if rt::is_truthy(interp, &__t2612)? { { let v_W5383 = { let __t2519 = { let __t2518 = v_W5382.clone(); rt::hd(&__t2518)? }; let __t2520 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2519, __t2520])? }; { let __t2611 = { let __t2521 = v_W5383.clone(); rt::is_cons(&__t2521) }; if rt::is_truthy(interp, &__t2611)? { { let v_W5384 = { let __t2523 = { let __t2522 = v_W5383.clone(); rt::hd(&__t2522)? }; let __t2524 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2523, __t2524])? }; { let __t2610 = Value::bool((v_W5384.clone()).as_sym() == Some(interp.intern_static("@v"))); if rt::is_truthy(interp, &__t2610)? { { let v_W5385 = { let __t2526 = { let __t2525 = v_W5383.clone(); rt::tl(&__t2525)? }; let __t2527 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2526, __t2527])? }; { let __t2609 = { let __t2528 = v_W5385.clone(); rt::is_cons(&__t2528) }; if rt::is_truthy(interp, &__t2609)? { { let v_W5386 = { let __t2529 = v_W5385.clone(); rt::hd(&__t2529)? }; { let v_W5387 = { let __t2531 = { let __t2530 = v_W5385.clone(); rt::tl(&__t2530)? }; let __t2532 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2531, __t2532])? }; { let __t2608 = { let __t2533 = v_W5387.clone(); rt::is_cons(&__t2533) }; if rt::is_truthy(interp, &__t2608)? { { let v_W5388 = { let __t2534 = v_W5387.clone(); rt::hd(&__t2534)? }; { let v_W5389 = { let __t2536 = { let __t2535 = v_W5387.clone(); rt::tl(&__t2535)? }; let __t2537 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2536, __t2537])? }; { let __t2607 = Value::bool((v_W5389.clone()).is_nil()); if rt::is_truthy(interp, &__t2607)? { { let v_W5390 = { let __t2539 = { let __t2538 = v_W5382.clone(); rt::tl(&__t2538)? }; let __t2540 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2539, __t2540])? }; { let __t2606 = { let __t2541 = v_W5390.clone(); rt::is_cons(&__t2541) }; if rt::is_truthy(interp, &__t2606)? { { let v_W5391 = { let __t2542 = v_W5390.clone(); rt::hd(&__t2542)? }; { let v_W5392 = { let __t2544 = { let __t2543 = v_W5390.clone(); rt::tl(&__t2543)? }; let __t2545 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2544, __t2545])? }; { let __t2605 = { let __t2546 = v_W5392.clone(); rt::is_cons(&__t2546) }; if rt::is_truthy(interp, &__t2605)? { { let v_W5393 = { let __t2548 = { let __t2547 = v_W5392.clone(); rt::hd(&__t2547)? }; let __t2549 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2548, __t2549])? }; { let __t2604 = { let __t2550 = v_W5393.clone(); rt::is_cons(&__t2550) }; if rt::is_truthy(interp, &__t2604)? { { let v_W5394 = { let __t2552 = { let __t2551 = v_W5393.clone(); rt::hd(&__t2551)? }; let __t2553 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2552, __t2553])? }; { let __t2603 = Value::bool((v_W5394.clone()).as_sym() == Some(interp.intern_static("vector"))); if rt::is_truthy(interp, &__t2603)? { { let v_W5395 = { let __t2555 = { let __t2554 = v_W5393.clone(); rt::tl(&__t2554)? }; let __t2556 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2555, __t2556])? }; { let __t2602 = { let __t2557 = v_W5395.clone(); rt::is_cons(&__t2557) }; if rt::is_truthy(interp, &__t2602)? { { let v_W5396 = { let __t2558 = v_W5395.clone(); rt::hd(&__t2558)? }; { let v_W5397 = { let __t2560 = { let __t2559 = v_W5395.clone(); rt::tl(&__t2559)? }; let __t2561 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2560, __t2561])? }; { let __t2601 = Value::bool((v_W5397.clone()).is_nil()); if rt::is_truthy(interp, &__t2601)? { { let v_W5398 = { let __t2563 = { let __t2562 = v_W5392.clone(); rt::tl(&__t2562)? }; let __t2564 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2563, __t2564])? }; { let __t2600 = Value::bool((v_W5398.clone()).is_nil()); if rt::is_truthy(interp, &__t2600)? { { let v_W5399 = { let __t2565 = v_W5381.clone(); rt::tl(&__t2565)? }; { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t2599 = { let __t2568 = { let __t2566 = v_W5391.clone(); let __t2567 = v_V5314.clone(); rt::apply_direct(interp, "shen.deref", &[__t2566, __t2567])? }; let __t2569 = Value::sym(interp.intern_static(":")); rt::eq(&__t2568, &__t2569) }; let _ = v_V5314.clone(); let _ = v_V5315.clone(); let _ = v_W5318.clone(); if rt::is_truthy(interp, &__t2599)? { { let _ = v_V5314.clone(); let __t2598 = v_V5315.clone(); let __n = v_W5318.clone(); let __t2597 = { let __t2590 = { let __t2576 = { let __t2570 = v_W5386.clone(); let __t2575 = { let __t2571 = v_W5391.clone(); let __t2574 = { let __t2572 = v_W5396.clone(); let __t2573 = Value::nil(); rt::cons(&__t2572, &__t2573) }; rt::cons(&__t2571, &__t2574) }; rt::cons(&__t2570, &__t2575) }; let __t2589 = { let __t2587 = { let __t2577 = v_W5388.clone(); let __t2586 = { let __t2578 = v_W5391.clone(); let __t2585 = { let __t2583 = { let __t2579 = Value::sym(interp.intern_static("vector")); let __t2582 = { let __t2580 = v_W5396.clone(); let __t2581 = Value::nil(); rt::cons(&__t2580, &__t2581) }; rt::cons(&__t2579, &__t2582) }; let __t2584 = Value::nil(); rt::cons(&__t2583, &__t2584) }; rt::cons(&__t2578, &__t2585) }; rt::cons(&__t2577, &__t2586) }; let __t2588 = v_W5399.clone(); rt::cons(&__t2587, &__t2588) }; rt::cons(&__t2576, &__t2589) }; let __t2591 = v_V5312.clone(); let __t2592 = Value::bool(true); let __t2593 = v_V5314.clone(); let __t2594 = v_V5315.clone(); let __t2595 = v_W5318.clone(); let __t2596 = v_V5317.clone(); aot_shen_x2e_l_x2d_rules(interp, &[__t2590, __t2591, __t2592, __t2593, __t2594, __t2595, __t2596])? }; if rt::is_truthy(interp, &rt::eq(&__t2597, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t2598])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t2598])?; } } __t2597 } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) }
+                                                                                            if rt::is_truthy(interp, &__t2626)? { { let v_W5383 = { let __t2533 = { let __t2532 = v_W5382.clone(); rt::hd(&__t2532)? }; let __t2534 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2533, __t2534])? }; { let __t2625 = { let __t2535 = v_W5383.clone(); rt::is_cons(&__t2535) }; if rt::is_truthy(interp, &__t2625)? { { let v_W5384 = { let __t2537 = { let __t2536 = v_W5383.clone(); rt::hd(&__t2536)? }; let __t2538 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2537, __t2538])? }; { let __t2624 = Value::bool((v_W5384.clone()).as_sym() == Some(interp.intern_static("@v"))); if rt::is_truthy(interp, &__t2624)? { { let v_W5385 = { let __t2540 = { let __t2539 = v_W5383.clone(); rt::tl(&__t2539)? }; let __t2541 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2540, __t2541])? }; { let __t2623 = { let __t2542 = v_W5385.clone(); rt::is_cons(&__t2542) }; if rt::is_truthy(interp, &__t2623)? { { let v_W5386 = { let __t2543 = v_W5385.clone(); rt::hd(&__t2543)? }; { let v_W5387 = { let __t2545 = { let __t2544 = v_W5385.clone(); rt::tl(&__t2544)? }; let __t2546 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2545, __t2546])? }; { let __t2622 = { let __t2547 = v_W5387.clone(); rt::is_cons(&__t2547) }; if rt::is_truthy(interp, &__t2622)? { { let v_W5388 = { let __t2548 = v_W5387.clone(); rt::hd(&__t2548)? }; { let v_W5389 = { let __t2550 = { let __t2549 = v_W5387.clone(); rt::tl(&__t2549)? }; let __t2551 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2550, __t2551])? }; { let __t2621 = Value::bool((v_W5389.clone()).is_nil()); if rt::is_truthy(interp, &__t2621)? { { let v_W5390 = { let __t2553 = { let __t2552 = v_W5382.clone(); rt::tl(&__t2552)? }; let __t2554 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2553, __t2554])? }; { let __t2620 = { let __t2555 = v_W5390.clone(); rt::is_cons(&__t2555) }; if rt::is_truthy(interp, &__t2620)? { { let v_W5391 = { let __t2556 = v_W5390.clone(); rt::hd(&__t2556)? }; { let v_W5392 = { let __t2558 = { let __t2557 = v_W5390.clone(); rt::tl(&__t2557)? }; let __t2559 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2558, __t2559])? }; { let __t2619 = { let __t2560 = v_W5392.clone(); rt::is_cons(&__t2560) }; if rt::is_truthy(interp, &__t2619)? { { let v_W5393 = { let __t2562 = { let __t2561 = v_W5392.clone(); rt::hd(&__t2561)? }; let __t2563 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2562, __t2563])? }; { let __t2618 = { let __t2564 = v_W5393.clone(); rt::is_cons(&__t2564) }; if rt::is_truthy(interp, &__t2618)? { { let v_W5394 = { let __t2566 = { let __t2565 = v_W5393.clone(); rt::hd(&__t2565)? }; let __t2567 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2566, __t2567])? }; { let __t2617 = Value::bool((v_W5394.clone()).as_sym() == Some(interp.intern_static("vector"))); if rt::is_truthy(interp, &__t2617)? { { let v_W5395 = { let __t2569 = { let __t2568 = v_W5393.clone(); rt::tl(&__t2568)? }; let __t2570 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2569, __t2570])? }; { let __t2616 = { let __t2571 = v_W5395.clone(); rt::is_cons(&__t2571) }; if rt::is_truthy(interp, &__t2616)? { { let v_W5396 = { let __t2572 = v_W5395.clone(); rt::hd(&__t2572)? }; { let v_W5397 = { let __t2574 = { let __t2573 = v_W5395.clone(); rt::tl(&__t2573)? }; let __t2575 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2574, __t2575])? }; { let __t2615 = Value::bool((v_W5397.clone()).is_nil()); if rt::is_truthy(interp, &__t2615)? { { let v_W5398 = { let __t2577 = { let __t2576 = v_W5392.clone(); rt::tl(&__t2576)? }; let __t2578 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2577, __t2578])? }; { let __t2614 = Value::bool((v_W5398.clone()).is_nil()); if rt::is_truthy(interp, &__t2614)? { { let v_W5399 = { let __t2579 = v_W5381.clone(); rt::tl(&__t2579)? }; { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t2613 = { let __t2582 = { let __t2580 = v_W5391.clone(); let __t2581 = v_V5314.clone(); rt::apply_direct(interp, "shen.deref", &[__t2580, __t2581])? }; let __t2583 = Value::sym(interp.intern_static(":")); rt::eq(&__t2582, &__t2583) }; let _ = v_V5314.clone(); let _ = v_V5315.clone(); let _ = v_W5318.clone(); if rt::is_truthy(interp, &__t2613)? { { let _ = v_V5314.clone(); let __t2612 = v_V5315.clone(); let __n = v_W5318.clone(); let __t2611 = { let __t2604 = { let __t2590 = { let __t2584 = v_W5386.clone(); let __t2589 = { let __t2585 = v_W5391.clone(); let __t2588 = { let __t2586 = v_W5396.clone(); let __t2587 = Value::nil(); rt::cons(&__t2586, &__t2587) }; rt::cons(&__t2585, &__t2588) }; rt::cons(&__t2584, &__t2589) }; let __t2603 = { let __t2601 = { let __t2591 = v_W5388.clone(); let __t2600 = { let __t2592 = v_W5391.clone(); let __t2599 = { let __t2597 = { let __t2593 = Value::sym(interp.intern_static("vector")); let __t2596 = { let __t2594 = v_W5396.clone(); let __t2595 = Value::nil(); rt::cons(&__t2594, &__t2595) }; rt::cons(&__t2593, &__t2596) }; let __t2598 = Value::nil(); rt::cons(&__t2597, &__t2598) }; rt::cons(&__t2592, &__t2599) }; rt::cons(&__t2591, &__t2600) }; let __t2602 = v_W5399.clone(); rt::cons(&__t2601, &__t2602) }; rt::cons(&__t2590, &__t2603) }; let __t2605 = v_V5312.clone(); let __t2606 = Value::bool(true); let __t2607 = v_V5314.clone(); let __t2608 = v_V5315.clone(); let __t2609 = v_W5318.clone(); let __t2610 = v_V5317.clone(); aot_shen_x2e_l_x2d_rules(interp, &[__t2604, __t2605, __t2606, __t2607, __t2608, __t2609, __t2610])? }; if rt::is_truthy(interp, &rt::eq(&__t2611, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t2612])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t2612])?; } } __t2611 } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) } } } } else { Value::bool(false) }
                                                                                         }
                                                                                     }
                                                                                 } else {
@@ -5635,44 +5742,44 @@ pub fn aot_shen_x2e_l_x2d_rules(interp: &mut Interp, args: &[Value]) -> ShenResu
                                                                     }
                                                                 };
                                                                 {
-                                                                    let __t2617 = {
-                                                                        let __t2615 =
+                                                                    let __t2631 = {
+                                                                        let __t2629 =
                                                                             v_W5380.clone();
-                                                                        let __t2616 =
+                                                                        let __t2630 =
                                                                             Value::bool(false);
-                                                                        rt::eq(&__t2615, &__t2616)
+                                                                        rt::eq(&__t2629, &__t2630)
                                                                     };
                                                                     if match rt::is_truthy(
-                                                                        interp, &__t2617,
+                                                                        interp, &__t2631,
                                                                     ) {
                                                                         Ok(b) => b,
                                                                         Err(e) => break Err(e),
                                                                     } {
                                                                         {
                                                                             let v_W5400 = {
-                                                                                let __t2662 = {
-                                                                                    let __t2618 =
+                                                                                let __t2676 = {
+                                                                                    let __t2632 =
                                                                                         v_V5315
                                                                                             .clone(
                                                                                             );
-                                                                                    rt::apply_direct(interp, "shen.unlocked?", &[__t2618])?
+                                                                                    rt::apply_direct(interp, "shen.unlocked?", &[__t2632])?
                                                                                 };
                                                                                 if rt::is_truthy(
                                                                                     interp,
-                                                                                    &__t2662,
+                                                                                    &__t2676,
                                                                                 )? {
                                                                                     {
                                                                                         let v_W5401 = {
-                                                                                            let __t2619 = v_V5311.clone();
-                                                                                            let __t2620 = v_V5314.clone();
-                                                                                            rt::apply_direct(interp, "shen.lazyderef", &[__t2619, __t2620])?
+                                                                                            let __t2633 = v_V5311.clone();
+                                                                                            let __t2634 = v_V5314.clone();
+                                                                                            rt::apply_direct(interp, "shen.lazyderef", &[__t2633, __t2634])?
                                                                                         };
                                                                                         {
-                                                                                            let __t2661 = {
-                                                                                                let __t2621 = v_W5401.clone();
-                                                                                                rt::is_cons(&__t2621)
+                                                                                            let __t2675 = {
+                                                                                                let __t2635 = v_W5401.clone();
+                                                                                                rt::is_cons(&__t2635)
                                                                                             };
-                                                                                            if rt::is_truthy(interp, &__t2661)? { { let v_W5402 = { let __t2622 = v_W5401.clone(); rt::hd(&__t2622)? }; { let v_W5403 = { let __t2623 = v_W5401.clone(); rt::tl(&__t2623)? }; { let v_W5404 = { let __t2624 = v_V5312.clone(); let __t2625 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2624, __t2625])? }; { let v_W5405 = { let v_V5313 = v_V5313.clone(); let v_V5314 = v_V5314.clone(); let v_V5315 = v_V5315.clone(); let v_V5317 = v_V5317.clone(); let v_W5318 = v_W5318.clone(); let v_W5402 = v_W5402.clone(); let v_W5403 = v_W5403.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5406 = args[0].clone(); Ok({ let v_V5313 = v_V5313.clone(); let v_V5314 = v_V5314.clone(); let v_V5315 = v_V5315.clone(); let v_V5317 = v_V5317.clone(); let v_W5318 = v_W5318.clone(); let v_W5402 = v_W5402.clone(); let v_W5403 = v_W5403.clone(); let v_Z5406 = v_Z5406.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5407 = args[0].clone(); Ok({ let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t2633 = v_Z5406.clone(); let __t2634 = v_W5402.clone(); let __t2635 = v_V5314.clone(); let _ = v_V5315.clone(); let _ = v_W5318.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t2633, __t2634, __t2635])?; let __t2636 = { let __t2626 = v_W5403.clone(); let __t2627 = v_Z5407.clone(); let __t2628 = v_V5313.clone(); let __t2629 = v_V5314.clone(); let __t2630 = v_V5315.clone(); let __t2631 = v_W5318.clone(); let __t2632 = v_V5317.clone(); aot_shen_x2e_l_x2d_rules(interp, &[__t2626, __t2627, __t2628, __t2629, __t2630, __t2631, __t2632])? }; if rt::is_truthy(interp, &rt::eq(&__t2636, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t2633, __t2635, __t2636])? } else { __t2636 } } }) }, vec![v_V5313, v_V5314, v_V5315, v_V5317, v_W5318, v_W5402, v_W5403, v_Z5406], interp) }) }, vec![v_V5313, v_V5314, v_V5315, v_V5317, v_W5318, v_W5402, v_W5403], interp) }; { let __t2660 = { let __t2637 = v_W5404.clone(); rt::is_cons(&__t2637) }; if rt::is_truthy(interp, &__t2660)? { { let v_W5408 = { let __t2638 = v_W5404.clone(); rt::hd(&__t2638)? }; { let v_W5409 = { let __t2639 = v_W5404.clone(); rt::tl(&__t2639)? }; { let __t2641 = { let __t2640 = v_W5408.clone(); rt::apply_value(interp, v_W5405.clone(), &[__t2640])? }; let __t2642 = v_W5409.clone(); rt::apply_value(interp, __t2641, &[__t2642])? } } } } else { { let __t2659 = { let __t2643 = v_W5404.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t2643])? }; if rt::is_truthy(interp, &__t2659)? { { let v_W5410 = { let __t2644 = v_V5314.clone(); rt::apply_direct(interp, "shen.newpv", &[__t2644])? }; { let __t2645 = v_V5314.clone(); let __t2658 = { let v_W5411 = { let __t2646 = v_V5314.clone(); rt::apply_direct(interp, "shen.newpv", &[__t2646])? }; { let __t2647 = v_V5314.clone(); let __t2657 = { let __t2653 = v_W5404.clone(); let __t2654 = { let __t2648 = v_W5410.clone(); let __t2649 = v_W5411.clone(); rt::cons(&__t2648, &__t2649) }; let __t2655 = v_V5314.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t2653, __t2654, __t2655])?; let __t2656 = { let __t2651 = { let __t2650 = v_W5410.clone(); rt::apply_value(interp, v_W5405.clone(), &[__t2650])? }; let __t2652 = v_W5411.clone(); rt::apply_value(interp, __t2651, &[__t2652])? }; if rt::is_truthy(interp, &rt::eq(&__t2656, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t2653, __t2655, __t2656])? } else { __t2656 } }; rt::apply_direct(interp, "shen.gc", &[__t2647, __t2657])? } }; rt::apply_direct(interp, "shen.gc", &[__t2645, __t2658])? } } } else { Value::bool(false) } } } } } } } } } else { Value::bool(false) }
+                                                                                            if rt::is_truthy(interp, &__t2675)? { { let v_W5402 = { let __t2636 = v_W5401.clone(); rt::hd(&__t2636)? }; { let v_W5403 = { let __t2637 = v_W5401.clone(); rt::tl(&__t2637)? }; { let v_W5404 = { let __t2638 = v_V5312.clone(); let __t2639 = v_V5314.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2638, __t2639])? }; { let v_W5405 = { let v_V5313 = v_V5313.clone(); let v_V5314 = v_V5314.clone(); let v_V5315 = v_V5315.clone(); let v_V5317 = v_V5317.clone(); let v_W5318 = v_W5318.clone(); let v_W5402 = v_W5402.clone(); let v_W5403 = v_W5403.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5406 = args[0].clone(); Ok({ let v_V5313 = v_V5313.clone(); let v_V5314 = v_V5314.clone(); let v_V5315 = v_V5315.clone(); let v_V5317 = v_V5317.clone(); let v_W5318 = v_W5318.clone(); let v_W5402 = v_W5402.clone(); let v_W5403 = v_W5403.clone(); let v_Z5406 = v_Z5406.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5407 = args[0].clone(); Ok({ let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t2647 = v_Z5406.clone(); let __t2648 = v_W5402.clone(); let __t2649 = v_V5314.clone(); let _ = v_V5315.clone(); let _ = v_W5318.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t2647, __t2648, __t2649])?; let __t2650 = { let __t2640 = v_W5403.clone(); let __t2641 = v_Z5407.clone(); let __t2642 = v_V5313.clone(); let __t2643 = v_V5314.clone(); let __t2644 = v_V5315.clone(); let __t2645 = v_W5318.clone(); let __t2646 = v_V5317.clone(); aot_shen_x2e_l_x2d_rules(interp, &[__t2640, __t2641, __t2642, __t2643, __t2644, __t2645, __t2646])? }; if rt::is_truthy(interp, &rt::eq(&__t2650, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t2647, __t2649, __t2650])? } else { __t2650 } } }) }, vec![v_V5313, v_V5314, v_V5315, v_V5317, v_W5318, v_W5402, v_W5403, v_Z5406], interp) }) }, vec![v_V5313, v_V5314, v_V5315, v_V5317, v_W5318, v_W5402, v_W5403], interp) }; { let __t2674 = { let __t2651 = v_W5404.clone(); rt::is_cons(&__t2651) }; if rt::is_truthy(interp, &__t2674)? { { let v_W5408 = { let __t2652 = v_W5404.clone(); rt::hd(&__t2652)? }; { let v_W5409 = { let __t2653 = v_W5404.clone(); rt::tl(&__t2653)? }; { let __t2655 = { let __t2654 = v_W5408.clone(); rt::apply_value(interp, v_W5405.clone(), &[__t2654])? }; let __t2656 = v_W5409.clone(); rt::apply_value(interp, __t2655, &[__t2656])? } } } } else { { let __t2673 = { let __t2657 = v_W5404.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t2657])? }; if rt::is_truthy(interp, &__t2673)? { { let v_W5410 = { let __t2658 = v_V5314.clone(); rt::apply_direct(interp, "shen.newpv", &[__t2658])? }; { let __t2659 = v_V5314.clone(); let __t2672 = { let v_W5411 = { let __t2660 = v_V5314.clone(); rt::apply_direct(interp, "shen.newpv", &[__t2660])? }; { let __t2661 = v_V5314.clone(); let __t2671 = { let __t2667 = v_W5404.clone(); let __t2668 = { let __t2662 = v_W5410.clone(); let __t2663 = v_W5411.clone(); rt::cons(&__t2662, &__t2663) }; let __t2669 = v_V5314.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t2667, __t2668, __t2669])?; let __t2670 = { let __t2665 = { let __t2664 = v_W5410.clone(); rt::apply_value(interp, v_W5405.clone(), &[__t2664])? }; let __t2666 = v_W5411.clone(); rt::apply_value(interp, __t2665, &[__t2666])? }; if rt::is_truthy(interp, &rt::eq(&__t2670, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t2667, __t2669, __t2670])? } else { __t2670 } }; rt::apply_direct(interp, "shen.gc", &[__t2661, __t2671])? } }; rt::apply_direct(interp, "shen.gc", &[__t2659, __t2672])? } } } else { Value::bool(false) } } } } } } } } } else { Value::bool(false) }
                                                                                         }
                                                                                     }
                                                                                 } else {
@@ -5682,21 +5789,21 @@ pub fn aot_shen_x2e_l_x2d_rules(interp: &mut Interp, args: &[Value]) -> ShenResu
                                                                                 }
                                                                             };
                                                                             {
-                                                                                let __t2665 = {
-                                                                                    let __t2663 =
+                                                                                let __t2679 = {
+                                                                                    let __t2677 =
                                                                                         v_W5400
                                                                                             .clone(
                                                                                             );
-                                                                                    let __t2664 =
+                                                                                    let __t2678 =
                                                                                         Value::bool(
                                                                                             false,
                                                                                         );
                                                                                     rt::eq(
-                                                                                        &__t2663,
-                                                                                        &__t2664,
+                                                                                        &__t2677,
+                                                                                        &__t2678,
                                                                                     )
                                                                                 };
-                                                                                if match rt::is_truthy(interp, &__t2665) { Ok(b) => b, Err(e) => break Err(e), } { break Ok({ let __t2666 = v_V5315.clone(); let __t2667 = v_W5318.clone(); rt::apply_direct(interp, "shen.unlock", &[__t2666, __t2667])? }); } else { break Ok(v_W5400.clone()); }
+                                                                                if match rt::is_truthy(interp, &__t2679) { Ok(b) => b, Err(e) => break Err(e), } { break Ok({ let __t2680 = v_V5315.clone(); let __t2681 = v_W5318.clone(); rt::apply_direct(interp, "shen.unlock", &[__t2680, __t2681])? }); } else { break Ok(v_W5400.clone()); }
                                                                             }
                                                                         }
                                                                     } else {
@@ -5757,129 +5864,129 @@ pub fn aot_shen_x2e_t_x2a_(interp: &mut Interp, args: &[Value]) -> ShenResult<Va
     loop {
         {
             let v_W5418 = {
-                let __t2668 = v_V5416.clone();
-                let __t2669 = Value::int(1i64);
-                rt::add(&__t2668, &__t2669)?
+                let __t2682 = v_V5416.clone();
+                let __t2683 = Value::int(1i64);
+                rt::add(&__t2682, &__t2683)?
             };
             {
                 let v_W5419 = {
-                    let __t2742 = {
-                        let __t2670 = v_V5415.clone();
-                        rt::apply_direct(interp, "shen.unlocked?", &[__t2670])?
+                    let __t2756 = {
+                        let __t2684 = v_V5415.clone();
+                        rt::apply_direct(interp, "shen.unlocked?", &[__t2684])?
                     };
-                    if rt::is_truthy(interp, &__t2742)? {
+                    if rt::is_truthy(interp, &__t2756)? {
                         {
                             let v_W5420 = {
-                                let __t2671 = v_V5412.clone();
-                                let __t2672 = v_V5414.clone();
-                                rt::apply_direct(interp, "shen.lazyderef", &[__t2671, __t2672])?
+                                let __t2685 = v_V5412.clone();
+                                let __t2686 = v_V5414.clone();
+                                rt::apply_direct(interp, "shen.lazyderef", &[__t2685, __t2686])?
                             };
                             {
-                                let __t2741 = {
-                                    let __t2673 = v_W5420.clone();
-                                    rt::is_cons(&__t2673)
+                                let __t2755 = {
+                                    let __t2687 = v_W5420.clone();
+                                    rt::is_cons(&__t2687)
                                 };
-                                if rt::is_truthy(interp, &__t2741)? {
+                                if rt::is_truthy(interp, &__t2755)? {
                                     {
                                         let v_W5421 = {
-                                            let __t2675 = {
-                                                let __t2674 = v_W5420.clone();
-                                                rt::hd(&__t2674)?
+                                            let __t2689 = {
+                                                let __t2688 = v_W5420.clone();
+                                                rt::hd(&__t2688)?
                                             };
-                                            let __t2676 = v_V5414.clone();
+                                            let __t2690 = v_V5414.clone();
                                             rt::apply_direct(
                                                 interp,
                                                 "shen.lazyderef",
-                                                &[__t2675, __t2676],
+                                                &[__t2689, __t2690],
                                             )?
                                         };
                                         {
-                                            let __t2740 = Value::bool(
+                                            let __t2754 = Value::bool(
                                                 (v_W5421.clone()).as_sym()
                                                     == Some(interp.intern_static("define")),
                                             );
-                                            if rt::is_truthy(interp, &__t2740)? {
+                                            if rt::is_truthy(interp, &__t2754)? {
                                                 {
                                                     let v_W5422 = {
-                                                        let __t2678 = {
-                                                            let __t2677 = v_W5420.clone();
-                                                            rt::tl(&__t2677)?
+                                                        let __t2692 = {
+                                                            let __t2691 = v_W5420.clone();
+                                                            rt::tl(&__t2691)?
                                                         };
-                                                        let __t2679 = v_V5414.clone();
+                                                        let __t2693 = v_V5414.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.lazyderef",
-                                                            &[__t2678, __t2679],
+                                                            &[__t2692, __t2693],
                                                         )?
                                                     };
                                                     {
-                                                        let __t2739 = {
-                                                            let __t2680 = v_W5422.clone();
-                                                            rt::is_cons(&__t2680)
+                                                        let __t2753 = {
+                                                            let __t2694 = v_W5422.clone();
+                                                            rt::is_cons(&__t2694)
                                                         };
-                                                        if rt::is_truthy(interp, &__t2739)? {
+                                                        if rt::is_truthy(interp, &__t2753)? {
                                                             {
                                                                 let v_W5423 = {
-                                                                    let __t2681 = v_W5422.clone();
-                                                                    rt::hd(&__t2681)?
+                                                                    let __t2695 = v_W5422.clone();
+                                                                    rt::hd(&__t2695)?
                                                                 };
                                                                 {
                                                                     let v_W5424 = {
-                                                                        let __t2682 =
+                                                                        let __t2696 =
                                                                             v_W5422.clone();
-                                                                        rt::tl(&__t2682)?
+                                                                        rt::tl(&__t2696)?
                                                                     };
                                                                     {
                                                                         let v_W5425 = {
-                                                                            let __t2683 =
+                                                                            let __t2697 =
                                                                                 v_V5414.clone();
                                                                             rt::apply_direct(
                                                                                 interp,
                                                                                 "shen.newpv",
-                                                                                &[__t2683],
+                                                                                &[__t2697],
                                                                             )?
                                                                         };
                                                                         {
-                                                                            let __t2684 =
+                                                                            let __t2698 =
                                                                                 v_V5414.clone();
-                                                                            let __t2738 = {
+                                                                            let __t2752 = {
                                                                                 let v_W5426 = {
-                                                                                    let __t2685 =
+                                                                                    let __t2699 =
                                                                                         v_V5414
                                                                                             .clone(
                                                                                             );
-                                                                                    rt::apply_direct(interp, "shen.newpv", &[__t2685])?
+                                                                                    rt::apply_direct(interp, "shen.newpv", &[__t2699])?
                                                                                 };
                                                                                 {
-                                                                                    let __t2686 =
+                                                                                    let __t2700 =
                                                                                         v_V5414
                                                                                             .clone(
                                                                                             );
-                                                                                    let __t2737 = {
+                                                                                    let __t2751 = {
                                                                                         let v_W5427 = {
-                                                                                            let __t2687 = v_V5414.clone();
-                                                                                            rt::apply_direct(interp, "shen.newpv", &[__t2687])?
+                                                                                            let __t2701 = v_V5414.clone();
+                                                                                            rt::apply_direct(interp, "shen.newpv", &[__t2701])?
                                                                                         };
                                                                                         {
-                                                                                            let __t2688 = v_V5414.clone();
-                                                                                            let __t2736 = {
-                                                                                                let v_W5428 = { let __t2689 = v_V5414.clone(); rt::apply_direct(interp, "shen.newpv", &[__t2689])? };
+                                                                                            let __t2702 = v_V5414.clone();
+                                                                                            let __t2750 = {
+                                                                                                let v_W5428 = { let __t2703 = v_V5414.clone(); rt::apply_direct(interp, "shen.newpv", &[__t2703])? };
                                                                                                 {
-                                                                                                    let __t2690 = v_V5414.clone();
-                                                                                                    let __t2735 = { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let _ = v_V5414.clone(); let __t2734 = v_V5415.clone(); let __n = v_W5418.clone(); let __t2733 = { let __t2729 = v_W5425.clone(); let __t2730 = { let __t2693 = { let __t2691 = v_W5423.clone(); let __t2692 = v_W5424.clone(); rt::cons(&__t2691, &__t2692) }; aot_shen_x2e_sigxrules(interp, &[__t2693])? }; let __t2731 = v_V5414.clone(); let _ = v_V5415.clone(); let _ = v_W5418.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t2729, __t2730, __t2731])?; let __t2732 = { let __t2725 = v_W5428.clone(); let __t2726 = { let __t2696 = { let __t2694 = v_W5425.clone(); let __t2695 = v_V5414.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2694, __t2695])? }; rt::apply_direct(interp, "fst", &[__t2696])? }; let __t2727 = v_V5414.clone(); let _ = v_V5415.clone(); let _ = v_W5418.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t2725, __t2726, __t2727])?; let __t2728 = { let __t2721 = v_W5426.clone(); let __t2722 = { let __t2699 = { let __t2697 = v_W5425.clone(); let __t2698 = v_V5414.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2697, __t2698])? }; rt::apply_direct(interp, "snd", &[__t2699])? }; let __t2723 = v_V5414.clone(); let _ = v_V5415.clone(); let _ = v_W5418.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t2721, __t2722, __t2723])?; let __t2724 = { let __t2717 = v_W5427.clone(); let __t2718 = { let __t2702 = { let __t2700 = v_W5428.clone(); let __t2701 = v_V5414.clone(); rt::apply_direct(interp, "shen.deref", &[__t2700, __t2701])? }; aot_shen_x2e_freshen_x2d_sig(interp, &[__t2702])? }; let __t2719 = v_V5414.clone(); let _ = v_V5415.clone(); let _ = v_W5418.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t2717, __t2718, __t2719])?; let __t2720 = { let __t2703 = v_W5423.clone(); let __t2704 = v_W5426.clone(); let __t2705 = v_W5427.clone(); let __t2706 = Value::int(1i64); let __t2707 = v_V5414.clone(); let __t2708 = v_V5415.clone(); let __t2709 = v_W5418.clone(); let __t2716 = { let v_V5413 = v_V5413.clone(); let v_V5414 = v_V5414.clone(); let v_V5415 = v_V5415.clone(); let v_V5417 = v_V5417.clone(); let v_W5418 = v_W5418.clone(); let v_W5428 = v_W5428.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let __t2710 = v_W5428.clone(); let __t2711 = v_V5413.clone(); let __t2712 = v_V5414.clone(); let __t2713 = v_V5415.clone(); let __t2714 = v_W5418.clone(); let __t2715 = v_V5417.clone(); rt::apply_direct(interp, "is", &[__t2710, __t2711, __t2712, __t2713, __t2714, __t2715])? }), vec![v_V5413, v_V5414, v_V5415, v_V5417, v_W5418, v_W5428], interp) }; aot_shen_x2e_t_x2a__x2d_rules(interp, &[__t2703, __t2704, __t2705, __t2706, __t2707, __t2708, __t2709, __t2716])? }; if rt::is_truthy(interp, &rt::eq(&__t2720, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t2717, __t2719, __t2720])? } else { __t2720 } }; if rt::is_truthy(interp, &rt::eq(&__t2724, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t2721, __t2723, __t2724])? } else { __t2724 } }; if rt::is_truthy(interp, &rt::eq(&__t2728, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t2725, __t2727, __t2728])? } else { __t2728 } }; if rt::is_truthy(interp, &rt::eq(&__t2732, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t2729, __t2731, __t2732])? } else { __t2732 } }; if rt::is_truthy(interp, &rt::eq(&__t2733, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t2734])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t2734])?; } } __t2733 } };
-                                                                                                    rt::apply_direct(interp, "shen.gc", &[__t2690, __t2735])?
+                                                                                                    let __t2704 = v_V5414.clone();
+                                                                                                    let __t2749 = { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let _ = v_V5414.clone(); let __t2748 = v_V5415.clone(); let __n = v_W5418.clone(); let __t2747 = { let __t2743 = v_W5425.clone(); let __t2744 = { let __t2707 = { let __t2705 = v_W5423.clone(); let __t2706 = v_W5424.clone(); rt::cons(&__t2705, &__t2706) }; aot_shen_x2e_sigxrules(interp, &[__t2707])? }; let __t2745 = v_V5414.clone(); let _ = v_V5415.clone(); let _ = v_W5418.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t2743, __t2744, __t2745])?; let __t2746 = { let __t2739 = v_W5428.clone(); let __t2740 = { let __t2710 = { let __t2708 = v_W5425.clone(); let __t2709 = v_V5414.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2708, __t2709])? }; rt::apply_direct(interp, "fst", &[__t2710])? }; let __t2741 = v_V5414.clone(); let _ = v_V5415.clone(); let _ = v_W5418.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t2739, __t2740, __t2741])?; let __t2742 = { let __t2735 = v_W5426.clone(); let __t2736 = { let __t2713 = { let __t2711 = v_W5425.clone(); let __t2712 = v_V5414.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t2711, __t2712])? }; rt::apply_direct(interp, "snd", &[__t2713])? }; let __t2737 = v_V5414.clone(); let _ = v_V5415.clone(); let _ = v_W5418.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t2735, __t2736, __t2737])?; let __t2738 = { let __t2731 = v_W5427.clone(); let __t2732 = { let __t2716 = { let __t2714 = v_W5428.clone(); let __t2715 = v_V5414.clone(); rt::apply_direct(interp, "shen.deref", &[__t2714, __t2715])? }; aot_shen_x2e_freshen_x2d_sig(interp, &[__t2716])? }; let __t2733 = v_V5414.clone(); let _ = v_V5415.clone(); let _ = v_W5418.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t2731, __t2732, __t2733])?; let __t2734 = { let __t2717 = v_W5423.clone(); let __t2718 = v_W5426.clone(); let __t2719 = v_W5427.clone(); let __t2720 = Value::int(1i64); let __t2721 = v_V5414.clone(); let __t2722 = v_V5415.clone(); let __t2723 = v_W5418.clone(); let __t2730 = { let v_V5413 = v_V5413.clone(); let v_V5414 = v_V5414.clone(); let v_V5415 = v_V5415.clone(); let v_V5417 = v_V5417.clone(); let v_W5418 = v_W5418.clone(); let v_W5428 = v_W5428.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let __t2724 = v_W5428.clone(); let __t2725 = v_V5413.clone(); let __t2726 = v_V5414.clone(); let __t2727 = v_V5415.clone(); let __t2728 = v_W5418.clone(); let __t2729 = v_V5417.clone(); rt::apply_direct(interp, "is", &[__t2724, __t2725, __t2726, __t2727, __t2728, __t2729])? }), vec![v_V5413, v_V5414, v_V5415, v_V5417, v_W5418, v_W5428], interp) }; aot_shen_x2e_t_x2a__x2d_rules(interp, &[__t2717, __t2718, __t2719, __t2720, __t2721, __t2722, __t2723, __t2730])? }; if rt::is_truthy(interp, &rt::eq(&__t2734, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t2731, __t2733, __t2734])? } else { __t2734 } }; if rt::is_truthy(interp, &rt::eq(&__t2738, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t2735, __t2737, __t2738])? } else { __t2738 } }; if rt::is_truthy(interp, &rt::eq(&__t2742, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t2739, __t2741, __t2742])? } else { __t2742 } }; if rt::is_truthy(interp, &rt::eq(&__t2746, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t2743, __t2745, __t2746])? } else { __t2746 } }; if rt::is_truthy(interp, &rt::eq(&__t2747, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t2748])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t2748])?; } } __t2747 } };
+                                                                                                    rt::apply_direct(interp, "shen.gc", &[__t2704, __t2749])?
                                                                                                 }
                                                                                             };
-                                                                                            rt::apply_direct(interp, "shen.gc", &[__t2688, __t2736])?
+                                                                                            rt::apply_direct(interp, "shen.gc", &[__t2702, __t2750])?
                                                                                         }
                                                                                     };
-                                                                                    rt::apply_direct(interp, "shen.gc", &[__t2686, __t2737])?
+                                                                                    rt::apply_direct(interp, "shen.gc", &[__t2700, __t2751])?
                                                                                 }
                                                                             };
                                                                             rt::apply_direct(
                                                                                 interp,
                                                                                 "shen.gc",
-                                                                                &[__t2684, __t2738],
+                                                                                &[__t2698, __t2752],
                                                                             )?
                                                                         }
                                                                     }
@@ -5905,19 +6012,19 @@ pub fn aot_shen_x2e_t_x2a_(interp: &mut Interp, args: &[Value]) -> ShenResult<Va
                     }
                 };
                 {
-                    let __t2745 = {
-                        let __t2743 = v_W5419.clone();
-                        let __t2744 = Value::bool(false);
-                        rt::eq(&__t2743, &__t2744)
+                    let __t2759 = {
+                        let __t2757 = v_W5419.clone();
+                        let __t2758 = Value::bool(false);
+                        rt::eq(&__t2757, &__t2758)
                     };
-                    if match rt::is_truthy(interp, &__t2745) {
+                    if match rt::is_truthy(interp, &__t2759) {
                         Ok(b) => b,
                         Err(e) => break Err(e),
                     } {
                         break Ok({
-                            let __t2746 = v_V5415.clone();
-                            let __t2747 = v_W5418.clone();
-                            rt::apply_direct(interp, "shen.unlock", &[__t2746, __t2747])?
+                            let __t2760 = v_V5415.clone();
+                            let __t2761 = v_W5418.clone();
+                            rt::apply_direct(interp, "shen.unlock", &[__t2760, __t2761])?
                         });
                     } else {
                         break Ok(v_W5419.clone());
@@ -5947,41 +6054,41 @@ pub fn aot_shen_x2e_sigxrules(interp: &mut Interp, args: &[Value]) -> ShenResult
     loop {
         {
             let v_W5430 = {
-                let __t2749 = {
+                let __t2763 = {
                     rt::make_aot_closure(
                         "<lambda>",
                         1,
                         move |interp, args| {
                             let v_Z5431 = args[0].clone();
                             Ok({
-                                let __t2748 = v_Z5431.clone();
-                                aot_shen_x2e__x3c_sig_x2a_rules_x3e_(interp, &[__t2748])?
+                                let __t2762 = v_Z5431.clone();
+                                aot_shen_x2e__x3c_sig_x2a_rules_x3e_(interp, &[__t2762])?
                             })
                         },
                         Vec::new(),
                         interp,
                     )
                 };
-                let __t2750 = v_V5429.clone();
-                rt::apply_direct(interp, "compile", &[__t2749, __t2750])?
+                let __t2764 = v_V5429.clone();
+                rt::apply_direct(interp, "compile", &[__t2763, __t2764])?
             };
             break Ok({
-                let __t2752 = {
-                    let __t2751 = v_W5430.clone();
-                    rt::apply_direct(interp, "fst", &[__t2751])?
+                let __t2766 = {
+                    let __t2765 = v_W5430.clone();
+                    rt::apply_direct(interp, "fst", &[__t2765])?
                 };
-                let __t2757 = {
-                    let __t2754 = {
+                let __t2771 = {
+                    let __t2768 = {
                         rt::make_aot_closure(
                             "<lambda>",
                             1,
                             move |interp, args| {
                                 let v_Z5432 = args[0].clone();
                                 Ok({
-                                    let __t2753 = v_Z5432.clone();
+                                    let __t2767 = v_Z5432.clone();
                                     aot_shen_x2e_unmark_x2d_rule_x2d_custom_x2d_patterns(
                                         interp,
-                                        &[__t2753],
+                                        &[__t2767],
                                     )?
                                 })
                             },
@@ -5989,13 +6096,13 @@ pub fn aot_shen_x2e_sigxrules(interp: &mut Interp, args: &[Value]) -> ShenResult
                             interp,
                         )
                     };
-                    let __t2756 = {
-                        let __t2755 = v_W5430.clone();
-                        rt::apply_direct(interp, "snd", &[__t2755])?
+                    let __t2770 = {
+                        let __t2769 = v_W5430.clone();
+                        rt::apply_direct(interp, "snd", &[__t2769])?
                     };
-                    rt::apply_direct(interp, "map", &[__t2754, __t2756])?
+                    rt::apply_direct(interp, "map", &[__t2768, __t2770])?
                 };
-                rt::apply_direct(interp, "@p", &[__t2752, __t2757])?
+                rt::apply_direct(interp, "@p", &[__t2766, __t2771])?
             });
         }
     }
@@ -6022,27 +6129,27 @@ pub fn aot_shen_x2e_unmark_x2d_rule_x2d_custom_x2d_patterns(
     #[allow(clippy::never_loop)]
     loop {
         {
-            let __t2768 = {
-                let __t2760 = v_V5433.clone();
-                rt::apply_direct(interp, "tuple?", &[__t2760])?
+            let __t2782 = {
+                let __t2774 = v_V5433.clone();
+                rt::apply_direct(interp, "tuple?", &[__t2774])?
             };
-            if match rt::is_truthy(interp, &__t2768) {
+            if match rt::is_truthy(interp, &__t2782) {
                 Ok(b) => b,
                 Err(e) => break Err(e),
             } {
                 break Ok({
-                    let __t2765 = {
-                        let __t2762 = {
+                    let __t2779 = {
+                        let __t2776 = {
                             rt::make_aot_closure(
                                 "<lambda>",
                                 1,
                                 move |interp, args| {
                                     let v_Z5434 = args[0].clone();
                                     Ok({
-                                        let __t2761 = v_Z5434.clone();
+                                        let __t2775 = v_Z5434.clone();
                                         aot_shen_x2e_unmark_x2d_custom_x2d_pattern(
                                             interp,
-                                            &[__t2761],
+                                            &[__t2775],
                                         )?
                                     })
                                 },
@@ -6050,30 +6157,30 @@ pub fn aot_shen_x2e_unmark_x2d_rule_x2d_custom_x2d_patterns(
                                 interp,
                             )
                         };
-                        let __t2764 = {
-                            let __t2763 = v_V5433.clone();
-                            rt::apply_direct(interp, "fst", &[__t2763])?
+                        let __t2778 = {
+                            let __t2777 = v_V5433.clone();
+                            rt::apply_direct(interp, "fst", &[__t2777])?
                         };
-                        rt::apply_direct(interp, "map", &[__t2762, __t2764])?
+                        rt::apply_direct(interp, "map", &[__t2776, __t2778])?
                     };
-                    let __t2767 = {
-                        let __t2766 = v_V5433.clone();
-                        rt::apply_direct(interp, "snd", &[__t2766])?
+                    let __t2781 = {
+                        let __t2780 = v_V5433.clone();
+                        rt::apply_direct(interp, "snd", &[__t2780])?
                     };
-                    rt::apply_direct(interp, "@p", &[__t2765, __t2767])?
+                    rt::apply_direct(interp, "@p", &[__t2779, __t2781])?
                 });
             } else {
                 {
-                    let __t2759 = Value::bool(true);
-                    if match rt::is_truthy(interp, &__t2759) {
+                    let __t2773 = Value::bool(true);
+                    if match rt::is_truthy(interp, &__t2773) {
                         Ok(b) => b,
                         Err(e) => break Err(e),
                     } {
                         break Ok({
-                            let __t2758 = Value::sym(
+                            let __t2772 = Value::sym(
                                 interp.intern_static("shen.unmark-rule-custom-patterns"),
                             );
-                            rt::apply_direct(interp, "shen.f-error", &[__t2758])?
+                            rt::apply_direct(interp, "shen.f-error", &[__t2772])?
                         });
                     } else {
                         break Err(ShenError::new("cond: no clause matched"));
@@ -6112,148 +6219,148 @@ pub fn aot_shen_x2e_unmark_x2d_custom_x2d_pattern(
     #[allow(clippy::never_loop)]
     loop {
         {
-            let __t2805 = {
-                let __t2798 = {
-                    let __t2778 = v_V5435.clone();
-                    rt::is_cons(&__t2778)
+            let __t2819 = {
+                let __t2812 = {
+                    let __t2792 = v_V5435.clone();
+                    rt::is_cons(&__t2792)
                 };
-                if !rt::is_truthy(interp, &__t2798)? {
+                if !rt::is_truthy(interp, &__t2812)? {
                     Value::bool(false)
                 } else {
-                    let __t2799 = {
-                        let __t2796 = Value::bool(
+                    let __t2813 = {
+                        let __t2810 = Value::bool(
                             ({
-                                let __t2779 = v_V5435.clone();
-                                rt::hd(&__t2779)?
+                                let __t2793 = v_V5435.clone();
+                                rt::hd(&__t2793)?
                             })
                             .as_sym()
                                 == Some(interp.intern_static("@p")),
                         );
-                        if !rt::is_truthy(interp, &__t2796)? {
+                        if !rt::is_truthy(interp, &__t2810)? {
                             Value::bool(false)
                         } else {
-                            let __t2797 = {
-                                let __t2794 = {
-                                    let __t2781 = {
-                                        let __t2780 = v_V5435.clone();
-                                        rt::tl(&__t2780)?
+                            let __t2811 = {
+                                let __t2808 = {
+                                    let __t2795 = {
+                                        let __t2794 = v_V5435.clone();
+                                        rt::tl(&__t2794)?
                                     };
-                                    rt::is_cons(&__t2781)
+                                    rt::is_cons(&__t2795)
                                 };
-                                if !rt::is_truthy(interp, &__t2794)? {
+                                if !rt::is_truthy(interp, &__t2808)? {
                                     Value::bool(false)
                                 } else {
-                                    let __t2795 = {
-                                        let __t2792 = Value::bool(
+                                    let __t2809 = {
+                                        let __t2806 = Value::bool(
                                             ({
-                                                let __t2783 = {
-                                                    let __t2782 = v_V5435.clone();
-                                                    rt::tl(&__t2782)?
+                                                let __t2797 = {
+                                                    let __t2796 = v_V5435.clone();
+                                                    rt::tl(&__t2796)?
                                                 };
-                                                rt::hd(&__t2783)?
+                                                rt::hd(&__t2797)?
                                             })
                                             .as_sym()
                                                 == Some(
                                                     interp.intern_static("shen.custom-pattern"),
                                                 ),
                                         );
-                                        if !rt::is_truthy(interp, &__t2792)? {
+                                        if !rt::is_truthy(interp, &__t2806)? {
                                             Value::bool(false)
                                         } else {
-                                            let __t2793 = {
-                                                let __t2790 = {
-                                                    let __t2786 = {
-                                                        let __t2785 = {
-                                                            let __t2784 = v_V5435.clone();
-                                                            rt::tl(&__t2784)?
+                                            let __t2807 = {
+                                                let __t2804 = {
+                                                    let __t2800 = {
+                                                        let __t2799 = {
+                                                            let __t2798 = v_V5435.clone();
+                                                            rt::tl(&__t2798)?
                                                         };
-                                                        rt::tl(&__t2785)?
+                                                        rt::tl(&__t2799)?
                                                     };
-                                                    rt::is_cons(&__t2786)
+                                                    rt::is_cons(&__t2800)
                                                 };
-                                                if !rt::is_truthy(interp, &__t2790)? {
+                                                if !rt::is_truthy(interp, &__t2804)? {
                                                     Value::bool(false)
                                                 } else {
-                                                    let __t2791 = Value::bool(
+                                                    let __t2805 = Value::bool(
                                                         ({
-                                                            let __t2789 = {
-                                                                let __t2788 = {
-                                                                    let __t2787 = v_V5435.clone();
-                                                                    rt::tl(&__t2787)?
+                                                            let __t2803 = {
+                                                                let __t2802 = {
+                                                                    let __t2801 = v_V5435.clone();
+                                                                    rt::tl(&__t2801)?
                                                                 };
-                                                                rt::tl(&__t2788)?
+                                                                rt::tl(&__t2802)?
                                                             };
-                                                            rt::tl(&__t2789)?
+                                                            rt::tl(&__t2803)?
                                                         })
                                                         .is_nil(),
                                                     );
-                                                    Value::bool(rt::is_truthy(interp, &__t2791)?)
+                                                    Value::bool(rt::is_truthy(interp, &__t2805)?)
                                                 }
                                             };
-                                            Value::bool(rt::is_truthy(interp, &__t2793)?)
+                                            Value::bool(rt::is_truthy(interp, &__t2807)?)
                                         }
                                     };
-                                    Value::bool(rt::is_truthy(interp, &__t2795)?)
+                                    Value::bool(rt::is_truthy(interp, &__t2809)?)
                                 }
                             };
-                            Value::bool(rt::is_truthy(interp, &__t2797)?)
+                            Value::bool(rt::is_truthy(interp, &__t2811)?)
                         }
                     };
-                    Value::bool(rt::is_truthy(interp, &__t2799)?)
+                    Value::bool(rt::is_truthy(interp, &__t2813)?)
                 }
             };
-            if match rt::is_truthy(interp, &__t2805) {
+            if match rt::is_truthy(interp, &__t2819) {
                 Ok(b) => b,
                 Err(e) => break Err(e),
             } {
                 {
-                    let __t2804 = {
-                        let __t2803 = {
-                            let __t2802 = {
-                                let __t2801 = {
-                                    let __t2800 = v_V5435.clone();
-                                    rt::tl(&__t2800)?
+                    let __t2818 = {
+                        let __t2817 = {
+                            let __t2816 = {
+                                let __t2815 = {
+                                    let __t2814 = v_V5435.clone();
+                                    rt::tl(&__t2814)?
                                 };
-                                rt::tl(&__t2801)?
+                                rt::tl(&__t2815)?
                             };
-                            rt::hd(&__t2802)?
+                            rt::hd(&__t2816)?
                         };
-                        aot_shen_x2e_curry(interp, &[__t2803])?
+                        aot_shen_x2e_curry(interp, &[__t2817])?
                     };
-                    v_V5435 = __t2804;
+                    v_V5435 = __t2818;
                     continue;
                 }
             } else {
                 {
-                    let __t2777 = {
-                        let __t2770 = v_V5435.clone();
-                        rt::is_cons(&__t2770)
+                    let __t2791 = {
+                        let __t2784 = v_V5435.clone();
+                        rt::is_cons(&__t2784)
                     };
-                    if match rt::is_truthy(interp, &__t2777) {
+                    if match rt::is_truthy(interp, &__t2791) {
                         Ok(b) => b,
                         Err(e) => break Err(e),
                     } {
                         break Ok({
-                            let __t2773 = {
-                                let __t2772 = {
-                                    let __t2771 = v_V5435.clone();
-                                    rt::hd(&__t2771)?
+                            let __t2787 = {
+                                let __t2786 = {
+                                    let __t2785 = v_V5435.clone();
+                                    rt::hd(&__t2785)?
                                 };
-                                aot_shen_x2e_unmark_x2d_custom_x2d_pattern(interp, &[__t2772])?
+                                aot_shen_x2e_unmark_x2d_custom_x2d_pattern(interp, &[__t2786])?
                             };
-                            let __t2776 = {
-                                let __t2775 = {
-                                    let __t2774 = v_V5435.clone();
-                                    rt::tl(&__t2774)?
+                            let __t2790 = {
+                                let __t2789 = {
+                                    let __t2788 = v_V5435.clone();
+                                    rt::tl(&__t2788)?
                                 };
-                                aot_shen_x2e_unmark_x2d_custom_x2d_pattern(interp, &[__t2775])?
+                                aot_shen_x2e_unmark_x2d_custom_x2d_pattern(interp, &[__t2789])?
                             };
-                            rt::cons(&__t2773, &__t2776)
+                            rt::cons(&__t2787, &__t2790)
                         });
                     } else {
                         {
-                            let __t2769 = Value::bool(true);
-                            if match rt::is_truthy(interp, &__t2769) {
+                            let __t2783 = Value::bool(true);
+                            if match rt::is_truthy(interp, &__t2783) {
                                 Ok(b) => b,
                                 Err(e) => break Err(e),
                             } {
@@ -6298,47 +6405,47 @@ pub fn aot_shen_x2e__x3c_sig_x2a_rules_x3e_(
     loop {
         {
             let v_W5437 = {
-                let __t2831 = {
-                    let __t2806 = v_V5436.clone();
-                    rt::is_cons(&__t2806)
+                let __t2845 = {
+                    let __t2820 = v_V5436.clone();
+                    rt::is_cons(&__t2820)
                 };
-                if rt::is_truthy(interp, &__t2831)? {
+                if rt::is_truthy(interp, &__t2845)? {
                     {
                         let v_W5438 = {
-                            let __t2807 = v_V5436.clone();
-                            rt::apply_direct(interp, "tail", &[__t2807])?
+                            let __t2821 = v_V5436.clone();
+                            rt::apply_direct(interp, "tail", &[__t2821])?
                         };
                         {
-                            let __t2830 = {
-                                let __t2808 = v_W5438.clone();
-                                let __t2809 = Value::sym(interp.intern_static("{"));
-                                rt::apply_direct(interp, "shen.hds=?", &[__t2808, __t2809])?
+                            let __t2844 = {
+                                let __t2822 = v_W5438.clone();
+                                let __t2823 = Value::sym(interp.intern_static("{"));
+                                rt::apply_direct(interp, "shen.hds=?", &[__t2822, __t2823])?
                             };
-                            if rt::is_truthy(interp, &__t2830)? {
+                            if rt::is_truthy(interp, &__t2844)? {
                                 {
                                     let v_W5439 = {
-                                        let __t2810 = v_W5438.clone();
-                                        rt::apply_direct(interp, "tail", &[__t2810])?
+                                        let __t2824 = v_W5438.clone();
+                                        rt::apply_direct(interp, "tail", &[__t2824])?
                                     };
                                     {
                                         let v_W5440 = {
-                                            let __t2811 = v_W5439.clone();
+                                            let __t2825 = v_W5439.clone();
                                             rt::apply_direct(
                                                 interp,
                                                 "shen.<signature>",
-                                                &[__t2811],
+                                                &[__t2825],
                                             )?
                                         };
                                         {
-                                            let __t2829 = {
-                                                let __t2812 = v_W5440.clone();
+                                            let __t2843 = {
+                                                let __t2826 = v_W5440.clone();
                                                 rt::apply_direct(
                                                     interp,
                                                     "shen.parse-failure?",
-                                                    &[__t2812],
+                                                    &[__t2826],
                                                 )?
                                             };
-                                            if rt::is_truthy(interp, &__t2829)? {
+                                            if rt::is_truthy(interp, &__t2843)? {
                                                 {
                                                     rt::apply_direct(
                                                         interp,
@@ -6349,59 +6456,59 @@ pub fn aot_shen_x2e__x3c_sig_x2a_rules_x3e_(
                                             } else {
                                                 {
                                                     let v_W5441 = {
-                                                        let __t2813 = v_W5440.clone();
+                                                        let __t2827 = v_W5440.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.<-out",
-                                                            &[__t2813],
+                                                            &[__t2827],
                                                         )?
                                                     };
                                                     {
                                                         let v_W5442 = {
-                                                            let __t2814 = v_W5440.clone();
+                                                            let __t2828 = v_W5440.clone();
                                                             rt::apply_direct(
                                                                 interp,
                                                                 "shen.in->",
-                                                                &[__t2814],
+                                                                &[__t2828],
                                                             )?
                                                         };
                                                         {
-                                                            let __t2828 = {
-                                                                let __t2815 = v_W5442.clone();
-                                                                let __t2816 = Value::sym(
+                                                            let __t2842 = {
+                                                                let __t2829 = v_W5442.clone();
+                                                                let __t2830 = Value::sym(
                                                                     interp.intern_static("}"),
                                                                 );
                                                                 rt::apply_direct(
                                                                     interp,
                                                                     "shen.hds=?",
-                                                                    &[__t2815, __t2816],
+                                                                    &[__t2829, __t2830],
                                                                 )?
                                                             };
-                                                            if rt::is_truthy(interp, &__t2828)? {
+                                                            if rt::is_truthy(interp, &__t2842)? {
                                                                 {
                                                                     let v_W5443 = {
-                                                                        let __t2817 =
+                                                                        let __t2831 =
                                                                             v_W5442.clone();
                                                                         rt::apply_direct(
                                                                             interp,
                                                                             "tail",
-                                                                            &[__t2817],
+                                                                            &[__t2831],
                                                                         )?
                                                                     };
                                                                     {
                                                                         let v_W5444 = {
-                                                                            let __t2818 =
+                                                                            let __t2832 =
                                                                                 v_W5443.clone();
-                                                                            aot_shen_x2e__x3c_rules_x2a__x3e_(interp, &[__t2818])?
+                                                                            aot_shen_x2e__x3c_rules_x2a__x3e_(interp, &[__t2832])?
                                                                         };
                                                                         {
-                                                                            let __t2827 = {
-                                                                                let __t2819 =
+                                                                            let __t2841 = {
+                                                                                let __t2833 =
                                                                                     v_W5444.clone();
-                                                                                rt::apply_direct(interp, "shen.parse-failure?", &[__t2819])?
+                                                                                rt::apply_direct(interp, "shen.parse-failure?", &[__t2833])?
                                                                             };
                                                                             if rt::is_truthy(
-                                                                                interp, &__t2827,
+                                                                                interp, &__t2841,
                                                                             )? {
                                                                                 {
                                                                                     rt::apply_direct(interp, "shen.parse-failure", &[])?
@@ -6409,25 +6516,25 @@ pub fn aot_shen_x2e__x3c_sig_x2a_rules_x3e_(
                                                                             } else {
                                                                                 {
                                                                                     let v_W5445 = {
-                                                                                        let __t2820 = v_W5444.clone();
-                                                                                        rt::apply_direct(interp, "shen.<-out", &[__t2820])?
+                                                                                        let __t2834 = v_W5444.clone();
+                                                                                        rt::apply_direct(interp, "shen.<-out", &[__t2834])?
                                                                                     };
                                                                                     {
                                                                                         let v_W5446 = {
-                                                                                            let __t2821 = v_W5444.clone();
-                                                                                            rt::apply_direct(interp, "shen.in->", &[__t2821])?
+                                                                                            let __t2835 = v_W5444.clone();
+                                                                                            rt::apply_direct(interp, "shen.in->", &[__t2835])?
                                                                                         };
                                                                                         {
-                                                                                            let __t2822 = v_W5446.clone();
-                                                                                            let __t2826 = {
-                                                                                                let v_W5447 = { let __t2823 = v_W5441.clone(); aot_shen_x2e_rectify_x2d_type(interp, &[__t2823])? };
+                                                                                            let __t2836 = v_W5446.clone();
+                                                                                            let __t2840 = {
+                                                                                                let v_W5447 = { let __t2837 = v_W5441.clone(); aot_shen_x2e_rectify_x2d_type(interp, &[__t2837])? };
                                                                                                 {
-                                                                                                    let __t2824 = v_W5447.clone();
-                                                                                                    let __t2825 = v_W5445.clone();
-                                                                                                    rt::apply_direct(interp, "@p", &[__t2824, __t2825])?
+                                                                                                    let __t2838 = v_W5447.clone();
+                                                                                                    let __t2839 = v_W5445.clone();
+                                                                                                    rt::apply_direct(interp, "@p", &[__t2838, __t2839])?
                                                                                                 }
                                                                                             };
-                                                                                            rt::apply_direct(interp, "shen.comb", &[__t2822, __t2826])?
+                                                                                            rt::apply_direct(interp, "shen.comb", &[__t2836, __t2840])?
                                                                                         }
                                                                                     }
                                                                                 }
@@ -6465,11 +6572,11 @@ pub fn aot_shen_x2e__x3c_sig_x2a_rules_x3e_(
                 }
             };
             {
-                let __t2833 = {
-                    let __t2832 = v_W5437.clone();
-                    rt::apply_direct(interp, "shen.parse-failure?", &[__t2832])?
+                let __t2847 = {
+                    let __t2846 = v_W5437.clone();
+                    rt::apply_direct(interp, "shen.parse-failure?", &[__t2846])?
                 };
-                if match rt::is_truthy(interp, &__t2833) {
+                if match rt::is_truthy(interp, &__t2847) {
                     Ok(b) => b,
                     Err(e) => break Err(e),
                 } {
@@ -6501,41 +6608,41 @@ pub fn aot_shen_x2e_freshen_x2d_sig(interp: &mut Interp, args: &[Value]) -> Shen
     loop {
         {
             let v_W5449 = {
-                let __t2834 = v_V5448.clone();
-                rt::apply_direct(interp, "shen.extract-vars", &[__t2834])?
+                let __t2848 = v_V5448.clone();
+                rt::apply_direct(interp, "shen.extract-vars", &[__t2848])?
             };
             {
                 let v_W5450 = {
-                    let __t2840 = {
+                    let __t2854 = {
                         rt::make_aot_closure(
                             "<lambda>",
                             1,
                             move |interp, args| {
                                 let v_Z5451 = args[0].clone();
                                 Ok({
-                                    let __t2835 = v_Z5451.clone();
-                                    let __t2839 = {
-                                        let __t2838 = {
-                                            let __t2836 = Value::sym(interp.intern_static("&"));
-                                            let __t2837 = v_Z5451.clone();
-                                            rt::apply_direct(interp, "concat", &[__t2836, __t2837])?
+                                    let __t2849 = v_Z5451.clone();
+                                    let __t2853 = {
+                                        let __t2852 = {
+                                            let __t2850 = Value::sym(interp.intern_static("&"));
+                                            let __t2851 = v_Z5451.clone();
+                                            rt::apply_direct(interp, "concat", &[__t2850, __t2851])?
                                         };
-                                        aot_shen_x2e_freshterm(interp, &[__t2838])?
+                                        aot_shen_x2e_freshterm(interp, &[__t2852])?
                                     };
-                                    rt::cons(&__t2835, &__t2839)
+                                    rt::cons(&__t2849, &__t2853)
                                 })
                             },
                             Vec::new(),
                             interp,
                         )
                     };
-                    let __t2841 = v_W5449.clone();
-                    rt::apply_direct(interp, "map", &[__t2840, __t2841])?
+                    let __t2855 = v_W5449.clone();
+                    rt::apply_direct(interp, "map", &[__t2854, __t2855])?
                 };
                 break Ok({
-                    let __t2842 = v_W5450.clone();
-                    let __t2843 = v_V5448.clone();
-                    aot_shen_x2e_freshen_x2d_type(interp, &[__t2842, __t2843])?
+                    let __t2856 = v_W5450.clone();
+                    let __t2857 = v_V5448.clone();
+                    aot_shen_x2e_freshen_x2d_type(interp, &[__t2856, __t2857])?
                 });
             }
         }
@@ -6562,74 +6669,74 @@ pub fn aot_shen_x2e_freshen_x2d_type(interp: &mut Interp, args: &[Value]) -> She
     #[allow(clippy::never_loop)]
     loop {
         {
-            let __t2862 = Value::bool((v_V5452.clone()).is_nil());
-            if match rt::is_truthy(interp, &__t2862) {
+            let __t2876 = Value::bool((v_V5452.clone()).is_nil());
+            if match rt::is_truthy(interp, &__t2876) {
                 Ok(b) => b,
                 Err(e) => break Err(e),
             } {
                 break Ok(v_V5453.clone());
             } else {
                 {
-                    let __t2861 = {
-                        let __t2849 = {
-                            let __t2846 = v_V5452.clone();
-                            rt::is_cons(&__t2846)
+                    let __t2875 = {
+                        let __t2863 = {
+                            let __t2860 = v_V5452.clone();
+                            rt::is_cons(&__t2860)
                         };
-                        if !rt::is_truthy(interp, &__t2849)? {
+                        if !rt::is_truthy(interp, &__t2863)? {
                             Value::bool(false)
                         } else {
-                            let __t2850 = {
-                                let __t2848 = {
-                                    let __t2847 = v_V5452.clone();
-                                    rt::hd(&__t2847)?
+                            let __t2864 = {
+                                let __t2862 = {
+                                    let __t2861 = v_V5452.clone();
+                                    rt::hd(&__t2861)?
                                 };
-                                rt::is_cons(&__t2848)
+                                rt::is_cons(&__t2862)
                             };
-                            Value::bool(rt::is_truthy(interp, &__t2850)?)
+                            Value::bool(rt::is_truthy(interp, &__t2864)?)
                         }
                     };
-                    if match rt::is_truthy(interp, &__t2861) {
+                    if match rt::is_truthy(interp, &__t2875) {
                         Ok(b) => b,
                         Err(e) => break Err(e),
                     } {
                         {
-                            let __t2852 = {
-                                let __t2851 = v_V5452.clone();
-                                rt::tl(&__t2851)?
+                            let __t2866 = {
+                                let __t2865 = v_V5452.clone();
+                                rt::tl(&__t2865)?
                             };
-                            let __t2860 = {
-                                let __t2855 = {
-                                    let __t2854 = {
-                                        let __t2853 = v_V5452.clone();
-                                        rt::hd(&__t2853)?
+                            let __t2874 = {
+                                let __t2869 = {
+                                    let __t2868 = {
+                                        let __t2867 = v_V5452.clone();
+                                        rt::hd(&__t2867)?
                                     };
-                                    rt::tl(&__t2854)?
+                                    rt::tl(&__t2868)?
                                 };
-                                let __t2858 = {
-                                    let __t2857 = {
-                                        let __t2856 = v_V5452.clone();
-                                        rt::hd(&__t2856)?
+                                let __t2872 = {
+                                    let __t2871 = {
+                                        let __t2870 = v_V5452.clone();
+                                        rt::hd(&__t2870)?
                                     };
-                                    rt::hd(&__t2857)?
+                                    rt::hd(&__t2871)?
                                 };
-                                let __t2859 = v_V5453.clone();
-                                rt::apply_direct(interp, "subst", &[__t2855, __t2858, __t2859])?
+                                let __t2873 = v_V5453.clone();
+                                rt::apply_direct(interp, "subst", &[__t2869, __t2872, __t2873])?
                             };
-                            v_V5452 = __t2852;
-                            v_V5453 = __t2860;
+                            v_V5452 = __t2866;
+                            v_V5453 = __t2874;
                             continue;
                         }
                     } else {
                         {
-                            let __t2845 = Value::bool(true);
-                            if match rt::is_truthy(interp, &__t2845) {
+                            let __t2859 = Value::bool(true);
+                            if match rt::is_truthy(interp, &__t2859) {
                                 Ok(b) => b,
                                 Err(e) => break Err(e),
                             } {
                                 break Ok({
-                                    let __t2844 =
+                                    let __t2858 =
                                         Value::sym(interp.intern_static("shen.freshen-type"));
-                                    rt::apply_direct(interp, "shen.f-error", &[__t2844])?
+                                    rt::apply_direct(interp, "shen.f-error", &[__t2858])?
                                 });
                             } else {
                                 break Err(ShenError::new("cond: no clause matched"));
@@ -6662,77 +6769,77 @@ pub fn aot_shen_x2e__x3c_rules_x2a__x3e_(interp: &mut Interp, args: &[Value]) ->
         {
             let v_W5455 = {
                 let v_W5456 = {
-                    let __t2863 = v_V5454.clone();
-                    aot_shen_x2e__x3c_rule_x2a__x3e_(interp, &[__t2863])?
+                    let __t2877 = v_V5454.clone();
+                    aot_shen_x2e__x3c_rule_x2a__x3e_(interp, &[__t2877])?
                 };
                 {
-                    let __t2876 = {
-                        let __t2864 = v_W5456.clone();
-                        rt::apply_direct(interp, "shen.parse-failure?", &[__t2864])?
+                    let __t2890 = {
+                        let __t2878 = v_W5456.clone();
+                        rt::apply_direct(interp, "shen.parse-failure?", &[__t2878])?
                     };
-                    if rt::is_truthy(interp, &__t2876)? {
+                    if rt::is_truthy(interp, &__t2890)? {
                         {
                             rt::apply_direct(interp, "shen.parse-failure", &[])?
                         }
                     } else {
                         {
                             let v_W5457 = {
-                                let __t2865 = v_W5456.clone();
-                                rt::apply_direct(interp, "shen.<-out", &[__t2865])?
+                                let __t2879 = v_W5456.clone();
+                                rt::apply_direct(interp, "shen.<-out", &[__t2879])?
                             };
                             {
                                 let v_W5458 = {
-                                    let __t2866 = v_W5456.clone();
-                                    rt::apply_direct(interp, "shen.in->", &[__t2866])?
+                                    let __t2880 = v_W5456.clone();
+                                    rt::apply_direct(interp, "shen.in->", &[__t2880])?
                                 };
                                 {
                                     let v_W5459 = {
-                                        let __t2867 = v_W5458.clone();
-                                        aot_shen_x2e__x3c_rules_x2a__x3e_(interp, &[__t2867])?
+                                        let __t2881 = v_W5458.clone();
+                                        aot_shen_x2e__x3c_rules_x2a__x3e_(interp, &[__t2881])?
                                     };
                                     {
-                                        let __t2875 = {
-                                            let __t2868 = v_W5459.clone();
+                                        let __t2889 = {
+                                            let __t2882 = v_W5459.clone();
                                             rt::apply_direct(
                                                 interp,
                                                 "shen.parse-failure?",
-                                                &[__t2868],
+                                                &[__t2882],
                                             )?
                                         };
-                                        if rt::is_truthy(interp, &__t2875)? {
+                                        if rt::is_truthy(interp, &__t2889)? {
                                             {
                                                 rt::apply_direct(interp, "shen.parse-failure", &[])?
                                             }
                                         } else {
                                             {
                                                 let v_W5460 = {
-                                                    let __t2869 = v_W5459.clone();
+                                                    let __t2883 = v_W5459.clone();
                                                     rt::apply_direct(
                                                         interp,
                                                         "shen.<-out",
-                                                        &[__t2869],
+                                                        &[__t2883],
                                                     )?
                                                 };
                                                 {
                                                     let v_W5461 = {
-                                                        let __t2870 = v_W5459.clone();
+                                                        let __t2884 = v_W5459.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.in->",
-                                                            &[__t2870],
+                                                            &[__t2884],
                                                         )?
                                                     };
                                                     {
-                                                        let __t2871 = v_W5461.clone();
-                                                        let __t2874 = {
-                                                            let __t2872 = v_W5457.clone();
-                                                            let __t2873 = v_W5460.clone();
-                                                            rt::cons(&__t2872, &__t2873)
+                                                        let __t2885 = v_W5461.clone();
+                                                        let __t2888 = {
+                                                            let __t2886 = v_W5457.clone();
+                                                            let __t2887 = v_W5460.clone();
+                                                            rt::cons(&__t2886, &__t2887)
                                                         };
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.comb",
-                                                            &[__t2871, __t2874],
+                                                            &[__t2885, __t2888],
                                                         )?
                                                     }
                                                 }
@@ -6746,51 +6853,51 @@ pub fn aot_shen_x2e__x3c_rules_x2a__x3e_(interp: &mut Interp, args: &[Value]) ->
                 }
             };
             {
-                let __t2878 = {
-                    let __t2877 = v_W5455.clone();
-                    rt::apply_direct(interp, "shen.parse-failure?", &[__t2877])?
+                let __t2892 = {
+                    let __t2891 = v_W5455.clone();
+                    rt::apply_direct(interp, "shen.parse-failure?", &[__t2891])?
                 };
-                if match rt::is_truthy(interp, &__t2878) {
+                if match rt::is_truthy(interp, &__t2892) {
                     Ok(b) => b,
                     Err(e) => break Err(e),
                 } {
                     {
                         let v_W5462 = {
                             let v_W5463 = {
-                                let __t2879 = v_V5454.clone();
-                                aot_shen_x2e__x3c_rule_x2a__x3e_(interp, &[__t2879])?
+                                let __t2893 = v_V5454.clone();
+                                aot_shen_x2e__x3c_rule_x2a__x3e_(interp, &[__t2893])?
                             };
                             {
-                                let __t2887 = {
-                                    let __t2880 = v_W5463.clone();
-                                    rt::apply_direct(interp, "shen.parse-failure?", &[__t2880])?
+                                let __t2901 = {
+                                    let __t2894 = v_W5463.clone();
+                                    rt::apply_direct(interp, "shen.parse-failure?", &[__t2894])?
                                 };
-                                if rt::is_truthy(interp, &__t2887)? {
+                                if rt::is_truthy(interp, &__t2901)? {
                                     {
                                         rt::apply_direct(interp, "shen.parse-failure", &[])?
                                     }
                                 } else {
                                     {
                                         let v_W5464 = {
-                                            let __t2881 = v_W5463.clone();
-                                            rt::apply_direct(interp, "shen.<-out", &[__t2881])?
+                                            let __t2895 = v_W5463.clone();
+                                            rt::apply_direct(interp, "shen.<-out", &[__t2895])?
                                         };
                                         {
                                             let v_W5465 = {
-                                                let __t2882 = v_W5463.clone();
-                                                rt::apply_direct(interp, "shen.in->", &[__t2882])?
+                                                let __t2896 = v_W5463.clone();
+                                                rt::apply_direct(interp, "shen.in->", &[__t2896])?
                                             };
                                             {
-                                                let __t2883 = v_W5465.clone();
-                                                let __t2886 = {
-                                                    let __t2884 = v_W5464.clone();
-                                                    let __t2885 = Value::nil();
-                                                    rt::cons(&__t2884, &__t2885)
+                                                let __t2897 = v_W5465.clone();
+                                                let __t2900 = {
+                                                    let __t2898 = v_W5464.clone();
+                                                    let __t2899 = Value::nil();
+                                                    rt::cons(&__t2898, &__t2899)
                                                 };
                                                 rt::apply_direct(
                                                     interp,
                                                     "shen.comb",
-                                                    &[__t2883, __t2886],
+                                                    &[__t2897, __t2900],
                                                 )?
                                             }
                                         }
@@ -6799,11 +6906,11 @@ pub fn aot_shen_x2e__x3c_rules_x2a__x3e_(interp: &mut Interp, args: &[Value]) ->
                             }
                         };
                         {
-                            let __t2889 = {
-                                let __t2888 = v_W5462.clone();
-                                rt::apply_direct(interp, "shen.parse-failure?", &[__t2888])?
+                            let __t2903 = {
+                                let __t2902 = v_W5462.clone();
+                                rt::apply_direct(interp, "shen.parse-failure?", &[__t2902])?
                             };
-                            if match rt::is_truthy(interp, &__t2889) {
+                            if match rt::is_truthy(interp, &__t2903) {
                                 Ok(b) => b,
                                 Err(e) => break Err(e),
                             } {
@@ -6841,119 +6948,119 @@ pub fn aot_shen_x2e__x3c_rule_x2a__x3e_(interp: &mut Interp, args: &[Value]) -> 
         {
             let v_W5467 = {
                 let v_W5468 = {
-                    let __t2890 = v_V5466.clone();
-                    rt::apply_direct(interp, "shen.<patterns>", &[__t2890])?
+                    let __t2904 = v_V5466.clone();
+                    rt::apply_direct(interp, "shen.<patterns>", &[__t2904])?
                 };
                 {
-                    let __t2920 = {
-                        let __t2891 = v_W5468.clone();
-                        rt::apply_direct(interp, "shen.parse-failure?", &[__t2891])?
+                    let __t2934 = {
+                        let __t2905 = v_W5468.clone();
+                        rt::apply_direct(interp, "shen.parse-failure?", &[__t2905])?
                     };
-                    if rt::is_truthy(interp, &__t2920)? {
+                    if rt::is_truthy(interp, &__t2934)? {
                         {
                             rt::apply_direct(interp, "shen.parse-failure", &[])?
                         }
                     } else {
                         {
                             let v_W5469 = {
-                                let __t2892 = v_W5468.clone();
-                                rt::apply_direct(interp, "shen.<-out", &[__t2892])?
+                                let __t2906 = v_W5468.clone();
+                                rt::apply_direct(interp, "shen.<-out", &[__t2906])?
                             };
                             {
                                 let v_W5470 = {
-                                    let __t2893 = v_W5468.clone();
-                                    rt::apply_direct(interp, "shen.in->", &[__t2893])?
+                                    let __t2907 = v_W5468.clone();
+                                    rt::apply_direct(interp, "shen.in->", &[__t2907])?
                                 };
                                 {
-                                    let __t2919 = {
-                                        let __t2894 = v_W5470.clone();
-                                        let __t2895 = Value::sym(interp.intern_static("->"));
-                                        rt::apply_direct(interp, "shen.hds=?", &[__t2894, __t2895])?
+                                    let __t2933 = {
+                                        let __t2908 = v_W5470.clone();
+                                        let __t2909 = Value::sym(interp.intern_static("->"));
+                                        rt::apply_direct(interp, "shen.hds=?", &[__t2908, __t2909])?
                                     };
-                                    if rt::is_truthy(interp, &__t2919)? {
+                                    if rt::is_truthy(interp, &__t2933)? {
                                         {
                                             let v_W5471 = {
-                                                let __t2896 = v_W5470.clone();
-                                                rt::apply_direct(interp, "tail", &[__t2896])?
+                                                let __t2910 = v_W5470.clone();
+                                                rt::apply_direct(interp, "tail", &[__t2910])?
                                             };
                                             {
-                                                let __t2918 = {
-                                                    let __t2897 = v_W5471.clone();
-                                                    rt::is_cons(&__t2897)
+                                                let __t2932 = {
+                                                    let __t2911 = v_W5471.clone();
+                                                    rt::is_cons(&__t2911)
                                                 };
-                                                if rt::is_truthy(interp, &__t2918)? {
+                                                if rt::is_truthy(interp, &__t2932)? {
                                                     {
                                                         let v_W5472 = {
-                                                            let __t2898 = v_W5471.clone();
+                                                            let __t2912 = v_W5471.clone();
                                                             rt::apply_direct(
                                                                 interp,
                                                                 "head",
-                                                                &[__t2898],
+                                                                &[__t2912],
                                                             )?
                                                         };
                                                         {
                                                             let v_W5473 = {
-                                                                let __t2899 = v_W5471.clone();
+                                                                let __t2913 = v_W5471.clone();
                                                                 rt::apply_direct(
                                                                     interp,
                                                                     "tail",
-                                                                    &[__t2899],
+                                                                    &[__t2913],
                                                                 )?
                                                             };
                                                             {
-                                                                let __t2917 = {
-                                                                    let __t2900 = v_W5473.clone();
-                                                                    let __t2901 = Value::sym(
+                                                                let __t2931 = {
+                                                                    let __t2914 = v_W5473.clone();
+                                                                    let __t2915 = Value::sym(
                                                                         interp
                                                                             .intern_static("where"),
                                                                     );
                                                                     rt::apply_direct(
                                                                         interp,
                                                                         "shen.hds=?",
-                                                                        &[__t2900, __t2901],
+                                                                        &[__t2914, __t2915],
                                                                     )?
                                                                 };
-                                                                if rt::is_truthy(interp, &__t2917)?
+                                                                if rt::is_truthy(interp, &__t2931)?
                                                                 {
                                                                     {
                                                                         let v_W5474 = {
-                                                                            let __t2902 =
+                                                                            let __t2916 =
                                                                                 v_W5473.clone();
                                                                             rt::apply_direct(
                                                                                 interp,
                                                                                 "tail",
-                                                                                &[__t2902],
+                                                                                &[__t2916],
                                                                             )?
                                                                         };
                                                                         {
-                                                                            let __t2916 = {
-                                                                                let __t2903 =
+                                                                            let __t2930 = {
+                                                                                let __t2917 =
                                                                                     v_W5474.clone();
                                                                                 rt::is_cons(
-                                                                                    &__t2903,
+                                                                                    &__t2917,
                                                                                 )
                                                                             };
                                                                             if rt::is_truthy(
-                                                                                interp, &__t2916,
+                                                                                interp, &__t2930,
                                                                             )? {
                                                                                 {
                                                                                     let v_W5475 = {
-                                                                                        let __t2904 = v_W5474.clone();
-                                                                                        rt::apply_direct(interp, "head", &[__t2904])?
+                                                                                        let __t2918 = v_W5474.clone();
+                                                                                        rt::apply_direct(interp, "head", &[__t2918])?
                                                                                     };
                                                                                     {
                                                                                         let v_W5476 = {
-                                                                                            let __t2905 = v_W5474.clone();
-                                                                                            rt::apply_direct(interp, "tail", &[__t2905])?
+                                                                                            let __t2919 = v_W5474.clone();
+                                                                                            rt::apply_direct(interp, "tail", &[__t2919])?
                                                                                         };
                                                                                         {
-                                                                                            let __t2906 = v_W5476.clone();
-                                                                                            let __t2915 = {
-                                                                                                let __t2907 = v_W5469.clone();
-                                                                                                let __t2914 = { let __t2908 = Value::sym(interp.intern_static("where")); let __t2913 = { let __t2909 = v_W5475.clone(); let __t2912 = { let __t2910 = v_W5472.clone(); let __t2911 = Value::nil(); rt::cons(&__t2910, &__t2911) }; rt::cons(&__t2909, &__t2912) }; rt::cons(&__t2908, &__t2913) };
-                                                                                                rt::apply_direct(interp, "@p", &[__t2907, __t2914])?
+                                                                                            let __t2920 = v_W5476.clone();
+                                                                                            let __t2929 = {
+                                                                                                let __t2921 = v_W5469.clone();
+                                                                                                let __t2928 = { let __t2922 = Value::sym(interp.intern_static("where")); let __t2927 = { let __t2923 = v_W5475.clone(); let __t2926 = { let __t2924 = v_W5472.clone(); let __t2925 = Value::nil(); rt::cons(&__t2924, &__t2925) }; rt::cons(&__t2923, &__t2926) }; rt::cons(&__t2922, &__t2927) };
+                                                                                                rt::apply_direct(interp, "@p", &[__t2921, __t2928])?
                                                                                             };
-                                                                                            rt::apply_direct(interp, "shen.comb", &[__t2906, __t2915])?
+                                                                                            rt::apply_direct(interp, "shen.comb", &[__t2920, __t2929])?
                                                                                         }
                                                                                     }
                                                                                 }
@@ -6999,115 +7106,115 @@ pub fn aot_shen_x2e__x3c_rule_x2a__x3e_(interp: &mut Interp, args: &[Value]) -> 
                 }
             };
             {
-                let __t2922 = {
-                    let __t2921 = v_W5467.clone();
-                    rt::apply_direct(interp, "shen.parse-failure?", &[__t2921])?
+                let __t2936 = {
+                    let __t2935 = v_W5467.clone();
+                    rt::apply_direct(interp, "shen.parse-failure?", &[__t2935])?
                 };
-                if match rt::is_truthy(interp, &__t2922) {
+                if match rt::is_truthy(interp, &__t2936) {
                     Ok(b) => b,
                     Err(e) => break Err(e),
                 } {
                     {
                         let v_W5477 = {
                             let v_W5478 = {
-                                let __t2923 = v_V5466.clone();
-                                rt::apply_direct(interp, "shen.<patterns>", &[__t2923])?
+                                let __t2937 = v_V5466.clone();
+                                rt::apply_direct(interp, "shen.<patterns>", &[__t2937])?
                             };
                             {
-                                let __t2954 = {
-                                    let __t2924 = v_W5478.clone();
-                                    rt::apply_direct(interp, "shen.parse-failure?", &[__t2924])?
+                                let __t2968 = {
+                                    let __t2938 = v_W5478.clone();
+                                    rt::apply_direct(interp, "shen.parse-failure?", &[__t2938])?
                                 };
-                                if rt::is_truthy(interp, &__t2954)? {
+                                if rt::is_truthy(interp, &__t2968)? {
                                     {
                                         rt::apply_direct(interp, "shen.parse-failure", &[])?
                                     }
                                 } else {
                                     {
                                         let v_W5479 = {
-                                            let __t2925 = v_W5478.clone();
-                                            rt::apply_direct(interp, "shen.<-out", &[__t2925])?
+                                            let __t2939 = v_W5478.clone();
+                                            rt::apply_direct(interp, "shen.<-out", &[__t2939])?
                                         };
                                         {
                                             let v_W5480 = {
-                                                let __t2926 = v_W5478.clone();
-                                                rt::apply_direct(interp, "shen.in->", &[__t2926])?
+                                                let __t2940 = v_W5478.clone();
+                                                rt::apply_direct(interp, "shen.in->", &[__t2940])?
                                             };
                                             {
-                                                let __t2953 = {
-                                                    let __t2927 = v_W5480.clone();
-                                                    let __t2928 =
+                                                let __t2967 = {
+                                                    let __t2941 = v_W5480.clone();
+                                                    let __t2942 =
                                                         Value::sym(interp.intern_static("<-"));
                                                     rt::apply_direct(
                                                         interp,
                                                         "shen.hds=?",
-                                                        &[__t2927, __t2928],
+                                                        &[__t2941, __t2942],
                                                     )?
                                                 };
-                                                if rt::is_truthy(interp, &__t2953)? {
+                                                if rt::is_truthy(interp, &__t2967)? {
                                                     {
                                                         let v_W5481 = {
-                                                            let __t2929 = v_W5480.clone();
+                                                            let __t2943 = v_W5480.clone();
                                                             rt::apply_direct(
                                                                 interp,
                                                                 "tail",
-                                                                &[__t2929],
+                                                                &[__t2943],
                                                             )?
                                                         };
                                                         {
-                                                            let __t2952 = {
-                                                                let __t2930 = v_W5481.clone();
-                                                                rt::is_cons(&__t2930)
+                                                            let __t2966 = {
+                                                                let __t2944 = v_W5481.clone();
+                                                                rt::is_cons(&__t2944)
                                                             };
-                                                            if rt::is_truthy(interp, &__t2952)? {
+                                                            if rt::is_truthy(interp, &__t2966)? {
                                                                 {
                                                                     let v_W5482 = {
-                                                                        let __t2931 =
+                                                                        let __t2945 =
                                                                             v_W5481.clone();
                                                                         rt::apply_direct(
                                                                             interp,
                                                                             "head",
-                                                                            &[__t2931],
+                                                                            &[__t2945],
                                                                         )?
                                                                     };
                                                                     {
                                                                         let v_W5483 = {
-                                                                            let __t2932 =
+                                                                            let __t2946 =
                                                                                 v_W5481.clone();
                                                                             rt::apply_direct(
                                                                                 interp,
                                                                                 "tail",
-                                                                                &[__t2932],
+                                                                                &[__t2946],
                                                                             )?
                                                                         };
                                                                         {
-                                                                            let __t2951 = {
-                                                                                let __t2933 =
+                                                                            let __t2965 = {
+                                                                                let __t2947 =
                                                                                     v_W5483.clone();
-                                                                                let __t2934 = Value::sym(interp.intern_static("where"));
+                                                                                let __t2948 = Value::sym(interp.intern_static("where"));
                                                                                 rt::apply_direct(
                                                                                     interp,
                                                                                     "shen.hds=?",
                                                                                     &[
-                                                                                        __t2933,
-                                                                                        __t2934,
+                                                                                        __t2947,
+                                                                                        __t2948,
                                                                                     ],
                                                                                 )?
                                                                             };
                                                                             if rt::is_truthy(
-                                                                                interp, &__t2951,
+                                                                                interp, &__t2965,
                                                                             )? {
                                                                                 {
                                                                                     let v_W5484 = {
-                                                                                        let __t2935 = v_W5483.clone();
-                                                                                        rt::apply_direct(interp, "tail", &[__t2935])?
+                                                                                        let __t2949 = v_W5483.clone();
+                                                                                        rt::apply_direct(interp, "tail", &[__t2949])?
                                                                                     };
                                                                                     {
-                                                                                        let __t2950 = {
-                                                                                            let __t2936 = v_W5484.clone();
-                                                                                            rt::is_cons(&__t2936)
+                                                                                        let __t2964 = {
+                                                                                            let __t2950 = v_W5484.clone();
+                                                                                            rt::is_cons(&__t2950)
                                                                                         };
-                                                                                        if rt::is_truthy(interp, &__t2950)? { { let v_W5485 = { let __t2937 = v_W5484.clone(); rt::apply_direct(interp, "head", &[__t2937])? }; { let v_W5486 = { let __t2938 = v_W5484.clone(); rt::apply_direct(interp, "tail", &[__t2938])? }; { let __t2939 = v_W5486.clone(); let __t2949 = { let __t2940 = v_W5479.clone(); let __t2948 = { let __t2947 = { let __t2941 = Value::sym(interp.intern_static("where")); let __t2946 = { let __t2942 = v_W5485.clone(); let __t2945 = { let __t2943 = v_W5482.clone(); let __t2944 = Value::nil(); rt::cons(&__t2943, &__t2944) }; rt::cons(&__t2942, &__t2945) }; rt::cons(&__t2941, &__t2946) }; aot_shen_x2e_correct(interp, &[__t2947])? }; rt::apply_direct(interp, "@p", &[__t2940, __t2948])? }; rt::apply_direct(interp, "shen.comb", &[__t2939, __t2949])? } } } } else { { rt::apply_direct(interp, "shen.parse-failure", &[])? } }
+                                                                                        if rt::is_truthy(interp, &__t2964)? { { let v_W5485 = { let __t2951 = v_W5484.clone(); rt::apply_direct(interp, "head", &[__t2951])? }; { let v_W5486 = { let __t2952 = v_W5484.clone(); rt::apply_direct(interp, "tail", &[__t2952])? }; { let __t2953 = v_W5486.clone(); let __t2963 = { let __t2954 = v_W5479.clone(); let __t2962 = { let __t2961 = { let __t2955 = Value::sym(interp.intern_static("where")); let __t2960 = { let __t2956 = v_W5485.clone(); let __t2959 = { let __t2957 = v_W5482.clone(); let __t2958 = Value::nil(); rt::cons(&__t2957, &__t2958) }; rt::cons(&__t2956, &__t2959) }; rt::cons(&__t2955, &__t2960) }; aot_shen_x2e_correct(interp, &[__t2961])? }; rt::apply_direct(interp, "@p", &[__t2954, __t2962])? }; rt::apply_direct(interp, "shen.comb", &[__t2953, __t2963])? } } } } else { { rt::apply_direct(interp, "shen.parse-failure", &[])? } }
                                                                                     }
                                                                                 }
                                                                             } else {
@@ -7145,30 +7252,30 @@ pub fn aot_shen_x2e__x3c_rule_x2a__x3e_(interp: &mut Interp, args: &[Value]) -> 
                             }
                         };
                         {
-                            let __t2956 = {
-                                let __t2955 = v_W5477.clone();
-                                rt::apply_direct(interp, "shen.parse-failure?", &[__t2955])?
+                            let __t2970 = {
+                                let __t2969 = v_W5477.clone();
+                                rt::apply_direct(interp, "shen.parse-failure?", &[__t2969])?
                             };
-                            if match rt::is_truthy(interp, &__t2956) {
+                            if match rt::is_truthy(interp, &__t2970) {
                                 Ok(b) => b,
                                 Err(e) => break Err(e),
                             } {
                                 {
                                     let v_W5487 = {
                                         let v_W5488 = {
-                                            let __t2957 = v_V5466.clone();
-                                            rt::apply_direct(interp, "shen.<patterns>", &[__t2957])?
+                                            let __t2971 = v_V5466.clone();
+                                            rt::apply_direct(interp, "shen.<patterns>", &[__t2971])?
                                         };
                                         {
-                                            let __t2974 = {
-                                                let __t2958 = v_W5488.clone();
+                                            let __t2988 = {
+                                                let __t2972 = v_W5488.clone();
                                                 rt::apply_direct(
                                                     interp,
                                                     "shen.parse-failure?",
-                                                    &[__t2958],
+                                                    &[__t2972],
                                                 )?
                                             };
-                                            if rt::is_truthy(interp, &__t2974)? {
+                                            if rt::is_truthy(interp, &__t2988)? {
                                                 {
                                                     rt::apply_direct(
                                                         interp,
@@ -7179,78 +7286,78 @@ pub fn aot_shen_x2e__x3c_rule_x2a__x3e_(interp: &mut Interp, args: &[Value]) -> 
                                             } else {
                                                 {
                                                     let v_W5489 = {
-                                                        let __t2959 = v_W5488.clone();
+                                                        let __t2973 = v_W5488.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.<-out",
-                                                            &[__t2959],
+                                                            &[__t2973],
                                                         )?
                                                     };
                                                     {
                                                         let v_W5490 = {
-                                                            let __t2960 = v_W5488.clone();
+                                                            let __t2974 = v_W5488.clone();
                                                             rt::apply_direct(
                                                                 interp,
                                                                 "shen.in->",
-                                                                &[__t2960],
+                                                                &[__t2974],
                                                             )?
                                                         };
                                                         {
-                                                            let __t2973 = {
-                                                                let __t2961 = v_W5490.clone();
-                                                                let __t2962 = Value::sym(
+                                                            let __t2987 = {
+                                                                let __t2975 = v_W5490.clone();
+                                                                let __t2976 = Value::sym(
                                                                     interp.intern_static("<-"),
                                                                 );
                                                                 rt::apply_direct(
                                                                     interp,
                                                                     "shen.hds=?",
-                                                                    &[__t2961, __t2962],
+                                                                    &[__t2975, __t2976],
                                                                 )?
                                                             };
-                                                            if rt::is_truthy(interp, &__t2973)? {
+                                                            if rt::is_truthy(interp, &__t2987)? {
                                                                 {
                                                                     let v_W5491 = {
-                                                                        let __t2963 =
+                                                                        let __t2977 =
                                                                             v_W5490.clone();
                                                                         rt::apply_direct(
                                                                             interp,
                                                                             "tail",
-                                                                            &[__t2963],
+                                                                            &[__t2977],
                                                                         )?
                                                                     };
                                                                     {
-                                                                        let __t2972 = {
-                                                                            let __t2964 =
+                                                                        let __t2986 = {
+                                                                            let __t2978 =
                                                                                 v_W5491.clone();
-                                                                            rt::is_cons(&__t2964)
+                                                                            rt::is_cons(&__t2978)
                                                                         };
                                                                         if rt::is_truthy(
-                                                                            interp, &__t2972,
+                                                                            interp, &__t2986,
                                                                         )? {
                                                                             {
                                                                                 let v_W5492 = {
-                                                                                    let __t2965 =
+                                                                                    let __t2979 =
                                                                                         v_W5491
                                                                                             .clone(
                                                                                             );
-                                                                                    rt::apply_direct(interp, "head", &[__t2965])?
+                                                                                    rt::apply_direct(interp, "head", &[__t2979])?
                                                                                 };
                                                                                 {
                                                                                     let v_W5493 = {
-                                                                                        let __t2966 = v_W5491.clone();
-                                                                                        rt::apply_direct(interp, "tail", &[__t2966])?
+                                                                                        let __t2980 = v_W5491.clone();
+                                                                                        rt::apply_direct(interp, "tail", &[__t2980])?
                                                                                     };
                                                                                     {
-                                                                                        let __t2967 = v_W5493.clone();
-                                                                                        let __t2971 = {
-                                                                                            let __t2968 = v_W5489.clone();
-                                                                                            let __t2970 = {
-                                                                                                let __t2969 = v_W5492.clone();
-                                                                                                aot_shen_x2e_correct(interp, &[__t2969])?
+                                                                                        let __t2981 = v_W5493.clone();
+                                                                                        let __t2985 = {
+                                                                                            let __t2982 = v_W5489.clone();
+                                                                                            let __t2984 = {
+                                                                                                let __t2983 = v_W5492.clone();
+                                                                                                aot_shen_x2e_correct(interp, &[__t2983])?
                                                                                             };
-                                                                                            rt::apply_direct(interp, "@p", &[__t2968, __t2970])?
+                                                                                            rt::apply_direct(interp, "@p", &[__t2982, __t2984])?
                                                                                         };
-                                                                                        rt::apply_direct(interp, "shen.comb", &[__t2967, __t2971])?
+                                                                                        rt::apply_direct(interp, "shen.comb", &[__t2981, __t2985])?
                                                                                     }
                                                                                 }
                                                                             }
@@ -7277,38 +7384,38 @@ pub fn aot_shen_x2e__x3c_rule_x2a__x3e_(interp: &mut Interp, args: &[Value]) -> 
                                         }
                                     };
                                     {
-                                        let __t2976 = {
-                                            let __t2975 = v_W5487.clone();
+                                        let __t2990 = {
+                                            let __t2989 = v_W5487.clone();
                                             rt::apply_direct(
                                                 interp,
                                                 "shen.parse-failure?",
-                                                &[__t2975],
+                                                &[__t2989],
                                             )?
                                         };
-                                        if match rt::is_truthy(interp, &__t2976) {
+                                        if match rt::is_truthy(interp, &__t2990) {
                                             Ok(b) => b,
                                             Err(e) => break Err(e),
                                         } {
                                             {
                                                 let v_W5494 = {
                                                     let v_W5495 = {
-                                                        let __t2977 = v_V5466.clone();
+                                                        let __t2991 = v_V5466.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.<patterns>",
-                                                            &[__t2977],
+                                                            &[__t2991],
                                                         )?
                                                     };
                                                     {
-                                                        let __t2993 = {
-                                                            let __t2978 = v_W5495.clone();
+                                                        let __t3007 = {
+                                                            let __t2992 = v_W5495.clone();
                                                             rt::apply_direct(
                                                                 interp,
                                                                 "shen.parse-failure?",
-                                                                &[__t2978],
+                                                                &[__t2992],
                                                             )?
                                                         };
-                                                        if rt::is_truthy(interp, &__t2993)? {
+                                                        if rt::is_truthy(interp, &__t3007)? {
                                                             {
                                                                 rt::apply_direct(
                                                                     interp,
@@ -7319,51 +7426,51 @@ pub fn aot_shen_x2e__x3c_rule_x2a__x3e_(interp: &mut Interp, args: &[Value]) -> 
                                                         } else {
                                                             {
                                                                 let v_W5496 = {
-                                                                    let __t2979 = v_W5495.clone();
+                                                                    let __t2993 = v_W5495.clone();
                                                                     rt::apply_direct(
                                                                         interp,
                                                                         "shen.<-out",
-                                                                        &[__t2979],
+                                                                        &[__t2993],
                                                                     )?
                                                                 };
                                                                 {
                                                                     let v_W5497 = {
-                                                                        let __t2980 =
+                                                                        let __t2994 =
                                                                             v_W5495.clone();
                                                                         rt::apply_direct(
                                                                             interp,
                                                                             "shen.in->",
-                                                                            &[__t2980],
+                                                                            &[__t2994],
                                                                         )?
                                                                     };
                                                                     {
-                                                                        let __t2992 = {
-                                                                            let __t2981 =
+                                                                        let __t3006 = {
+                                                                            let __t2995 =
                                                                                 v_W5497.clone();
-                                                                            let __t2982 = Value::sym(interp.intern_static("->"));
+                                                                            let __t2996 = Value::sym(interp.intern_static("->"));
                                                                             rt::apply_direct(
                                                                                 interp,
                                                                                 "shen.hds=?",
-                                                                                &[__t2981, __t2982],
+                                                                                &[__t2995, __t2996],
                                                                             )?
                                                                         };
                                                                         if rt::is_truthy(
-                                                                            interp, &__t2992,
+                                                                            interp, &__t3006,
                                                                         )? {
                                                                             {
                                                                                 let v_W5498 = {
-                                                                                    let __t2983 =
+                                                                                    let __t2997 =
                                                                                         v_W5497
                                                                                             .clone(
                                                                                             );
-                                                                                    rt::apply_direct(interp, "tail", &[__t2983])?
+                                                                                    rt::apply_direct(interp, "tail", &[__t2997])?
                                                                                 };
                                                                                 {
-                                                                                    let __t2991 = {
-                                                                                        let __t2984 = v_W5498.clone();
-                                                                                        rt::is_cons(&__t2984)
+                                                                                    let __t3005 = {
+                                                                                        let __t2998 = v_W5498.clone();
+                                                                                        rt::is_cons(&__t2998)
                                                                                     };
-                                                                                    if rt::is_truthy(interp, &__t2991)? { { let v_W5499 = { let __t2985 = v_W5498.clone(); rt::apply_direct(interp, "head", &[__t2985])? }; { let v_W5500 = { let __t2986 = v_W5498.clone(); rt::apply_direct(interp, "tail", &[__t2986])? }; { let __t2987 = v_W5500.clone(); let __t2990 = { let __t2988 = v_W5496.clone(); let __t2989 = v_W5499.clone(); rt::apply_direct(interp, "@p", &[__t2988, __t2989])? }; rt::apply_direct(interp, "shen.comb", &[__t2987, __t2990])? } } } } else { { rt::apply_direct(interp, "shen.parse-failure", &[])? } }
+                                                                                    if rt::is_truthy(interp, &__t3005)? { { let v_W5499 = { let __t2999 = v_W5498.clone(); rt::apply_direct(interp, "head", &[__t2999])? }; { let v_W5500 = { let __t3000 = v_W5498.clone(); rt::apply_direct(interp, "tail", &[__t3000])? }; { let __t3001 = v_W5500.clone(); let __t3004 = { let __t3002 = v_W5496.clone(); let __t3003 = v_W5499.clone(); rt::apply_direct(interp, "@p", &[__t3002, __t3003])? }; rt::apply_direct(interp, "shen.comb", &[__t3001, __t3004])? } } } } else { { rt::apply_direct(interp, "shen.parse-failure", &[])? } }
                                                                                 }
                                                                             }
                                                                         } else {
@@ -7378,15 +7485,15 @@ pub fn aot_shen_x2e__x3c_rule_x2a__x3e_(interp: &mut Interp, args: &[Value]) -> 
                                                     }
                                                 };
                                                 {
-                                                    let __t2995 = {
-                                                        let __t2994 = v_W5494.clone();
+                                                    let __t3009 = {
+                                                        let __t3008 = v_W5494.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.parse-failure?",
-                                                            &[__t2994],
+                                                            &[__t3008],
                                                         )?
                                                     };
-                                                    if match rt::is_truthy(interp, &__t2995) {
+                                                    if match rt::is_truthy(interp, &__t3009) {
                                                         Ok(b) => b,
                                                         Err(e) => break Err(e),
                                                     } {
@@ -7438,561 +7545,561 @@ pub fn aot_shen_x2e_correct(interp: &mut Interp, args: &[Value]) -> ShenResult<V
     #[allow(clippy::never_loop)]
     loop {
         {
-            let __t3171 = {
-                let __t3144 = {
-                    let __t3093 = v_V5501.clone();
-                    rt::is_cons(&__t3093)
+            let __t3185 = {
+                let __t3158 = {
+                    let __t3107 = v_V5501.clone();
+                    rt::is_cons(&__t3107)
                 };
-                if !rt::is_truthy(interp, &__t3144)? {
+                if !rt::is_truthy(interp, &__t3158)? {
                     Value::bool(false)
                 } else {
-                    let __t3145 = {
-                        let __t3142 = Value::bool(
+                    let __t3159 = {
+                        let __t3156 = Value::bool(
                             ({
-                                let __t3094 = v_V5501.clone();
-                                rt::hd(&__t3094)?
+                                let __t3108 = v_V5501.clone();
+                                rt::hd(&__t3108)?
                             })
                             .as_sym()
                                 == Some(interp.intern_static("where")),
                         );
-                        if !rt::is_truthy(interp, &__t3142)? {
+                        if !rt::is_truthy(interp, &__t3156)? {
                             Value::bool(false)
                         } else {
-                            let __t3143 = {
-                                let __t3140 = {
-                                    let __t3096 = {
-                                        let __t3095 = v_V5501.clone();
-                                        rt::tl(&__t3095)?
+                            let __t3157 = {
+                                let __t3154 = {
+                                    let __t3110 = {
+                                        let __t3109 = v_V5501.clone();
+                                        rt::tl(&__t3109)?
                                     };
-                                    rt::is_cons(&__t3096)
+                                    rt::is_cons(&__t3110)
                                 };
-                                if !rt::is_truthy(interp, &__t3140)? {
+                                if !rt::is_truthy(interp, &__t3154)? {
                                     Value::bool(false)
                                 } else {
-                                    let __t3141 = {
-                                        let __t3138 = {
-                                            let __t3099 = {
-                                                let __t3098 = {
-                                                    let __t3097 = v_V5501.clone();
-                                                    rt::tl(&__t3097)?
+                                    let __t3155 = {
+                                        let __t3152 = {
+                                            let __t3113 = {
+                                                let __t3112 = {
+                                                    let __t3111 = v_V5501.clone();
+                                                    rt::tl(&__t3111)?
                                                 };
-                                                rt::tl(&__t3098)?
+                                                rt::tl(&__t3112)?
                                             };
-                                            rt::is_cons(&__t3099)
+                                            rt::is_cons(&__t3113)
                                         };
-                                        if !rt::is_truthy(interp, &__t3138)? {
+                                        if !rt::is_truthy(interp, &__t3152)? {
                                             Value::bool(false)
                                         } else {
-                                            let __t3139 = {
-                                                let __t3136 = {
-                                                    let __t3103 = {
-                                                        let __t3102 = {
-                                                            let __t3101 = {
-                                                                let __t3100 = v_V5501.clone();
-                                                                rt::tl(&__t3100)?
+                                            let __t3153 = {
+                                                let __t3150 = {
+                                                    let __t3117 = {
+                                                        let __t3116 = {
+                                                            let __t3115 = {
+                                                                let __t3114 = v_V5501.clone();
+                                                                rt::tl(&__t3114)?
                                                             };
-                                                            rt::tl(&__t3101)?
+                                                            rt::tl(&__t3115)?
                                                         };
-                                                        rt::hd(&__t3102)?
+                                                        rt::hd(&__t3116)?
                                                     };
-                                                    rt::is_cons(&__t3103)
+                                                    rt::is_cons(&__t3117)
                                                 };
-                                                if !rt::is_truthy(interp, &__t3136)? {
+                                                if !rt::is_truthy(interp, &__t3150)? {
                                                     Value::bool(false)
                                                 } else {
-                                                    let __t3137 = {
-                                                        let __t3134 = Value::bool(
+                                                    let __t3151 = {
+                                                        let __t3148 = Value::bool(
                                                             ({
-                                                                let __t3107 = {
-                                                                    let __t3106 = {
-                                                                        let __t3105 = {
-                                                                            let __t3104 =
+                                                                let __t3121 = {
+                                                                    let __t3120 = {
+                                                                        let __t3119 = {
+                                                                            let __t3118 =
                                                                                 v_V5501.clone();
-                                                                            rt::tl(&__t3104)?
+                                                                            rt::tl(&__t3118)?
                                                                         };
-                                                                        rt::tl(&__t3105)?
+                                                                        rt::tl(&__t3119)?
                                                                     };
-                                                                    rt::hd(&__t3106)?
+                                                                    rt::hd(&__t3120)?
                                                                 };
-                                                                rt::hd(&__t3107)?
+                                                                rt::hd(&__t3121)?
                                                             })
                                                             .as_sym()
                                                                 == Some(
                                                                     interp.intern_static("fail-if"),
                                                                 ),
                                                         );
-                                                        if !rt::is_truthy(interp, &__t3134)? {
+                                                        if !rt::is_truthy(interp, &__t3148)? {
                                                             Value::bool(false)
                                                         } else {
-                                                            let __t3135 = {
-                                                                let __t3132 = {
-                                                                    let __t3112 = {
-                                                                        let __t3111 = {
-                                                                            let __t3110 = {
-                                                                                let __t3109 = {
-                                                                                    let __t3108 =
+                                                            let __t3149 = {
+                                                                let __t3146 = {
+                                                                    let __t3126 = {
+                                                                        let __t3125 = {
+                                                                            let __t3124 = {
+                                                                                let __t3123 = {
+                                                                                    let __t3122 =
                                                                                         v_V5501
                                                                                             .clone(
                                                                                             );
                                                                                     rt::tl(
-                                                                                        &__t3108,
+                                                                                        &__t3122,
                                                                                     )?
                                                                                 };
-                                                                                rt::tl(&__t3109)?
+                                                                                rt::tl(&__t3123)?
                                                                             };
-                                                                            rt::hd(&__t3110)?
+                                                                            rt::hd(&__t3124)?
                                                                         };
-                                                                        rt::tl(&__t3111)?
+                                                                        rt::tl(&__t3125)?
                                                                     };
-                                                                    rt::is_cons(&__t3112)
+                                                                    rt::is_cons(&__t3126)
                                                                 };
-                                                                if !rt::is_truthy(interp, &__t3132)?
+                                                                if !rt::is_truthy(interp, &__t3146)?
                                                                 {
                                                                     Value::bool(false)
                                                                 } else {
-                                                                    let __t3133 = {
-                                                                        let __t3130 = {
-                                                                            let __t3118 = {
-                                                                                let __t3117 = {
-                                                                                    let __t3116 = {
-                                                                                        let __t3115 = {
-                                                                                            let __t3114 = {
-                                                                                                let __t3113 = v_V5501.clone();
-                                                                                                rt::tl(&__t3113)?
+                                                                    let __t3147 = {
+                                                                        let __t3144 = {
+                                                                            let __t3132 = {
+                                                                                let __t3131 = {
+                                                                                    let __t3130 = {
+                                                                                        let __t3129 = {
+                                                                                            let __t3128 = {
+                                                                                                let __t3127 = v_V5501.clone();
+                                                                                                rt::tl(&__t3127)?
                                                                                             };
-                                                                                            rt::tl(&__t3114)?
+                                                                                            rt::tl(&__t3128)?
                                                                                         };
-                                                                                        rt::hd(&__t3115)?
+                                                                                        rt::hd(&__t3129)?
                                                                                     };
                                                                                     rt::tl(
-                                                                                        &__t3116,
+                                                                                        &__t3130,
                                                                                     )?
                                                                                 };
-                                                                                rt::tl(&__t3117)?
+                                                                                rt::tl(&__t3131)?
                                                                             };
-                                                                            rt::is_cons(&__t3118)
+                                                                            rt::is_cons(&__t3132)
                                                                         };
                                                                         if !rt::is_truthy(
-                                                                            interp, &__t3130,
+                                                                            interp, &__t3144,
                                                                         )? {
                                                                             Value::bool(false)
                                                                         } else {
-                                                                            let __t3131 = {
-                                                                                let __t3128 = Value::bool(({ let __t3124 = { let __t3123 = { let __t3122 = { let __t3121 = { let __t3120 = { let __t3119 = v_V5501.clone(); rt::tl(&__t3119)? }; rt::tl(&__t3120)? }; rt::hd(&__t3121)? }; rt::tl(&__t3122)? }; rt::tl(&__t3123)? }; rt::tl(&__t3124)? }).is_nil());
+                                                                            let __t3145 = {
+                                                                                let __t3142 = Value::bool(({ let __t3138 = { let __t3137 = { let __t3136 = { let __t3135 = { let __t3134 = { let __t3133 = v_V5501.clone(); rt::tl(&__t3133)? }; rt::tl(&__t3134)? }; rt::hd(&__t3135)? }; rt::tl(&__t3136)? }; rt::tl(&__t3137)? }; rt::tl(&__t3138)? }).is_nil());
                                                                                 if !rt::is_truthy(
                                                                                     interp,
-                                                                                    &__t3128,
+                                                                                    &__t3142,
                                                                                 )? {
                                                                                     Value::bool(
                                                                                         false,
                                                                                     )
                                                                                 } else {
-                                                                                    let __t3129 = Value::bool(({ let __t3127 = { let __t3126 = { let __t3125 = v_V5501.clone(); rt::tl(&__t3125)? }; rt::tl(&__t3126)? }; rt::tl(&__t3127)? }).is_nil());
-                                                                                    Value::bool(rt::is_truthy(interp, &__t3129)?)
+                                                                                    let __t3143 = Value::bool(({ let __t3141 = { let __t3140 = { let __t3139 = v_V5501.clone(); rt::tl(&__t3139)? }; rt::tl(&__t3140)? }; rt::tl(&__t3141)? }).is_nil());
+                                                                                    Value::bool(rt::is_truthy(interp, &__t3143)?)
                                                                                 }
                                                                             };
                                                                             Value::bool(
                                                                                 rt::is_truthy(
                                                                                     interp,
-                                                                                    &__t3131,
+                                                                                    &__t3145,
                                                                                 )?,
                                                                             )
                                                                         }
                                                                     };
                                                                     Value::bool(rt::is_truthy(
-                                                                        interp, &__t3133,
+                                                                        interp, &__t3147,
                                                                     )?)
                                                                 }
                                                             };
                                                             Value::bool(rt::is_truthy(
-                                                                interp, &__t3135,
+                                                                interp, &__t3149,
                                                             )?)
                                                         }
                                                     };
-                                                    Value::bool(rt::is_truthy(interp, &__t3137)?)
+                                                    Value::bool(rt::is_truthy(interp, &__t3151)?)
                                                 }
                                             };
-                                            Value::bool(rt::is_truthy(interp, &__t3139)?)
+                                            Value::bool(rt::is_truthy(interp, &__t3153)?)
                                         }
                                     };
-                                    Value::bool(rt::is_truthy(interp, &__t3141)?)
+                                    Value::bool(rt::is_truthy(interp, &__t3155)?)
                                 }
                             };
-                            Value::bool(rt::is_truthy(interp, &__t3143)?)
+                            Value::bool(rt::is_truthy(interp, &__t3157)?)
                         }
                     };
-                    Value::bool(rt::is_truthy(interp, &__t3145)?)
+                    Value::bool(rt::is_truthy(interp, &__t3159)?)
                 }
             };
-            if match rt::is_truthy(interp, &__t3171) {
+            if match rt::is_truthy(interp, &__t3185) {
                 Ok(b) => b,
                 Err(e) => break Err(e),
             } {
                 break Ok({
-                    let __t3146 = Value::sym(interp.intern_static("where"));
-                    let __t3170 = {
-                        let __t3163 = {
-                            let __t3147 = Value::sym(interp.intern_static("and"));
-                            let __t3162 = {
-                                let __t3150 = {
-                                    let __t3149 = {
-                                        let __t3148 = v_V5501.clone();
-                                        rt::tl(&__t3148)?
+                    let __t3160 = Value::sym(interp.intern_static("where"));
+                    let __t3184 = {
+                        let __t3177 = {
+                            let __t3161 = Value::sym(interp.intern_static("and"));
+                            let __t3176 = {
+                                let __t3164 = {
+                                    let __t3163 = {
+                                        let __t3162 = v_V5501.clone();
+                                        rt::tl(&__t3162)?
                                     };
-                                    rt::hd(&__t3149)?
+                                    rt::hd(&__t3163)?
                                 };
-                                let __t3161 = {
-                                    let __t3159 = {
-                                        let __t3151 = Value::sym(interp.intern_static("not"));
-                                        let __t3158 = {
-                                            let __t3156 = {
-                                                let __t3155 = {
-                                                    let __t3154 = {
-                                                        let __t3153 = {
-                                                            let __t3152 = v_V5501.clone();
-                                                            rt::tl(&__t3152)?
+                                let __t3175 = {
+                                    let __t3173 = {
+                                        let __t3165 = Value::sym(interp.intern_static("not"));
+                                        let __t3172 = {
+                                            let __t3170 = {
+                                                let __t3169 = {
+                                                    let __t3168 = {
+                                                        let __t3167 = {
+                                                            let __t3166 = v_V5501.clone();
+                                                            rt::tl(&__t3166)?
                                                         };
-                                                        rt::tl(&__t3153)?
+                                                        rt::tl(&__t3167)?
                                                     };
-                                                    rt::hd(&__t3154)?
+                                                    rt::hd(&__t3168)?
                                                 };
-                                                rt::tl(&__t3155)?
+                                                rt::tl(&__t3169)?
                                             };
-                                            let __t3157 = Value::nil();
-                                            rt::cons(&__t3156, &__t3157)
+                                            let __t3171 = Value::nil();
+                                            rt::cons(&__t3170, &__t3171)
                                         };
-                                        rt::cons(&__t3151, &__t3158)
+                                        rt::cons(&__t3165, &__t3172)
                                     };
-                                    let __t3160 = Value::nil();
-                                    rt::cons(&__t3159, &__t3160)
+                                    let __t3174 = Value::nil();
+                                    rt::cons(&__t3173, &__t3174)
                                 };
-                                rt::cons(&__t3150, &__t3161)
+                                rt::cons(&__t3164, &__t3175)
                             };
-                            rt::cons(&__t3147, &__t3162)
+                            rt::cons(&__t3161, &__t3176)
                         };
-                        let __t3169 = {
-                            let __t3168 = {
-                                let __t3167 = {
-                                    let __t3166 = {
-                                        let __t3165 = {
-                                            let __t3164 = v_V5501.clone();
-                                            rt::tl(&__t3164)?
+                        let __t3183 = {
+                            let __t3182 = {
+                                let __t3181 = {
+                                    let __t3180 = {
+                                        let __t3179 = {
+                                            let __t3178 = v_V5501.clone();
+                                            rt::tl(&__t3178)?
                                         };
-                                        rt::tl(&__t3165)?
+                                        rt::tl(&__t3179)?
                                     };
-                                    rt::hd(&__t3166)?
+                                    rt::hd(&__t3180)?
                                 };
-                                rt::tl(&__t3167)?
+                                rt::tl(&__t3181)?
                             };
-                            rt::tl(&__t3168)?
+                            rt::tl(&__t3182)?
                         };
-                        rt::cons(&__t3163, &__t3169)
+                        rt::cons(&__t3177, &__t3183)
                     };
-                    rt::cons(&__t3146, &__t3170)
+                    rt::cons(&__t3160, &__t3184)
                 });
             } else {
                 {
-                    let __t3092 = {
-                        let __t3061 = {
-                            let __t3045 = v_V5501.clone();
-                            rt::is_cons(&__t3045)
+                    let __t3106 = {
+                        let __t3075 = {
+                            let __t3059 = v_V5501.clone();
+                            rt::is_cons(&__t3059)
                         };
-                        if !rt::is_truthy(interp, &__t3061)? {
+                        if !rt::is_truthy(interp, &__t3075)? {
                             Value::bool(false)
                         } else {
-                            let __t3062 = {
-                                let __t3059 = Value::bool(
+                            let __t3076 = {
+                                let __t3073 = Value::bool(
                                     ({
-                                        let __t3046 = v_V5501.clone();
-                                        rt::hd(&__t3046)?
+                                        let __t3060 = v_V5501.clone();
+                                        rt::hd(&__t3060)?
                                     })
                                     .as_sym()
                                         == Some(interp.intern_static("where")),
                                 );
-                                if !rt::is_truthy(interp, &__t3059)? {
+                                if !rt::is_truthy(interp, &__t3073)? {
                                     Value::bool(false)
                                 } else {
-                                    let __t3060 = {
-                                        let __t3057 = {
-                                            let __t3048 = {
-                                                let __t3047 = v_V5501.clone();
-                                                rt::tl(&__t3047)?
+                                    let __t3074 = {
+                                        let __t3071 = {
+                                            let __t3062 = {
+                                                let __t3061 = v_V5501.clone();
+                                                rt::tl(&__t3061)?
                                             };
-                                            rt::is_cons(&__t3048)
+                                            rt::is_cons(&__t3062)
                                         };
-                                        if !rt::is_truthy(interp, &__t3057)? {
+                                        if !rt::is_truthy(interp, &__t3071)? {
                                             Value::bool(false)
                                         } else {
-                                            let __t3058 = {
-                                                let __t3055 = {
-                                                    let __t3051 = {
-                                                        let __t3050 = {
-                                                            let __t3049 = v_V5501.clone();
-                                                            rt::tl(&__t3049)?
+                                            let __t3072 = {
+                                                let __t3069 = {
+                                                    let __t3065 = {
+                                                        let __t3064 = {
+                                                            let __t3063 = v_V5501.clone();
+                                                            rt::tl(&__t3063)?
                                                         };
-                                                        rt::tl(&__t3050)?
+                                                        rt::tl(&__t3064)?
                                                     };
-                                                    rt::is_cons(&__t3051)
+                                                    rt::is_cons(&__t3065)
                                                 };
-                                                if !rt::is_truthy(interp, &__t3055)? {
+                                                if !rt::is_truthy(interp, &__t3069)? {
                                                     Value::bool(false)
                                                 } else {
-                                                    let __t3056 = Value::bool(
+                                                    let __t3070 = Value::bool(
                                                         ({
-                                                            let __t3054 = {
-                                                                let __t3053 = {
-                                                                    let __t3052 = v_V5501.clone();
-                                                                    rt::tl(&__t3052)?
+                                                            let __t3068 = {
+                                                                let __t3067 = {
+                                                                    let __t3066 = v_V5501.clone();
+                                                                    rt::tl(&__t3066)?
                                                                 };
-                                                                rt::tl(&__t3053)?
+                                                                rt::tl(&__t3067)?
                                                             };
-                                                            rt::tl(&__t3054)?
+                                                            rt::tl(&__t3068)?
                                                         })
                                                         .is_nil(),
                                                     );
-                                                    Value::bool(rt::is_truthy(interp, &__t3056)?)
+                                                    Value::bool(rt::is_truthy(interp, &__t3070)?)
                                                 }
                                             };
-                                            Value::bool(rt::is_truthy(interp, &__t3058)?)
+                                            Value::bool(rt::is_truthy(interp, &__t3072)?)
                                         }
                                     };
-                                    Value::bool(rt::is_truthy(interp, &__t3060)?)
+                                    Value::bool(rt::is_truthy(interp, &__t3074)?)
                                 }
                             };
-                            Value::bool(rt::is_truthy(interp, &__t3062)?)
+                            Value::bool(rt::is_truthy(interp, &__t3076)?)
                         }
                     };
-                    if match rt::is_truthy(interp, &__t3092) {
+                    if match rt::is_truthy(interp, &__t3106) {
                         Ok(b) => b,
                         Err(e) => break Err(e),
                     } {
                         break Ok({
-                            let __t3063 = Value::sym(interp.intern_static("where"));
-                            let __t3091 = {
-                                let __t3087 = {
-                                    let __t3064 = Value::sym(interp.intern_static("and"));
-                                    let __t3086 = {
-                                        let __t3067 = {
-                                            let __t3066 = {
-                                                let __t3065 = v_V5501.clone();
-                                                rt::tl(&__t3065)?
+                            let __t3077 = Value::sym(interp.intern_static("where"));
+                            let __t3105 = {
+                                let __t3101 = {
+                                    let __t3078 = Value::sym(interp.intern_static("and"));
+                                    let __t3100 = {
+                                        let __t3081 = {
+                                            let __t3080 = {
+                                                let __t3079 = v_V5501.clone();
+                                                rt::tl(&__t3079)?
                                             };
-                                            rt::hd(&__t3066)?
+                                            rt::hd(&__t3080)?
                                         };
-                                        let __t3085 = {
-                                            let __t3083 = {
-                                                let __t3068 =
+                                        let __t3099 = {
+                                            let __t3097 = {
+                                                let __t3082 =
                                                     Value::sym(interp.intern_static("not"));
-                                                let __t3082 = {
-                                                    let __t3080 = {
-                                                        let __t3069 =
+                                                let __t3096 = {
+                                                    let __t3094 = {
+                                                        let __t3083 =
                                                             Value::sym(interp.intern_static("=="));
-                                                        let __t3079 = {
-                                                            let __t3073 = {
-                                                                let __t3072 = {
-                                                                    let __t3071 = {
-                                                                        let __t3070 =
+                                                        let __t3093 = {
+                                                            let __t3087 = {
+                                                                let __t3086 = {
+                                                                    let __t3085 = {
+                                                                        let __t3084 =
                                                                             v_V5501.clone();
-                                                                        rt::tl(&__t3070)?
+                                                                        rt::tl(&__t3084)?
                                                                     };
-                                                                    rt::tl(&__t3071)?
+                                                                    rt::tl(&__t3085)?
                                                                 };
-                                                                rt::hd(&__t3072)?
+                                                                rt::hd(&__t3086)?
                                                             };
-                                                            let __t3078 = {
-                                                                let __t3076 = {
-                                                                    let __t3074 = Value::sym(
+                                                            let __t3092 = {
+                                                                let __t3090 = {
+                                                                    let __t3088 = Value::sym(
                                                                         interp
                                                                             .intern_static("fail"),
                                                                     );
-                                                                    let __t3075 = Value::nil();
-                                                                    rt::cons(&__t3074, &__t3075)
+                                                                    let __t3089 = Value::nil();
+                                                                    rt::cons(&__t3088, &__t3089)
                                                                 };
-                                                                let __t3077 = Value::nil();
-                                                                rt::cons(&__t3076, &__t3077)
+                                                                let __t3091 = Value::nil();
+                                                                rt::cons(&__t3090, &__t3091)
                                                             };
-                                                            rt::cons(&__t3073, &__t3078)
+                                                            rt::cons(&__t3087, &__t3092)
                                                         };
-                                                        rt::cons(&__t3069, &__t3079)
+                                                        rt::cons(&__t3083, &__t3093)
                                                     };
-                                                    let __t3081 = Value::nil();
-                                                    rt::cons(&__t3080, &__t3081)
+                                                    let __t3095 = Value::nil();
+                                                    rt::cons(&__t3094, &__t3095)
                                                 };
-                                                rt::cons(&__t3068, &__t3082)
+                                                rt::cons(&__t3082, &__t3096)
                                             };
-                                            let __t3084 = Value::nil();
-                                            rt::cons(&__t3083, &__t3084)
+                                            let __t3098 = Value::nil();
+                                            rt::cons(&__t3097, &__t3098)
                                         };
-                                        rt::cons(&__t3067, &__t3085)
+                                        rt::cons(&__t3081, &__t3099)
                                     };
-                                    rt::cons(&__t3064, &__t3086)
+                                    rt::cons(&__t3078, &__t3100)
                                 };
-                                let __t3090 = {
-                                    let __t3089 = {
-                                        let __t3088 = v_V5501.clone();
-                                        rt::tl(&__t3088)?
+                                let __t3104 = {
+                                    let __t3103 = {
+                                        let __t3102 = v_V5501.clone();
+                                        rt::tl(&__t3102)?
                                     };
-                                    rt::tl(&__t3089)?
+                                    rt::tl(&__t3103)?
                                 };
-                                rt::cons(&__t3087, &__t3090)
+                                rt::cons(&__t3101, &__t3104)
                             };
-                            rt::cons(&__t3063, &__t3091)
+                            rt::cons(&__t3077, &__t3105)
                         });
                     } else {
                         {
-                            let __t3044 = {
-                                let __t3031 = {
-                                    let __t3015 = v_V5501.clone();
-                                    rt::is_cons(&__t3015)
+                            let __t3058 = {
+                                let __t3045 = {
+                                    let __t3029 = v_V5501.clone();
+                                    rt::is_cons(&__t3029)
                                 };
-                                if !rt::is_truthy(interp, &__t3031)? {
+                                if !rt::is_truthy(interp, &__t3045)? {
                                     Value::bool(false)
                                 } else {
-                                    let __t3032 = {
-                                        let __t3029 = Value::bool(
+                                    let __t3046 = {
+                                        let __t3043 = Value::bool(
                                             ({
-                                                let __t3016 = v_V5501.clone();
-                                                rt::hd(&__t3016)?
+                                                let __t3030 = v_V5501.clone();
+                                                rt::hd(&__t3030)?
                                             })
                                             .as_sym()
                                                 == Some(interp.intern_static("fail-if")),
                                         );
-                                        if !rt::is_truthy(interp, &__t3029)? {
+                                        if !rt::is_truthy(interp, &__t3043)? {
                                             Value::bool(false)
                                         } else {
-                                            let __t3030 = {
-                                                let __t3027 = {
-                                                    let __t3018 = {
-                                                        let __t3017 = v_V5501.clone();
-                                                        rt::tl(&__t3017)?
+                                            let __t3044 = {
+                                                let __t3041 = {
+                                                    let __t3032 = {
+                                                        let __t3031 = v_V5501.clone();
+                                                        rt::tl(&__t3031)?
                                                     };
-                                                    rt::is_cons(&__t3018)
+                                                    rt::is_cons(&__t3032)
                                                 };
-                                                if !rt::is_truthy(interp, &__t3027)? {
+                                                if !rt::is_truthy(interp, &__t3041)? {
                                                     Value::bool(false)
                                                 } else {
-                                                    let __t3028 = {
-                                                        let __t3025 = {
-                                                            let __t3021 = {
-                                                                let __t3020 = {
-                                                                    let __t3019 = v_V5501.clone();
-                                                                    rt::tl(&__t3019)?
+                                                    let __t3042 = {
+                                                        let __t3039 = {
+                                                            let __t3035 = {
+                                                                let __t3034 = {
+                                                                    let __t3033 = v_V5501.clone();
+                                                                    rt::tl(&__t3033)?
                                                                 };
-                                                                rt::tl(&__t3020)?
+                                                                rt::tl(&__t3034)?
                                                             };
-                                                            rt::is_cons(&__t3021)
+                                                            rt::is_cons(&__t3035)
                                                         };
-                                                        if !rt::is_truthy(interp, &__t3025)? {
+                                                        if !rt::is_truthy(interp, &__t3039)? {
                                                             Value::bool(false)
                                                         } else {
-                                                            let __t3026 = Value::bool(
+                                                            let __t3040 = Value::bool(
                                                                 ({
-                                                                    let __t3024 = {
-                                                                        let __t3023 = {
-                                                                            let __t3022 =
+                                                                    let __t3038 = {
+                                                                        let __t3037 = {
+                                                                            let __t3036 =
                                                                                 v_V5501.clone();
-                                                                            rt::tl(&__t3022)?
+                                                                            rt::tl(&__t3036)?
                                                                         };
-                                                                        rt::tl(&__t3023)?
+                                                                        rt::tl(&__t3037)?
                                                                     };
-                                                                    rt::tl(&__t3024)?
+                                                                    rt::tl(&__t3038)?
                                                                 })
                                                                 .is_nil(),
                                                             );
                                                             Value::bool(rt::is_truthy(
-                                                                interp, &__t3026,
+                                                                interp, &__t3040,
                                                             )?)
                                                         }
                                                     };
-                                                    Value::bool(rt::is_truthy(interp, &__t3028)?)
+                                                    Value::bool(rt::is_truthy(interp, &__t3042)?)
                                                 }
                                             };
-                                            Value::bool(rt::is_truthy(interp, &__t3030)?)
+                                            Value::bool(rt::is_truthy(interp, &__t3044)?)
                                         }
                                     };
-                                    Value::bool(rt::is_truthy(interp, &__t3032)?)
+                                    Value::bool(rt::is_truthy(interp, &__t3046)?)
                                 }
                             };
-                            if match rt::is_truthy(interp, &__t3044) {
+                            if match rt::is_truthy(interp, &__t3058) {
                                 Ok(b) => b,
                                 Err(e) => break Err(e),
                             } {
                                 break Ok({
-                                    let __t3033 = Value::sym(interp.intern_static("where"));
-                                    let __t3043 = {
-                                        let __t3039 = {
-                                            let __t3034 = Value::sym(interp.intern_static("not"));
-                                            let __t3038 = {
-                                                let __t3036 = {
-                                                    let __t3035 = v_V5501.clone();
-                                                    rt::tl(&__t3035)?
+                                    let __t3047 = Value::sym(interp.intern_static("where"));
+                                    let __t3057 = {
+                                        let __t3053 = {
+                                            let __t3048 = Value::sym(interp.intern_static("not"));
+                                            let __t3052 = {
+                                                let __t3050 = {
+                                                    let __t3049 = v_V5501.clone();
+                                                    rt::tl(&__t3049)?
                                                 };
-                                                let __t3037 = Value::nil();
-                                                rt::cons(&__t3036, &__t3037)
+                                                let __t3051 = Value::nil();
+                                                rt::cons(&__t3050, &__t3051)
                                             };
-                                            rt::cons(&__t3034, &__t3038)
+                                            rt::cons(&__t3048, &__t3052)
                                         };
-                                        let __t3042 = {
-                                            let __t3041 = {
-                                                let __t3040 = v_V5501.clone();
-                                                rt::tl(&__t3040)?
+                                        let __t3056 = {
+                                            let __t3055 = {
+                                                let __t3054 = v_V5501.clone();
+                                                rt::tl(&__t3054)?
                                             };
-                                            rt::tl(&__t3041)?
+                                            rt::tl(&__t3055)?
                                         };
-                                        rt::cons(&__t3039, &__t3042)
+                                        rt::cons(&__t3053, &__t3056)
                                     };
-                                    rt::cons(&__t3033, &__t3043)
+                                    rt::cons(&__t3047, &__t3057)
                                 });
                             } else {
                                 {
-                                    let __t3014 = Value::bool(true);
-                                    if match rt::is_truthy(interp, &__t3014) {
+                                    let __t3028 = Value::bool(true);
+                                    if match rt::is_truthy(interp, &__t3028) {
                                         Ok(b) => b,
                                         Err(e) => break Err(e),
                                     } {
                                         break Ok({
-                                            let __t2996 = Value::sym(interp.intern_static("where"));
-                                            let __t3013 = {
-                                                let __t3009 = {
-                                                    let __t2997 =
+                                            let __t3010 = Value::sym(interp.intern_static("where"));
+                                            let __t3027 = {
+                                                let __t3023 = {
+                                                    let __t3011 =
                                                         Value::sym(interp.intern_static("not"));
-                                                    let __t3008 = {
-                                                        let __t3006 = {
-                                                            let __t2998 = Value::sym(
+                                                    let __t3022 = {
+                                                        let __t3020 = {
+                                                            let __t3012 = Value::sym(
                                                                 interp.intern_static("=="),
                                                             );
-                                                            let __t3005 = {
-                                                                let __t2999 = v_V5501.clone();
-                                                                let __t3004 = {
-                                                                    let __t3002 = {
-                                                                        let __t3000 = Value::sym(
+                                                            let __t3019 = {
+                                                                let __t3013 = v_V5501.clone();
+                                                                let __t3018 = {
+                                                                    let __t3016 = {
+                                                                        let __t3014 = Value::sym(
                                                                             interp.intern_static(
                                                                                 "fail",
                                                                             ),
                                                                         );
-                                                                        let __t3001 = Value::nil();
-                                                                        rt::cons(&__t3000, &__t3001)
+                                                                        let __t3015 = Value::nil();
+                                                                        rt::cons(&__t3014, &__t3015)
                                                                     };
-                                                                    let __t3003 = Value::nil();
-                                                                    rt::cons(&__t3002, &__t3003)
+                                                                    let __t3017 = Value::nil();
+                                                                    rt::cons(&__t3016, &__t3017)
                                                                 };
-                                                                rt::cons(&__t2999, &__t3004)
+                                                                rt::cons(&__t3013, &__t3018)
                                                             };
-                                                            rt::cons(&__t2998, &__t3005)
+                                                            rt::cons(&__t3012, &__t3019)
                                                         };
-                                                        let __t3007 = Value::nil();
-                                                        rt::cons(&__t3006, &__t3007)
+                                                        let __t3021 = Value::nil();
+                                                        rt::cons(&__t3020, &__t3021)
                                                     };
-                                                    rt::cons(&__t2997, &__t3008)
+                                                    rt::cons(&__t3011, &__t3022)
                                                 };
-                                                let __t3012 = {
-                                                    let __t3010 = v_V5501.clone();
-                                                    let __t3011 = Value::nil();
-                                                    rt::cons(&__t3010, &__t3011)
+                                                let __t3026 = {
+                                                    let __t3024 = v_V5501.clone();
+                                                    let __t3025 = Value::nil();
+                                                    rt::cons(&__t3024, &__t3025)
                                                 };
-                                                rt::cons(&__t3009, &__t3012)
+                                                rt::cons(&__t3023, &__t3026)
                                             };
-                                            rt::cons(&__t2996, &__t3013)
+                                            rt::cons(&__t3010, &__t3027)
                                         });
                                     } else {
                                         break Err(ShenError::new("cond: no clause matched"));
@@ -8040,26 +8147,26 @@ pub fn aot_shen_x2e_t_x2a__x2d_rules(interp: &mut Interp, args: &[Value]) -> She
     loop {
         {
             let v_W5510 = {
-                let __t3172 = v_V5508.clone();
-                let __t3173 = Value::int(1i64);
-                rt::add(&__t3172, &__t3173)?
+                let __t3186 = v_V5508.clone();
+                let __t3187 = Value::int(1i64);
+                rt::add(&__t3186, &__t3187)?
             };
             {
                 let v_W5511 = {
-                    let __t3178 = {
-                        let __t3174 = v_V5507.clone();
-                        rt::apply_direct(interp, "shen.unlocked?", &[__t3174])?
+                    let __t3192 = {
+                        let __t3188 = v_V5507.clone();
+                        rt::apply_direct(interp, "shen.unlocked?", &[__t3188])?
                     };
-                    if rt::is_truthy(interp, &__t3178)? {
+                    if rt::is_truthy(interp, &__t3192)? {
                         {
                             let v_W5512 = {
-                                let __t3175 = v_V5503.clone();
-                                let __t3176 = v_V5506.clone();
-                                rt::apply_direct(interp, "shen.lazyderef", &[__t3175, __t3176])?
+                                let __t3189 = v_V5503.clone();
+                                let __t3190 = v_V5506.clone();
+                                rt::apply_direct(interp, "shen.lazyderef", &[__t3189, __t3190])?
                             };
                             {
-                                let __t3177 = Value::bool((v_W5512.clone()).is_nil());
-                                if rt::is_truthy(interp, &__t3177)? {
+                                let __t3191 = Value::bool((v_W5512.clone()).is_nil());
+                                if rt::is_truthy(interp, &__t3191)? {
                                     {
                                         let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? };
                                         rt::apply_value(interp, v_V5509.clone(), &[])?
@@ -8074,60 +8181,60 @@ pub fn aot_shen_x2e_t_x2a__x2d_rules(interp: &mut Interp, args: &[Value]) -> She
                     }
                 };
                 {
-                    let __t3181 = {
-                        let __t3179 = v_W5511.clone();
-                        let __t3180 = Value::bool(false);
-                        rt::eq(&__t3179, &__t3180)
+                    let __t3195 = {
+                        let __t3193 = v_W5511.clone();
+                        let __t3194 = Value::bool(false);
+                        rt::eq(&__t3193, &__t3194)
                     };
-                    if match rt::is_truthy(interp, &__t3181) {
+                    if match rt::is_truthy(interp, &__t3195) {
                         Ok(b) => b,
                         Err(e) => break Err(e),
                     } {
                         {
                             let v_W5513 = {
-                                let __t3226 = {
-                                    let __t3182 = v_V5507.clone();
-                                    rt::apply_direct(interp, "shen.unlocked?", &[__t3182])?
+                                let __t3240 = {
+                                    let __t3196 = v_V5507.clone();
+                                    rt::apply_direct(interp, "shen.unlocked?", &[__t3196])?
                                 };
-                                if rt::is_truthy(interp, &__t3226)? {
+                                if rt::is_truthy(interp, &__t3240)? {
                                     {
                                         let v_W5514 = {
-                                            let __t3183 = v_V5503.clone();
-                                            let __t3184 = v_V5506.clone();
+                                            let __t3197 = v_V5503.clone();
+                                            let __t3198 = v_V5506.clone();
                                             rt::apply_direct(
                                                 interp,
                                                 "shen.lazyderef",
-                                                &[__t3183, __t3184],
+                                                &[__t3197, __t3198],
                                             )?
                                         };
                                         {
-                                            let __t3225 = {
-                                                let __t3185 = v_W5514.clone();
-                                                rt::is_cons(&__t3185)
+                                            let __t3239 = {
+                                                let __t3199 = v_W5514.clone();
+                                                rt::is_cons(&__t3199)
                                             };
-                                            if rt::is_truthy(interp, &__t3225)? {
+                                            if rt::is_truthy(interp, &__t3239)? {
                                                 {
                                                     let v_W5515 = {
-                                                        let __t3186 = v_W5514.clone();
-                                                        rt::hd(&__t3186)?
+                                                        let __t3200 = v_W5514.clone();
+                                                        rt::hd(&__t3200)?
                                                     };
                                                     {
                                                         let v_W5516 = {
-                                                            let __t3187 = v_W5514.clone();
-                                                            rt::tl(&__t3187)?
+                                                            let __t3201 = v_W5514.clone();
+                                                            rt::tl(&__t3201)?
                                                         };
                                                         {
                                                             let v_W5517 = {
-                                                                let __t3188 = v_V5506.clone();
+                                                                let __t3202 = v_V5506.clone();
                                                                 rt::apply_direct(
                                                                     interp,
                                                                     "shen.newpv",
-                                                                    &[__t3188],
+                                                                    &[__t3202],
                                                                 )?
                                                             };
                                                             {
-                                                                let __t3189 = v_V5506.clone();
-                                                                let __t3224 = {
+                                                                let __t3203 = v_V5506.clone();
+                                                                let __t3238 = {
                                                                     let _ = {
                                                                         rt::apply_direct(
                                                                             interp,
@@ -8136,26 +8243,26 @@ pub fn aot_shen_x2e_t_x2a__x2d_rules(interp: &mut Interp, args: &[Value]) -> She
                                                                         )?
                                                                     };
                                                                     {
-                                                                        let __t3220 =
+                                                                        let __t3234 =
                                                                             v_W5517.clone();
-                                                                        let __t3221 = {
-                                                                            let __t3192 = {
-                                                                                let __t3190 =
+                                                                        let __t3235 = {
+                                                                            let __t3206 = {
+                                                                                let __t3204 =
                                                                                     v_W5515.clone();
-                                                                                let __t3191 =
+                                                                                let __t3205 =
                                                                                     v_V5506.clone();
                                                                                 rt::apply_direct(
                                                                                     interp,
                                                                                     "shen.deref",
                                                                                     &[
-                                                                                        __t3190,
-                                                                                        __t3191,
+                                                                                        __t3204,
+                                                                                        __t3205,
                                                                                     ],
                                                                                 )?
                                                                             };
-                                                                            aot_shen_x2e_freshen_x2d_rule(interp, &[__t3192])?
+                                                                            aot_shen_x2e_freshen_x2d_rule(interp, &[__t3206])?
                                                                         };
-                                                                        let __t3222 =
+                                                                        let __t3236 =
                                                                             v_V5506.clone();
                                                                         let _ = v_V5507.clone();
                                                                         let _ = v_W5510.clone();
@@ -8163,60 +8270,60 @@ pub fn aot_shen_x2e_t_x2a__x2d_rules(interp: &mut Interp, args: &[Value]) -> She
                                                                             interp,
                                                                             "shen.bindv",
                                                                             &[
-                                                                                __t3220, __t3221,
-                                                                                __t3222,
+                                                                                __t3234, __t3235,
+                                                                                __t3236,
                                                                             ],
                                                                         )?;
-                                                                        let __t3223 = {
-                                                                            let __t3193 =
+                                                                        let __t3237 = {
+                                                                            let __t3207 =
                                                                                 v_V5502.clone();
-                                                                            let __t3194 =
+                                                                            let __t3208 =
                                                                                 v_V5505.clone();
-                                                                            let __t3198 = {
-                                                                                let __t3197 = {
-                                                                                    let __t3195 =
+                                                                            let __t3212 = {
+                                                                                let __t3211 = {
+                                                                                    let __t3209 =
                                                                                         v_W5517
                                                                                             .clone(
                                                                                             );
-                                                                                    let __t3196 =
+                                                                                    let __t3210 =
                                                                                         v_V5506
                                                                                             .clone(
                                                                                             );
-                                                                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3195, __t3196])?
+                                                                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3209, __t3210])?
                                                                                 };
                                                                                 rt::apply_direct(
                                                                                     interp,
                                                                                     "fst",
-                                                                                    &[__t3197],
+                                                                                    &[__t3211],
                                                                                 )?
                                                                             };
-                                                                            let __t3202 = {
-                                                                                let __t3201 = {
-                                                                                    let __t3199 =
+                                                                            let __t3216 = {
+                                                                                let __t3215 = {
+                                                                                    let __t3213 =
                                                                                         v_W5517
                                                                                             .clone(
                                                                                             );
-                                                                                    let __t3200 =
+                                                                                    let __t3214 =
                                                                                         v_V5506
                                                                                             .clone(
                                                                                             );
-                                                                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3199, __t3200])?
+                                                                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3213, __t3214])?
                                                                                 };
                                                                                 rt::apply_direct(
                                                                                     interp,
                                                                                     "snd",
-                                                                                    &[__t3201],
+                                                                                    &[__t3215],
                                                                                 )?
                                                                             };
-                                                                            let __t3203 =
+                                                                            let __t3217 =
                                                                                 v_V5504.clone();
-                                                                            let __t3204 =
+                                                                            let __t3218 =
                                                                                 v_V5506.clone();
-                                                                            let __t3205 =
+                                                                            let __t3219 =
                                                                                 v_V5507.clone();
-                                                                            let __t3206 =
+                                                                            let __t3220 =
                                                                                 v_W5510.clone();
-                                                                            let __t3219 = {
+                                                                            let __t3233 = {
                                                                                 let v_V5502 =
                                                                                     v_V5502.clone();
                                                                                 let v_V5504 =
@@ -8233,14 +8340,14 @@ pub fn aot_shen_x2e_t_x2a__x2d_rules(interp: &mut Interp, args: &[Value]) -> She
                                                                                     v_W5510.clone();
                                                                                 let v_W5516 =
                                                                                     v_W5516.clone();
-                                                                                rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let _ = v_V5506.clone(); let __t3218 = v_V5507.clone(); let __n = v_W5510.clone(); let __t3217 = { let __t3207 = v_V5502.clone(); let __t3208 = v_W5516.clone(); let __t3209 = v_V5504.clone(); let __t3212 = { let __t3210 = v_V5505.clone(); let __t3211 = Value::int(1i64); rt::add(&__t3210, &__t3211)? }; let __t3213 = v_V5506.clone(); let __t3214 = v_V5507.clone(); let __t3215 = v_W5510.clone(); let __t3216 = v_V5509.clone(); aot_shen_x2e_t_x2a__x2d_rules(interp, &[__t3207, __t3208, __t3209, __t3212, __t3213, __t3214, __t3215, __t3216])? }; if rt::is_truthy(interp, &rt::eq(&__t3217, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t3218])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t3218])?; } } __t3217 }), vec![v_V5502, v_V5504, v_V5505, v_V5506, v_V5507, v_V5509, v_W5510, v_W5516], interp)
+                                                                                rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let _ = v_V5506.clone(); let __t3232 = v_V5507.clone(); let __n = v_W5510.clone(); let __t3231 = { let __t3221 = v_V5502.clone(); let __t3222 = v_W5516.clone(); let __t3223 = v_V5504.clone(); let __t3226 = { let __t3224 = v_V5505.clone(); let __t3225 = Value::int(1i64); rt::add(&__t3224, &__t3225)? }; let __t3227 = v_V5506.clone(); let __t3228 = v_V5507.clone(); let __t3229 = v_W5510.clone(); let __t3230 = v_V5509.clone(); aot_shen_x2e_t_x2a__x2d_rules(interp, &[__t3221, __t3222, __t3223, __t3226, __t3227, __t3228, __t3229, __t3230])? }; if rt::is_truthy(interp, &rt::eq(&__t3231, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t3232])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t3232])?; } } __t3231 }), vec![v_V5502, v_V5504, v_V5505, v_V5506, v_V5507, v_V5509, v_W5510, v_W5516], interp)
                                                                             };
-                                                                            aot_shen_x2e_t_x2a__x2d_rule(interp, &[__t3193, __t3194, __t3198, __t3202, __t3203, __t3204, __t3205, __t3206, __t3219])?
+                                                                            aot_shen_x2e_t_x2a__x2d_rule(interp, &[__t3207, __t3208, __t3212, __t3216, __t3217, __t3218, __t3219, __t3220, __t3233])?
                                                                         };
                                                                         if rt::is_truthy(
                                                                             interp,
                                                                             &rt::eq(
-                                                                                &__t3223,
+                                                                                &__t3237,
                                                                                 &Value::bool(false),
                                                                             ),
                                                                         )? {
@@ -8248,20 +8355,20 @@ pub fn aot_shen_x2e_t_x2a__x2d_rules(interp: &mut Interp, args: &[Value]) -> She
                                                                                 interp,
                                                                                 "shen.unwind",
                                                                                 &[
-                                                                                    __t3220,
-                                                                                    __t3222,
-                                                                                    __t3223,
+                                                                                    __t3234,
+                                                                                    __t3236,
+                                                                                    __t3237,
                                                                                 ],
                                                                             )?
                                                                         } else {
-                                                                            __t3223
+                                                                            __t3237
                                                                         }
                                                                     }
                                                                 };
                                                                 rt::apply_direct(
                                                                     interp,
                                                                     "shen.gc",
-                                                                    &[__t3189, __t3224],
+                                                                    &[__t3203, __t3238],
                                                                 )?
                                                             }
                                                         }
@@ -8277,22 +8384,22 @@ pub fn aot_shen_x2e_t_x2a__x2d_rules(interp: &mut Interp, args: &[Value]) -> She
                                 }
                             };
                             {
-                                let __t3229 = {
-                                    let __t3227 = v_W5513.clone();
-                                    let __t3228 = Value::bool(false);
-                                    rt::eq(&__t3227, &__t3228)
+                                let __t3243 = {
+                                    let __t3241 = v_W5513.clone();
+                                    let __t3242 = Value::bool(false);
+                                    rt::eq(&__t3241, &__t3242)
                                 };
-                                if match rt::is_truthy(interp, &__t3229) {
+                                if match rt::is_truthy(interp, &__t3243) {
                                     Ok(b) => b,
                                     Err(e) => break Err(e),
                                 } {
                                     break Ok({
-                                        let __t3230 = v_V5507.clone();
-                                        let __t3231 = v_W5510.clone();
+                                        let __t3244 = v_V5507.clone();
+                                        let __t3245 = v_W5510.clone();
                                         rt::apply_direct(
                                             interp,
                                             "shen.unlock",
-                                            &[__t3230, __t3231],
+                                            &[__t3244, __t3245],
                                         )?
                                     });
                                 } else {
@@ -8327,77 +8434,77 @@ pub fn aot_shen_x2e_freshen_x2d_rule(interp: &mut Interp, args: &[Value]) -> She
     #[allow(clippy::never_loop)]
     loop {
         {
-            let __t3250 = {
-                let __t3234 = v_V5518.clone();
-                rt::apply_direct(interp, "tuple?", &[__t3234])?
+            let __t3264 = {
+                let __t3248 = v_V5518.clone();
+                rt::apply_direct(interp, "tuple?", &[__t3248])?
             };
-            if match rt::is_truthy(interp, &__t3250) {
+            if match rt::is_truthy(interp, &__t3264) {
                 Ok(b) => b,
                 Err(e) => break Err(e),
             } {
                 {
                     let v_W5519 = {
-                        let __t3236 = {
-                            let __t3235 = v_V5518.clone();
-                            rt::apply_direct(interp, "fst", &[__t3235])?
+                        let __t3250 = {
+                            let __t3249 = v_V5518.clone();
+                            rt::apply_direct(interp, "fst", &[__t3249])?
                         };
-                        rt::apply_direct(interp, "shen.extract-vars", &[__t3236])?
+                        rt::apply_direct(interp, "shen.extract-vars", &[__t3250])?
                     };
                     {
                         let v_W5520 = {
-                            let __t3240 = {
+                            let __t3254 = {
                                 rt::make_aot_closure(
                                     "<lambda>",
                                     1,
                                     move |interp, args| {
                                         let v_Z5521 = args[0].clone();
                                         Ok({
-                                            let __t3237 = v_Z5521.clone();
-                                            let __t3239 = {
-                                                let __t3238 = v_Z5521.clone();
-                                                aot_shen_x2e_freshterm(interp, &[__t3238])?
+                                            let __t3251 = v_Z5521.clone();
+                                            let __t3253 = {
+                                                let __t3252 = v_Z5521.clone();
+                                                aot_shen_x2e_freshterm(interp, &[__t3252])?
                                             };
-                                            rt::cons(&__t3237, &__t3239)
+                                            rt::cons(&__t3251, &__t3253)
                                         })
                                     },
                                     Vec::new(),
                                     interp,
                                 )
                             };
-                            let __t3241 = v_W5519.clone();
-                            rt::apply_direct(interp, "map", &[__t3240, __t3241])?
+                            let __t3255 = v_W5519.clone();
+                            rt::apply_direct(interp, "map", &[__t3254, __t3255])?
                         };
                         break Ok({
-                            let __t3245 = {
-                                let __t3242 = v_W5520.clone();
-                                let __t3244 = {
-                                    let __t3243 = v_V5518.clone();
-                                    rt::apply_direct(interp, "fst", &[__t3243])?
+                            let __t3259 = {
+                                let __t3256 = v_W5520.clone();
+                                let __t3258 = {
+                                    let __t3257 = v_V5518.clone();
+                                    rt::apply_direct(interp, "fst", &[__t3257])?
                                 };
-                                aot_shen_x2e_freshen(interp, &[__t3242, __t3244])?
+                                aot_shen_x2e_freshen(interp, &[__t3256, __t3258])?
                             };
-                            let __t3249 = {
-                                let __t3246 = v_W5520.clone();
-                                let __t3248 = {
-                                    let __t3247 = v_V5518.clone();
-                                    rt::apply_direct(interp, "snd", &[__t3247])?
+                            let __t3263 = {
+                                let __t3260 = v_W5520.clone();
+                                let __t3262 = {
+                                    let __t3261 = v_V5518.clone();
+                                    rt::apply_direct(interp, "snd", &[__t3261])?
                                 };
-                                aot_shen_x2e_freshen(interp, &[__t3246, __t3248])?
+                                aot_shen_x2e_freshen(interp, &[__t3260, __t3262])?
                             };
-                            rt::apply_direct(interp, "@p", &[__t3245, __t3249])?
+                            rt::apply_direct(interp, "@p", &[__t3259, __t3263])?
                         });
                     }
                 }
             } else {
                 {
-                    let __t3233 = Value::bool(true);
-                    if match rt::is_truthy(interp, &__t3233) {
+                    let __t3247 = Value::bool(true);
+                    if match rt::is_truthy(interp, &__t3247) {
                         Ok(b) => b,
                         Err(e) => break Err(e),
                     } {
                         break Ok({
-                            let __t3232 = Value::sym(interp.intern_static("shen.freshen-rule"));
-                            rt::apply_direct(interp, "shen.f-error", &[__t3232])?
+                            let __t3246 = Value::sym(interp.intern_static("shen.freshen-rule"));
+                            rt::apply_direct(interp, "shen.f-error", &[__t3246])?
                         });
                     } else {
                         break Err(ShenError::new("cond: no clause matched"));
@@ -8428,73 +8535,73 @@ pub fn aot_shen_x2e_freshen(interp: &mut Interp, args: &[Value]) -> ShenResult<V
     #[allow(clippy::never_loop)]
     loop {
         {
-            let __t3269 = Value::bool((v_V5522.clone()).is_nil());
-            if match rt::is_truthy(interp, &__t3269) {
+            let __t3283 = Value::bool((v_V5522.clone()).is_nil());
+            if match rt::is_truthy(interp, &__t3283) {
                 Ok(b) => b,
                 Err(e) => break Err(e),
             } {
                 break Ok(v_V5523.clone());
             } else {
                 {
-                    let __t3268 = {
-                        let __t3256 = {
-                            let __t3253 = v_V5522.clone();
-                            rt::is_cons(&__t3253)
+                    let __t3282 = {
+                        let __t3270 = {
+                            let __t3267 = v_V5522.clone();
+                            rt::is_cons(&__t3267)
                         };
-                        if !rt::is_truthy(interp, &__t3256)? {
+                        if !rt::is_truthy(interp, &__t3270)? {
                             Value::bool(false)
                         } else {
-                            let __t3257 = {
-                                let __t3255 = {
-                                    let __t3254 = v_V5522.clone();
-                                    rt::hd(&__t3254)?
+                            let __t3271 = {
+                                let __t3269 = {
+                                    let __t3268 = v_V5522.clone();
+                                    rt::hd(&__t3268)?
                                 };
-                                rt::is_cons(&__t3255)
+                                rt::is_cons(&__t3269)
                             };
-                            Value::bool(rt::is_truthy(interp, &__t3257)?)
+                            Value::bool(rt::is_truthy(interp, &__t3271)?)
                         }
                     };
-                    if match rt::is_truthy(interp, &__t3268) {
+                    if match rt::is_truthy(interp, &__t3282) {
                         Ok(b) => b,
                         Err(e) => break Err(e),
                     } {
                         {
-                            let __t3259 = {
-                                let __t3258 = v_V5522.clone();
-                                rt::tl(&__t3258)?
+                            let __t3273 = {
+                                let __t3272 = v_V5522.clone();
+                                rt::tl(&__t3272)?
                             };
-                            let __t3267 = {
-                                let __t3262 = {
-                                    let __t3261 = {
-                                        let __t3260 = v_V5522.clone();
-                                        rt::hd(&__t3260)?
+                            let __t3281 = {
+                                let __t3276 = {
+                                    let __t3275 = {
+                                        let __t3274 = v_V5522.clone();
+                                        rt::hd(&__t3274)?
                                     };
-                                    rt::hd(&__t3261)?
+                                    rt::hd(&__t3275)?
                                 };
-                                let __t3265 = {
-                                    let __t3264 = {
-                                        let __t3263 = v_V5522.clone();
-                                        rt::hd(&__t3263)?
+                                let __t3279 = {
+                                    let __t3278 = {
+                                        let __t3277 = v_V5522.clone();
+                                        rt::hd(&__t3277)?
                                     };
-                                    rt::tl(&__t3264)?
+                                    rt::tl(&__t3278)?
                                 };
-                                let __t3266 = v_V5523.clone();
-                                rt::apply_direct(interp, "shen.beta", &[__t3262, __t3265, __t3266])?
+                                let __t3280 = v_V5523.clone();
+                                rt::apply_direct(interp, "shen.beta", &[__t3276, __t3279, __t3280])?
                             };
-                            v_V5522 = __t3259;
-                            v_V5523 = __t3267;
+                            v_V5522 = __t3273;
+                            v_V5523 = __t3281;
                             continue;
                         }
                     } else {
                         {
-                            let __t3252 = Value::bool(true);
-                            if match rt::is_truthy(interp, &__t3252) {
+                            let __t3266 = Value::bool(true);
+                            if match rt::is_truthy(interp, &__t3266) {
                                 Ok(b) => b,
                                 Err(e) => break Err(e),
                             } {
                                 break Ok({
-                                    let __t3251 = Value::sym(interp.intern_static("shen.freshen"));
-                                    rt::apply_direct(interp, "shen.f-error", &[__t3251])?
+                                    let __t3265 = Value::sym(interp.intern_static("shen.freshen"));
+                                    rt::apply_direct(interp, "shen.f-error", &[__t3265])?
                                 });
                             } else {
                                 break Err(ShenError::new("cond: no clause matched"));
@@ -8542,25 +8649,25 @@ pub fn aot_shen_x2e_t_x2a__x2d_rule(interp: &mut Interp, args: &[Value]) -> Shen
     loop {
         {
             let v_W5533 = {
-                let __t3278 = {
-                    let __t3270 = v_V5530.clone();
-                    rt::apply_direct(interp, "shen.unlocked?", &[__t3270])?
+                let __t3292 = {
+                    let __t3284 = v_V5530.clone();
+                    rt::apply_direct(interp, "shen.unlocked?", &[__t3284])?
                 };
-                if rt::is_truthy(interp, &__t3278)? {
+                if rt::is_truthy(interp, &__t3292)? {
                     {
                         let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? };
                         {
-                            let __t3271 = v_V5526.clone();
-                            let __t3272 = v_V5527.clone();
-                            let __t3273 = v_V5528.clone();
-                            let __t3274 = v_V5529.clone();
-                            let __t3275 = v_V5530.clone();
-                            let __t3276 = v_V5531.clone();
-                            let __t3277 = v_V5532.clone();
+                            let __t3285 = v_V5526.clone();
+                            let __t3286 = v_V5527.clone();
+                            let __t3287 = v_V5528.clone();
+                            let __t3288 = v_V5529.clone();
+                            let __t3289 = v_V5530.clone();
+                            let __t3290 = v_V5531.clone();
+                            let __t3291 = v_V5532.clone();
                             aot_shen_x2e_t_x2a__x2d_rule_x2d_h(
                                 interp,
                                 &[
-                                    __t3271, __t3272, __t3273, __t3274, __t3275, __t3276, __t3277,
+                                    __t3285, __t3286, __t3287, __t3288, __t3289, __t3290, __t3291,
                                 ],
                             )?
                         }
@@ -8570,88 +8677,88 @@ pub fn aot_shen_x2e_t_x2a__x2d_rule(interp: &mut Interp, args: &[Value]) -> Shen
                 }
             };
             {
-                let __t3281 = {
-                    let __t3279 = v_W5533.clone();
-                    let __t3280 = Value::bool(false);
-                    rt::eq(&__t3279, &__t3280)
+                let __t3295 = {
+                    let __t3293 = v_W5533.clone();
+                    let __t3294 = Value::bool(false);
+                    rt::eq(&__t3293, &__t3294)
                 };
-                if match rt::is_truthy(interp, &__t3281) {
+                if match rt::is_truthy(interp, &__t3295) {
                     Ok(b) => b,
                     Err(e) => break Err(e),
                 } {
                     {
-                        let __t3283 = {
-                            let __t3282 = v_V5530.clone();
-                            rt::apply_direct(interp, "shen.unlocked?", &[__t3282])?
+                        let __t3297 = {
+                            let __t3296 = v_V5530.clone();
+                            rt::apply_direct(interp, "shen.unlocked?", &[__t3296])?
                         };
-                        if match rt::is_truthy(interp, &__t3283) {
+                        if match rt::is_truthy(interp, &__t3297) {
                             Ok(b) => b,
                             Err(e) => break Err(e),
                         } {
                             {
                                 let v_W5534 = {
-                                    let __t3284 = v_V5529.clone();
-                                    rt::apply_direct(interp, "shen.newpv", &[__t3284])?
+                                    let __t3298 = v_V5529.clone();
+                                    rt::apply_direct(interp, "shen.newpv", &[__t3298])?
                                 };
                                 break Ok({
-                                    let __t3285 = v_V5529.clone();
-                                    let __t3303 = {
+                                    let __t3299 = v_V5529.clone();
+                                    let __t3317 = {
                                         let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? };
                                         {
-                                            let __t3286 = v_W5534.clone();
-                                            let __t3298 = {
-                                                let __t3297 = {
-                                                    let __t3287 = Value::str("type error in rule ");
-                                                    let __t3296 = {
-                                                        let __t3288 = v_V5525.clone();
-                                                        let __t3294 = {
-                                                            let __t3289 = Value::str(" of ");
-                                                            let __t3293 = {
-                                                                let __t3290 = v_V5524.clone();
-                                                                let __t3291 = Value::str("\n");
-                                                                let __t3292 = Value::sym(
+                                            let __t3300 = v_W5534.clone();
+                                            let __t3312 = {
+                                                let __t3311 = {
+                                                    let __t3301 = Value::str("type error in rule ");
+                                                    let __t3310 = {
+                                                        let __t3302 = v_V5525.clone();
+                                                        let __t3308 = {
+                                                            let __t3303 = Value::str(" of ");
+                                                            let __t3307 = {
+                                                                let __t3304 = v_V5524.clone();
+                                                                let __t3305 = Value::str("\n");
+                                                                let __t3306 = Value::sym(
                                                                     interp.intern_static("shen.a"),
                                                                 );
                                                                 rt::apply_direct(
                                                                     interp,
                                                                     "shen.app",
-                                                                    &[__t3290, __t3291, __t3292],
+                                                                    &[__t3304, __t3305, __t3306],
                                                                 )?
                                                             };
-                                                            rt::cn(&__t3289, &__t3293)?
+                                                            rt::cn(&__t3303, &__t3307)?
                                                         };
-                                                        let __t3295 = Value::sym(
+                                                        let __t3309 = Value::sym(
                                                             interp.intern_static("shen.a"),
                                                         );
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.app",
-                                                            &[__t3288, __t3294, __t3295],
+                                                            &[__t3302, __t3308, __t3309],
                                                         )?
                                                     };
-                                                    rt::cn(&__t3287, &__t3296)?
+                                                    rt::cn(&__t3301, &__t3310)?
                                                 };
                                                 rt::apply_direct(
                                                     interp,
                                                     "simple-error",
-                                                    &[__t3297],
+                                                    &[__t3311],
                                                 )?
                                             };
-                                            let __t3299 = v_V5529.clone();
-                                            let __t3300 = v_V5530.clone();
-                                            let __t3301 = v_V5531.clone();
-                                            let __t3302 = v_V5532.clone();
+                                            let __t3313 = v_V5529.clone();
+                                            let __t3314 = v_V5530.clone();
+                                            let __t3315 = v_V5531.clone();
+                                            let __t3316 = v_V5532.clone();
                                             rt::apply_direct(
                                                 interp,
                                                 "bind",
                                                 &[
-                                                    __t3286, __t3298, __t3299, __t3300, __t3301,
-                                                    __t3302,
+                                                    __t3300, __t3312, __t3313, __t3314, __t3315,
+                                                    __t3316,
                                                 ],
                                             )?
                                         }
                                     };
-                                    rt::apply_direct(interp, "shen.gc", &[__t3285, __t3303])?
+                                    rt::apply_direct(interp, "shen.gc", &[__t3299, __t3317])?
                                 });
                             }
                         } else {
@@ -8700,107 +8807,107 @@ pub fn aot_shen_x2e_t_x2a__x2d_rule_x2d_h(
     loop {
         {
             let v_W5542 = {
-                let __t3304 = v_V5540.clone();
-                let __t3305 = Value::int(1i64);
-                rt::add(&__t3304, &__t3305)?
+                let __t3318 = v_V5540.clone();
+                let __t3319 = Value::int(1i64);
+                rt::add(&__t3318, &__t3319)?
             };
             {
                 let v_W5543 = {
-                    let __t3337 = {
-                        let __t3306 = v_V5539.clone();
-                        rt::apply_direct(interp, "shen.unlocked?", &[__t3306])?
+                    let __t3351 = {
+                        let __t3320 = v_V5539.clone();
+                        rt::apply_direct(interp, "shen.unlocked?", &[__t3320])?
                     };
-                    if rt::is_truthy(interp, &__t3337)? {
+                    if rt::is_truthy(interp, &__t3351)? {
                         {
                             let v_W5544 = {
-                                let __t3307 = v_V5535.clone();
-                                let __t3308 = v_V5538.clone();
-                                rt::apply_direct(interp, "shen.lazyderef", &[__t3307, __t3308])?
+                                let __t3321 = v_V5535.clone();
+                                let __t3322 = v_V5538.clone();
+                                rt::apply_direct(interp, "shen.lazyderef", &[__t3321, __t3322])?
                             };
                             {
-                                let __t3336 = Value::bool((v_W5544.clone()).is_nil());
-                                if rt::is_truthy(interp, &__t3336)? {
+                                let __t3350 = Value::bool((v_W5544.clone()).is_nil());
+                                if rt::is_truthy(interp, &__t3350)? {
                                     {
                                         let v_W5545 = {
-                                            let __t3309 = v_V5537.clone();
-                                            let __t3310 = v_V5538.clone();
+                                            let __t3323 = v_V5537.clone();
+                                            let __t3324 = v_V5538.clone();
                                             rt::apply_direct(
                                                 interp,
                                                 "shen.lazyderef",
-                                                &[__t3309, __t3310],
+                                                &[__t3323, __t3324],
                                             )?
                                         };
                                         {
-                                            let __t3335 = {
-                                                let __t3311 = v_W5545.clone();
-                                                rt::is_cons(&__t3311)
+                                            let __t3349 = {
+                                                let __t3325 = v_W5545.clone();
+                                                rt::is_cons(&__t3325)
                                             };
-                                            if rt::is_truthy(interp, &__t3335)? {
+                                            if rt::is_truthy(interp, &__t3349)? {
                                                 {
                                                     let v_W5546 = {
-                                                        let __t3313 = {
-                                                            let __t3312 = v_W5545.clone();
-                                                            rt::hd(&__t3312)?
+                                                        let __t3327 = {
+                                                            let __t3326 = v_W5545.clone();
+                                                            rt::hd(&__t3326)?
                                                         };
-                                                        let __t3314 = v_V5538.clone();
+                                                        let __t3328 = v_V5538.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.lazyderef",
-                                                            &[__t3313, __t3314],
+                                                            &[__t3327, __t3328],
                                                         )?
                                                     };
                                                     {
-                                                        let __t3334 = Value::bool(
+                                                        let __t3348 = Value::bool(
                                                             (v_W5546.clone()).as_sym()
                                                                 == Some(
                                                                     interp.intern_static("-->"),
                                                                 ),
                                                         );
-                                                        if rt::is_truthy(interp, &__t3334)? {
+                                                        if rt::is_truthy(interp, &__t3348)? {
                                                             {
                                                                 let v_W5547 = {
-                                                                    let __t3316 = {
-                                                                        let __t3315 =
+                                                                    let __t3330 = {
+                                                                        let __t3329 =
                                                                             v_W5545.clone();
-                                                                        rt::tl(&__t3315)?
+                                                                        rt::tl(&__t3329)?
                                                                     };
-                                                                    let __t3317 = v_V5538.clone();
+                                                                    let __t3331 = v_V5538.clone();
                                                                     rt::apply_direct(
                                                                         interp,
                                                                         "shen.lazyderef",
-                                                                        &[__t3316, __t3317],
+                                                                        &[__t3330, __t3331],
                                                                     )?
                                                                 };
                                                                 {
-                                                                    let __t3333 = {
-                                                                        let __t3318 =
+                                                                    let __t3347 = {
+                                                                        let __t3332 =
                                                                             v_W5547.clone();
-                                                                        rt::is_cons(&__t3318)
+                                                                        rt::is_cons(&__t3332)
                                                                     };
                                                                     if rt::is_truthy(
-                                                                        interp, &__t3333,
+                                                                        interp, &__t3347,
                                                                     )? {
                                                                         {
                                                                             let v_W5548 = {
-                                                                                let __t3319 =
+                                                                                let __t3333 =
                                                                                     v_W5547.clone();
-                                                                                rt::hd(&__t3319)?
+                                                                                rt::hd(&__t3333)?
                                                                             };
                                                                             {
                                                                                 let v_W5549 = {
-                                                                                    let __t3321 = {
-                                                                                        let __t3320 = v_W5547.clone();
-                                                                                        rt::tl(&__t3320)?
+                                                                                    let __t3335 = {
+                                                                                        let __t3334 = v_W5547.clone();
+                                                                                        rt::tl(&__t3334)?
                                                                                     };
-                                                                                    let __t3322 =
+                                                                                    let __t3336 =
                                                                                         v_V5538
                                                                                             .clone(
                                                                                             );
-                                                                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3321, __t3322])?
+                                                                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3335, __t3336])?
                                                                                 };
                                                                                 {
-                                                                                    let __t3332 = Value::bool((v_W5549.clone()).is_nil());
-                                                                                    if rt::is_truthy(interp, &__t3332)? { { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let _ = v_V5538.clone(); let __t3331 = v_V5539.clone(); let __n = v_W5542.clone(); let __t3330 = { let __t3323 = v_V5536.clone(); let __t3324 = v_W5548.clone(); let __t3325 = Value::nil(); let __t3326 = v_V5538.clone(); let __t3327 = v_V5539.clone(); let __t3328 = v_W5542.clone(); let __t3329 = v_V5541.clone(); aot_shen_x2e_t_x2a__x2d_correct(interp, &[__t3323, __t3324, __t3325, __t3326, __t3327, __t3328, __t3329])? }; if rt::is_truthy(interp, &rt::eq(&__t3330, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t3331])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t3331])?; } } __t3330 } } } else { Value::bool(false) }
+                                                                                    let __t3346 = Value::bool((v_W5549.clone()).is_nil());
+                                                                                    if rt::is_truthy(interp, &__t3346)? { { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let _ = v_V5538.clone(); let __t3345 = v_V5539.clone(); let __n = v_W5542.clone(); let __t3344 = { let __t3337 = v_V5536.clone(); let __t3338 = v_W5548.clone(); let __t3339 = Value::nil(); let __t3340 = v_V5538.clone(); let __t3341 = v_V5539.clone(); let __t3342 = v_W5542.clone(); let __t3343 = v_V5541.clone(); aot_shen_x2e_t_x2a__x2d_correct(interp, &[__t3337, __t3338, __t3339, __t3340, __t3341, __t3342, __t3343])? }; if rt::is_truthy(interp, &rt::eq(&__t3344, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t3345])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t3345])?; } } __t3344 } } } else { Value::bool(false) }
                                                                                 }
                                                                             }
                                                                         }
@@ -8829,52 +8936,52 @@ pub fn aot_shen_x2e_t_x2a__x2d_rule_x2d_h(
                     }
                 };
                 {
-                    let __t3340 = {
-                        let __t3338 = v_W5543.clone();
-                        let __t3339 = Value::bool(false);
-                        rt::eq(&__t3338, &__t3339)
+                    let __t3354 = {
+                        let __t3352 = v_W5543.clone();
+                        let __t3353 = Value::bool(false);
+                        rt::eq(&__t3352, &__t3353)
                     };
-                    if match rt::is_truthy(interp, &__t3340) {
+                    if match rt::is_truthy(interp, &__t3354) {
                         Ok(b) => b,
                         Err(e) => break Err(e),
                     } {
                         {
                             let v_W5550 = {
-                                let __t3382 = {
-                                    let __t3341 = v_V5539.clone();
-                                    rt::apply_direct(interp, "shen.unlocked?", &[__t3341])?
+                                let __t3396 = {
+                                    let __t3355 = v_V5539.clone();
+                                    rt::apply_direct(interp, "shen.unlocked?", &[__t3355])?
                                 };
-                                if rt::is_truthy(interp, &__t3382)? {
+                                if rt::is_truthy(interp, &__t3396)? {
                                     {
                                         let v_W5551 = {
-                                            let __t3342 = v_V5538.clone();
-                                            rt::apply_direct(interp, "shen.newpv", &[__t3342])?
+                                            let __t3356 = v_V5538.clone();
+                                            rt::apply_direct(interp, "shen.newpv", &[__t3356])?
                                         };
                                         {
-                                            let __t3343 = v_V5538.clone();
-                                            let __t3381 = {
+                                            let __t3357 = v_V5538.clone();
+                                            let __t3395 = {
                                                 let v_W5552 = {
-                                                    let __t3344 = v_V5538.clone();
+                                                    let __t3358 = v_V5538.clone();
                                                     rt::apply_direct(
                                                         interp,
                                                         "shen.newpv",
-                                                        &[__t3344],
+                                                        &[__t3358],
                                                     )?
                                                 };
                                                 {
-                                                    let __t3345 = v_V5538.clone();
-                                                    let __t3380 = {
+                                                    let __t3359 = v_V5538.clone();
+                                                    let __t3394 = {
                                                         let v_W5553 = {
-                                                            let __t3346 = v_V5538.clone();
+                                                            let __t3360 = v_V5538.clone();
                                                             rt::apply_direct(
                                                                 interp,
                                                                 "shen.newpv",
-                                                                &[__t3346],
+                                                                &[__t3360],
                                                             )?
                                                         };
                                                         {
-                                                            let __t3347 = v_V5538.clone();
-                                                            let __t3379 = {
+                                                            let __t3361 = v_V5538.clone();
+                                                            let __t3393 = {
                                                                 let _ = {
                                                                     rt::apply_direct(
                                                                         interp,
@@ -8883,19 +8990,19 @@ pub fn aot_shen_x2e_t_x2a__x2d_rule_x2d_h(
                                                                     )?
                                                                 };
                                                                 {
-                                                                    let __t3349 = {
-                                                                        let __t3348 =
+                                                                    let __t3363 = {
+                                                                        let __t3362 =
                                                                             v_V5535.clone();
                                                                         aot_shen_x2e_freshterms(
                                                                             interp,
-                                                                            &[__t3348],
+                                                                            &[__t3362],
                                                                         )?
                                                                     };
-                                                                    let __t3350 = v_W5551.clone();
-                                                                    let __t3351 = v_V5538.clone();
-                                                                    let __t3352 = v_V5539.clone();
-                                                                    let __t3353 = v_W5542.clone();
-                                                                    let __t3378 = {
+                                                                    let __t3364 = v_W5551.clone();
+                                                                    let __t3365 = v_V5538.clone();
+                                                                    let __t3366 = v_V5539.clone();
+                                                                    let __t3367 = v_W5542.clone();
+                                                                    let __t3392 = {
                                                                         let v_V5535 =
                                                                             v_V5535.clone();
                                                                         let v_V5536 =
@@ -8921,35 +9028,35 @@ pub fn aot_shen_x2e_t_x2a__x2d_rule_x2d_h(
                                                                             0,
                                                                             move |interp, _args| {
                                                                                 Ok({
-                                                                                    let __t3354 =
+                                                                                    let __t3368 =
                                                                                         v_V5535
                                                                                             .clone(
                                                                                             );
-                                                                                    let __t3355 =
+                                                                                    let __t3369 =
                                                                                         v_V5537
                                                                                             .clone(
                                                                                             );
-                                                                                    let __t3356 =
+                                                                                    let __t3370 =
                                                                                         v_W5551
                                                                                             .clone(
                                                                                             );
-                                                                                    let __t3357 =
+                                                                                    let __t3371 =
                                                                                         v_W5552
                                                                                             .clone(
                                                                                             );
-                                                                                    let __t3358 =
+                                                                                    let __t3372 =
                                                                                         v_V5538
                                                                                             .clone(
                                                                                             );
-                                                                                    let __t3359 =
+                                                                                    let __t3373 =
                                                                                         v_V5539
                                                                                             .clone(
                                                                                             );
-                                                                                    let __t3360 =
+                                                                                    let __t3374 =
                                                                                         v_W5542
                                                                                             .clone(
                                                                                             );
-                                                                                    let __t3377 = {
+                                                                                    let __t3391 = {
                                                                                         let v_V5535 = v_V5535.clone();
                                                                                         let v_V5536 = v_V5536.clone();
                                                                                         let v_V5537 = v_V5537.clone();
@@ -8959,9 +9066,9 @@ pub fn aot_shen_x2e_t_x2a__x2d_rule_x2d_h(
                                                                                         let v_W5542 = v_W5542.clone();
                                                                                         let v_W5552 = v_W5552.clone();
                                                                                         let v_W5553 = v_W5553.clone();
-                                                                                        rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let _ = v_V5538.clone(); let __t3376 = v_V5539.clone(); let __n = v_W5542.clone(); let __t3375 = { let __t3361 = v_V5535.clone(); let __t3362 = v_V5537.clone(); let __t3363 = v_W5553.clone(); let __t3364 = v_V5538.clone(); let __t3365 = v_V5539.clone(); let __t3366 = v_W5542.clone(); let __t3374 = { let v_V5536 = v_V5536.clone(); let v_V5538 = v_V5538.clone(); let v_V5539 = v_V5539.clone(); let v_V5541 = v_V5541.clone(); let v_W5542 = v_W5542.clone(); let v_W5552 = v_W5552.clone(); let v_W5553 = v_W5553.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let __t3367 = v_V5536.clone(); let __t3368 = v_W5552.clone(); let __t3369 = v_W5553.clone(); let __t3370 = v_V5538.clone(); let __t3371 = v_V5539.clone(); let __t3372 = v_W5542.clone(); let __t3373 = v_V5541.clone(); aot_shen_x2e_t_x2a__x2d_correct(interp, &[__t3367, __t3368, __t3369, __t3370, __t3371, __t3372, __t3373])? }), vec![v_V5536, v_V5538, v_V5539, v_V5541, v_W5542, v_W5552, v_W5553], interp) }; aot_shen_x2e_myassume(interp, &[__t3361, __t3362, __t3363, __t3364, __t3365, __t3366, __t3374])? }; if rt::is_truthy(interp, &rt::eq(&__t3375, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t3376])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t3376])?; } } __t3375 }), vec![v_V5535, v_V5536, v_V5537, v_V5538, v_V5539, v_V5541, v_W5542, v_W5552, v_W5553], interp)
+                                                                                        rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let _ = v_V5538.clone(); let __t3390 = v_V5539.clone(); let __n = v_W5542.clone(); let __t3389 = { let __t3375 = v_V5535.clone(); let __t3376 = v_V5537.clone(); let __t3377 = v_W5553.clone(); let __t3378 = v_V5538.clone(); let __t3379 = v_V5539.clone(); let __t3380 = v_W5542.clone(); let __t3388 = { let v_V5536 = v_V5536.clone(); let v_V5538 = v_V5538.clone(); let v_V5539 = v_V5539.clone(); let v_V5541 = v_V5541.clone(); let v_W5542 = v_W5542.clone(); let v_W5552 = v_W5552.clone(); let v_W5553 = v_W5553.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let __t3381 = v_V5536.clone(); let __t3382 = v_W5552.clone(); let __t3383 = v_W5553.clone(); let __t3384 = v_V5538.clone(); let __t3385 = v_V5539.clone(); let __t3386 = v_W5542.clone(); let __t3387 = v_V5541.clone(); aot_shen_x2e_t_x2a__x2d_correct(interp, &[__t3381, __t3382, __t3383, __t3384, __t3385, __t3386, __t3387])? }), vec![v_V5536, v_V5538, v_V5539, v_V5541, v_W5542, v_W5552, v_W5553], interp) }; aot_shen_x2e_myassume(interp, &[__t3375, __t3376, __t3377, __t3378, __t3379, __t3380, __t3388])? }; if rt::is_truthy(interp, &rt::eq(&__t3389, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t3390])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t3390])?; } } __t3389 }), vec![v_V5535, v_V5536, v_V5537, v_V5538, v_V5539, v_V5541, v_W5542, v_W5552, v_W5553], interp)
                                                                                     };
-                                                                                    aot_shen_x2e_t_x2a__x2d_integrity(interp, &[__t3354, __t3355, __t3356, __t3357, __t3358, __t3359, __t3360, __t3377])?
+                                                                                    aot_shen_x2e_t_x2a__x2d_integrity(interp, &[__t3368, __t3369, __t3370, __t3371, __t3372, __t3373, __t3374, __t3391])?
                                                                                 })
                                                                             },
                                                                             vec![
@@ -8977,9 +9084,9 @@ pub fn aot_shen_x2e_t_x2a__x2d_rule_x2d_h(
                                                                     aot_shen_x2e_p_x2d_hyps(
                                                                         interp,
                                                                         &[
-                                                                            __t3349, __t3350,
-                                                                            __t3351, __t3352,
-                                                                            __t3353, __t3378,
+                                                                            __t3363, __t3364,
+                                                                            __t3365, __t3366,
+                                                                            __t3367, __t3392,
                                                                         ],
                                                                     )?
                                                                 }
@@ -8987,21 +9094,21 @@ pub fn aot_shen_x2e_t_x2a__x2d_rule_x2d_h(
                                                             rt::apply_direct(
                                                                 interp,
                                                                 "shen.gc",
-                                                                &[__t3347, __t3379],
+                                                                &[__t3361, __t3393],
                                                             )?
                                                         }
                                                     };
                                                     rt::apply_direct(
                                                         interp,
                                                         "shen.gc",
-                                                        &[__t3345, __t3380],
+                                                        &[__t3359, __t3394],
                                                     )?
                                                 }
                                             };
                                             rt::apply_direct(
                                                 interp,
                                                 "shen.gc",
-                                                &[__t3343, __t3381],
+                                                &[__t3357, __t3395],
                                             )?
                                         }
                                     }
@@ -9010,22 +9117,22 @@ pub fn aot_shen_x2e_t_x2a__x2d_rule_x2d_h(
                                 }
                             };
                             {
-                                let __t3385 = {
-                                    let __t3383 = v_W5550.clone();
-                                    let __t3384 = Value::bool(false);
-                                    rt::eq(&__t3383, &__t3384)
+                                let __t3399 = {
+                                    let __t3397 = v_W5550.clone();
+                                    let __t3398 = Value::bool(false);
+                                    rt::eq(&__t3397, &__t3398)
                                 };
-                                if match rt::is_truthy(interp, &__t3385) {
+                                if match rt::is_truthy(interp, &__t3399) {
                                     Ok(b) => b,
                                     Err(e) => break Err(e),
                                 } {
                                     break Ok({
-                                        let __t3386 = v_V5539.clone();
-                                        let __t3387 = v_W5542.clone();
+                                        let __t3400 = v_V5539.clone();
+                                        let __t3401 = v_W5542.clone();
                                         rt::apply_direct(
                                             interp,
                                             "shen.unlock",
-                                            &[__t3386, __t3387],
+                                            &[__t3400, __t3401],
                                         )?
                                     });
                                 } else {
@@ -9073,28 +9180,28 @@ pub fn aot_shen_x2e_myassume(interp: &mut Interp, args: &[Value]) -> ShenResult<
     loop {
         {
             let v_W5561 = {
-                let __t3401 = {
-                    let __t3388 = v_V5558.clone();
-                    rt::apply_direct(interp, "shen.unlocked?", &[__t3388])?
+                let __t3415 = {
+                    let __t3402 = v_V5558.clone();
+                    rt::apply_direct(interp, "shen.unlocked?", &[__t3402])?
                 };
-                if rt::is_truthy(interp, &__t3401)? {
+                if rt::is_truthy(interp, &__t3415)? {
                     {
                         let v_W5562 = {
-                            let __t3389 = v_V5554.clone();
-                            let __t3390 = v_V5557.clone();
-                            rt::apply_direct(interp, "shen.lazyderef", &[__t3389, __t3390])?
+                            let __t3403 = v_V5554.clone();
+                            let __t3404 = v_V5557.clone();
+                            rt::apply_direct(interp, "shen.lazyderef", &[__t3403, __t3404])?
                         };
                         {
-                            let __t3400 = Value::bool((v_W5562.clone()).is_nil());
-                            if rt::is_truthy(interp, &__t3400)? {
+                            let __t3414 = Value::bool((v_W5562.clone()).is_nil());
+                            if rt::is_truthy(interp, &__t3414)? {
                                 {
                                     let v_W5563 = {
-                                        let __t3391 = v_V5556.clone();
-                                        let __t3392 = v_V5557.clone();
+                                        let __t3405 = v_V5556.clone();
+                                        let __t3406 = v_V5557.clone();
                                         rt::apply_direct(
                                             interp,
                                             "shen.lazyderef",
-                                            &[__t3391, __t3392],
+                                            &[__t3405, __t3406],
                                         )?
                                     };
                                     {
@@ -9124,31 +9231,31 @@ pub fn aot_shen_x2e_myassume(interp: &mut Interp, args: &[Value]) -> ShenResult<
                                             )
                                         };
                                         {
-                                            let __t3399 = Value::bool((v_W5563.clone()).is_nil());
-                                            if rt::is_truthy(interp, &__t3399)? {
+                                            let __t3413 = Value::bool((v_W5563.clone()).is_nil());
+                                            if rt::is_truthy(interp, &__t3413)? {
                                                 rt::apply_value(interp, v_W5564.clone(), &[])?
                                             } else {
                                                 {
-                                                    let __t3398 = {
-                                                        let __t3393 = v_W5563.clone();
+                                                    let __t3412 = {
+                                                        let __t3407 = v_W5563.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.pvar?",
-                                                            &[__t3393],
+                                                            &[__t3407],
                                                         )?
                                                     };
-                                                    if rt::is_truthy(interp, &__t3398)? {
+                                                    if rt::is_truthy(interp, &__t3412)? {
                                                         {
-                                                            let __t3394 = v_W5563.clone();
-                                                            let __t3395 = Value::nil();
-                                                            let __t3396 = v_V5557.clone();
-                                                            let __t3397 = v_W5564.clone();
+                                                            let __t3408 = v_W5563.clone();
+                                                            let __t3409 = Value::nil();
+                                                            let __t3410 = v_V5557.clone();
+                                                            let __t3411 = v_W5564.clone();
                                                             rt::apply_direct(
                                                                 interp,
                                                                 "shen.bind!",
                                                                 &[
-                                                                    __t3394, __t3395, __t3396,
-                                                                    __t3397,
+                                                                    __t3408, __t3409, __t3410,
+                                                                    __t3411,
                                                                 ],
                                                             )?
                                                         }
@@ -9170,115 +9277,115 @@ pub fn aot_shen_x2e_myassume(interp: &mut Interp, args: &[Value]) -> ShenResult<
                 }
             };
             {
-                let __t3404 = {
-                    let __t3402 = v_W5561.clone();
-                    let __t3403 = Value::bool(false);
-                    rt::eq(&__t3402, &__t3403)
+                let __t3418 = {
+                    let __t3416 = v_W5561.clone();
+                    let __t3417 = Value::bool(false);
+                    rt::eq(&__t3416, &__t3417)
                 };
-                if match rt::is_truthy(interp, &__t3404) {
+                if match rt::is_truthy(interp, &__t3418) {
                     Ok(b) => b,
                     Err(e) => break Err(e),
                 } {
                     {
-                        let __t3406 = {
-                            let __t3405 = v_V5558.clone();
-                            rt::apply_direct(interp, "shen.unlocked?", &[__t3405])?
+                        let __t3420 = {
+                            let __t3419 = v_V5558.clone();
+                            rt::apply_direct(interp, "shen.unlocked?", &[__t3419])?
                         };
-                        if match rt::is_truthy(interp, &__t3406) {
+                        if match rt::is_truthy(interp, &__t3420) {
                             Ok(b) => b,
                             Err(e) => break Err(e),
                         } {
                             {
                                 let v_W5565 = {
-                                    let __t3407 = v_V5554.clone();
-                                    let __t3408 = v_V5557.clone();
-                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3407, __t3408])?
+                                    let __t3421 = v_V5554.clone();
+                                    let __t3422 = v_V5557.clone();
+                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3421, __t3422])?
                                 };
                                 {
-                                    let __t3410 = {
-                                        let __t3409 = v_W5565.clone();
-                                        rt::is_cons(&__t3409)
+                                    let __t3424 = {
+                                        let __t3423 = v_W5565.clone();
+                                        rt::is_cons(&__t3423)
                                     };
-                                    if match rt::is_truthy(interp, &__t3410) {
+                                    if match rt::is_truthy(interp, &__t3424) {
                                         Ok(b) => b,
                                         Err(e) => break Err(e),
                                     } {
                                         {
                                             let v_W5566 = {
-                                                let __t3411 = v_W5565.clone();
-                                                rt::hd(&__t3411)?
+                                                let __t3425 = v_W5565.clone();
+                                                rt::hd(&__t3425)?
                                             };
                                             {
                                                 let v_W5567 = {
-                                                    let __t3412 = v_W5565.clone();
-                                                    rt::tl(&__t3412)?
+                                                    let __t3426 = v_W5565.clone();
+                                                    rt::tl(&__t3426)?
                                                 };
                                                 {
                                                     let v_W5568 = {
-                                                        let __t3413 = v_V5555.clone();
-                                                        let __t3414 = v_V5557.clone();
+                                                        let __t3427 = v_V5555.clone();
+                                                        let __t3428 = v_V5557.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.lazyderef",
-                                                            &[__t3413, __t3414],
+                                                            &[__t3427, __t3428],
                                                         )?
                                                     };
                                                     {
-                                                        let __t3416 = {
-                                                            let __t3415 = v_W5568.clone();
-                                                            rt::is_cons(&__t3415)
+                                                        let __t3430 = {
+                                                            let __t3429 = v_W5568.clone();
+                                                            rt::is_cons(&__t3429)
                                                         };
-                                                        if match rt::is_truthy(interp, &__t3416) {
+                                                        if match rt::is_truthy(interp, &__t3430) {
                                                             Ok(b) => b,
                                                             Err(e) => break Err(e),
                                                         } {
                                                             {
                                                                 let v_W5569 = {
-                                                                    let __t3417 = v_W5568.clone();
-                                                                    rt::hd(&__t3417)?
+                                                                    let __t3431 = v_W5568.clone();
+                                                                    rt::hd(&__t3431)?
                                                                 };
                                                                 {
                                                                     let v_W5570 = {
-                                                                        let __t3419 = {
-                                                                            let __t3418 =
+                                                                        let __t3433 = {
+                                                                            let __t3432 =
                                                                                 v_W5568.clone();
-                                                                            rt::tl(&__t3418)?
+                                                                            rt::tl(&__t3432)?
                                                                         };
-                                                                        let __t3420 =
+                                                                        let __t3434 =
                                                                             v_V5557.clone();
                                                                         rt::apply_direct(
                                                                             interp,
                                                                             "shen.lazyderef",
-                                                                            &[__t3419, __t3420],
+                                                                            &[__t3433, __t3434],
                                                                         )?
                                                                     };
                                                                     {
-                                                                        let __t3422 = {
-                                                                            let __t3421 =
+                                                                        let __t3436 = {
+                                                                            let __t3435 =
                                                                                 v_W5570.clone();
-                                                                            rt::is_cons(&__t3421)
+                                                                            rt::is_cons(&__t3435)
                                                                         };
                                                                         if match rt::is_truthy(
-                                                                            interp, &__t3422,
+                                                                            interp, &__t3436,
                                                                         ) {
                                                                             Ok(b) => b,
                                                                             Err(e) => break Err(e),
                                                                         } {
                                                                             {
                                                                                 let v_W5571 = {
-                                                                                    let __t3424 = {
-                                                                                        let __t3423 = v_W5570.clone();
-                                                                                        rt::hd(&__t3423)?
+                                                                                    let __t3438 = {
+                                                                                        let __t3437 = v_W5570.clone();
+                                                                                        rt::hd(&__t3437)?
                                                                                     };
-                                                                                    let __t3425 =
+                                                                                    let __t3439 =
                                                                                         v_V5557
                                                                                             .clone(
                                                                                             );
-                                                                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3424, __t3425])?
+                                                                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3438, __t3439])?
                                                                                 };
                                                                                 {
-                                                                                    let __t3426 = Value::bool((v_W5571.clone()).as_sym() == Some(interp.intern_static("-->")));
-                                                                                    if match rt::is_truthy(interp, &__t3426) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5572 = { let __t3428 = { let __t3427 = v_W5570.clone(); rt::tl(&__t3427)? }; let __t3429 = v_V5557.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3428, __t3429])? }; { let __t3431 = { let __t3430 = v_W5572.clone(); rt::is_cons(&__t3430) }; if match rt::is_truthy(interp, &__t3431) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5573 = { let __t3432 = v_W5572.clone(); rt::hd(&__t3432)? }; { let v_W5574 = { let __t3434 = { let __t3433 = v_W5572.clone(); rt::tl(&__t3433)? }; let __t3435 = v_V5557.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3434, __t3435])? }; { let __t3436 = Value::bool((v_W5574.clone()).is_nil()); if match rt::is_truthy(interp, &__t3436) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5575 = { let __t3437 = v_V5556.clone(); let __t3438 = v_V5557.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3437, __t3438])? }; { let v_W5576 = { let v_V5557 = v_V5557.clone(); let v_V5558 = v_V5558.clone(); let v_V5559 = v_V5559.clone(); let v_V5560 = v_V5560.clone(); let v_W5566 = v_W5566.clone(); let v_W5567 = v_W5567.clone(); let v_W5569 = v_W5569.clone(); let v_W5573 = v_W5573.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5577 = args[0].clone(); Ok({ let v_V5557 = v_V5557.clone(); let v_V5558 = v_V5558.clone(); let v_V5559 = v_V5559.clone(); let v_V5560 = v_V5560.clone(); let v_W5566 = v_W5566.clone(); let v_W5567 = v_W5567.clone(); let v_W5569 = v_W5569.clone(); let v_W5573 = v_W5573.clone(); let v_Z5577 = v_Z5577.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5578 = args[0].clone(); Ok({ let v_V5557 = v_V5557.clone(); let v_V5558 = v_V5558.clone(); let v_V5559 = v_V5559.clone(); let v_V5560 = v_V5560.clone(); let v_W5566 = v_W5566.clone(); let v_W5567 = v_W5567.clone(); let v_W5569 = v_W5569.clone(); let v_W5573 = v_W5573.clone(); let v_Z5577 = v_Z5577.clone(); let v_Z5578 = v_Z5578.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5579 = args[0].clone(); Ok({ let v_V5557 = v_V5557.clone(); let v_V5558 = v_V5558.clone(); let v_V5559 = v_V5559.clone(); let v_V5560 = v_V5560.clone(); let v_W5566 = v_W5566.clone(); let v_W5567 = v_W5567.clone(); let v_W5569 = v_W5569.clone(); let v_W5573 = v_W5573.clone(); let v_Z5577 = v_Z5577.clone(); let v_Z5578 = v_Z5578.clone(); let v_Z5579 = v_Z5579.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5580 = args[0].clone(); Ok({ let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t3439 = v_W5569.clone(); let __t3440 = v_Z5579.clone(); let __t3441 = v_V5557.clone(); let __t3442 = v_V5558.clone(); let __t3443 = v_V5559.clone(); let __t3461 = { let v_V5557 = v_V5557.clone(); let v_V5558 = v_V5558.clone(); let v_V5559 = v_V5559.clone(); let v_V5560 = v_V5560.clone(); let v_W5566 = v_W5566.clone(); let v_W5567 = v_W5567.clone(); let v_W5573 = v_W5573.clone(); let v_Z5577 = v_Z5577.clone(); let v_Z5578 = v_Z5578.clone(); let v_Z5580 = v_Z5580.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let __t3444 = v_W5566.clone(); let __t3445 = v_Z5577.clone(); let __t3446 = v_V5557.clone(); let __t3447 = v_V5558.clone(); let __t3448 = v_V5559.clone(); let __t3460 = { let v_V5557 = v_V5557.clone(); let v_V5558 = v_V5558.clone(); let v_V5559 = v_V5559.clone(); let v_V5560 = v_V5560.clone(); let v_W5567 = v_W5567.clone(); let v_W5573 = v_W5573.clone(); let v_Z5578 = v_Z5578.clone(); let v_Z5580 = v_Z5580.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let __t3456 = v_Z5578.clone(); let __t3457 = Value::sym(interp.intern_static(":")); let __t3458 = v_V5557.clone(); let _ = v_V5558.clone(); let _ = v_V5559.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3456, __t3457, __t3458])?; let __t3459 = { let __t3449 = v_W5567.clone(); let __t3450 = v_W5573.clone(); let __t3451 = v_Z5580.clone(); let __t3452 = v_V5557.clone(); let __t3453 = v_V5558.clone(); let __t3454 = v_V5559.clone(); let __t3455 = v_V5560.clone(); aot_shen_x2e_myassume(interp, &[__t3449, __t3450, __t3451, __t3452, __t3453, __t3454, __t3455])? }; if rt::is_truthy(interp, &rt::eq(&__t3459, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3456, __t3458, __t3459])? } else { __t3459 } }), vec![v_V5557, v_V5558, v_V5559, v_V5560, v_W5567, v_W5573, v_Z5578, v_Z5580], interp) }; rt::apply_direct(interp, "is!", &[__t3444, __t3445, __t3446, __t3447, __t3448, __t3460])? }), vec![v_V5557, v_V5558, v_V5559, v_V5560, v_W5566, v_W5567, v_W5573, v_Z5577, v_Z5578, v_Z5580], interp) }; rt::apply_direct(interp, "is!", &[__t3439, __t3440, __t3441, __t3442, __t3443, __t3461])? } }) }, vec![v_V5557, v_V5558, v_V5559, v_V5560, v_W5566, v_W5567, v_W5569, v_W5573, v_Z5577, v_Z5578, v_Z5579], interp) }) }, vec![v_V5557, v_V5558, v_V5559, v_V5560, v_W5566, v_W5567, v_W5569, v_W5573, v_Z5577, v_Z5578], interp) }) }, vec![v_V5557, v_V5558, v_V5559, v_V5560, v_W5566, v_W5567, v_W5569, v_W5573, v_Z5577], interp) }) }, vec![v_V5557, v_V5558, v_V5559, v_V5560, v_W5566, v_W5567, v_W5569, v_W5573], interp) }; { let __t3463 = { let __t3462 = v_W5575.clone(); rt::is_cons(&__t3462) }; if match rt::is_truthy(interp, &__t3463) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5581 = { let __t3465 = { let __t3464 = v_W5575.clone(); rt::hd(&__t3464)? }; let __t3466 = v_V5557.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3465, __t3466])? }; { let v_W5582 = { let v_W5575 = v_W5575.clone(); let v_W5576 = v_W5576.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5583 = args[0].clone(); Ok({ let v_W5575 = v_W5575.clone(); let v_W5576 = v_W5576.clone(); let v_Z5583 = v_Z5583.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5584 = args[0].clone(); Ok({ let v_W5575 = v_W5575.clone(); let v_W5576 = v_W5576.clone(); let v_Z5583 = v_Z5583.clone(); let v_Z5584 = v_Z5584.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5585 = args[0].clone(); Ok({ let v_W5586 = { let __t3467 = v_W5575.clone(); rt::tl(&__t3467)? }; { let __t3473 = { let __t3471 = { let __t3469 = { let __t3468 = v_Z5583.clone(); rt::apply_value(interp, v_W5576.clone(), &[__t3468])? }; let __t3470 = v_Z5584.clone(); rt::apply_value(interp, __t3469, &[__t3470])? }; let __t3472 = v_Z5585.clone(); rt::apply_value(interp, __t3471, &[__t3472])? }; let __t3474 = v_W5586.clone(); rt::apply_value(interp, __t3473, &[__t3474])? } }) }, vec![v_W5575, v_W5576, v_Z5583, v_Z5584], interp) }) }, vec![v_W5575, v_W5576, v_Z5583], interp) }) }, vec![v_W5575, v_W5576], interp) }; { let __t3476 = { let __t3475 = v_W5581.clone(); rt::is_cons(&__t3475) }; if match rt::is_truthy(interp, &__t3476) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5587 = { let __t3477 = v_W5581.clone(); rt::hd(&__t3477)? }; { let v_W5588 = { let __t3479 = { let __t3478 = v_W5581.clone(); rt::tl(&__t3478)? }; let __t3480 = v_V5557.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3479, __t3480])? }; { let v_W5589 = { let v_W5582 = v_W5582.clone(); let v_W5587 = v_W5587.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5590 = args[0].clone(); Ok({ let v_W5582 = v_W5582.clone(); let v_W5587 = v_W5587.clone(); let v_Z5590 = v_Z5590.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5591 = args[0].clone(); Ok({ let __t3484 = { let __t3482 = { let __t3481 = v_W5587.clone(); rt::apply_value(interp, v_W5582.clone(), &[__t3481])? }; let __t3483 = v_Z5590.clone(); rt::apply_value(interp, __t3482, &[__t3483])? }; let __t3485 = v_Z5591.clone(); rt::apply_value(interp, __t3484, &[__t3485])? }) }, vec![v_W5582, v_W5587, v_Z5590], interp) }) }, vec![v_W5582, v_W5587], interp) }; { let __t3487 = { let __t3486 = v_W5588.clone(); rt::is_cons(&__t3486) }; if match rt::is_truthy(interp, &__t3487) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5592 = { let __t3488 = v_W5588.clone(); rt::hd(&__t3488)? }; { let v_W5593 = { let __t3490 = { let __t3489 = v_W5588.clone(); rt::tl(&__t3489)? }; let __t3491 = v_V5557.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3490, __t3491])? }; { let v_W5594 = { let v_W5589 = v_W5589.clone(); let v_W5592 = v_W5592.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5595 = args[0].clone(); Ok({ let __t3493 = { let __t3492 = v_W5592.clone(); rt::apply_value(interp, v_W5589.clone(), &[__t3492])? }; let __t3494 = v_Z5595.clone(); rt::apply_value(interp, __t3493, &[__t3494])? }) }, vec![v_W5589, v_W5592], interp) }; { let __t3496 = { let __t3495 = v_W5593.clone(); rt::is_cons(&__t3495) }; if match rt::is_truthy(interp, &__t3496) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5596 = { let __t3497 = v_W5593.clone(); rt::hd(&__t3497)? }; { let v_W5597 = { let __t3499 = { let __t3498 = v_W5593.clone(); rt::tl(&__t3498)? }; let __t3500 = v_V5557.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3499, __t3500])? }; { let v_W5598 = { let v_W5594 = v_W5594.clone(); let v_W5596 = v_W5596.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let __t3501 = v_W5596.clone(); rt::apply_value(interp, v_W5594.clone(), &[__t3501])? }), vec![v_W5594, v_W5596], interp) }; { let __t3502 = Value::bool((v_W5597.clone()).is_nil()); if match rt::is_truthy(interp, &__t3502) { Ok(b) => b, Err(e) => break Err(e), } { break Ok(rt::apply_value(interp, v_W5598.clone(), &[])?); } else { { let __t3504 = { let __t3503 = v_W5597.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3503])? }; if match rt::is_truthy(interp, &__t3504) { Ok(b) => b, Err(e) => break Err(e), } { break Ok({ let __t3505 = v_W5597.clone(); let __t3506 = Value::nil(); let __t3507 = v_V5557.clone(); let __t3508 = v_W5598.clone(); rt::apply_direct(interp, "shen.bind!", &[__t3505, __t3506, __t3507, __t3508])? }); } else { break Ok(Value::bool(false)); } } } } } } } } else { { let __t3510 = { let __t3509 = v_W5593.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3509])? }; if match rt::is_truthy(interp, &__t3510) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5599 = { let __t3511 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3511])? }; break Ok({ let __t3512 = v_V5557.clone(); let __t3520 = { let __t3516 = v_W5593.clone(); let __t3517 = { let __t3513 = v_W5599.clone(); let __t3514 = Value::nil(); rt::cons(&__t3513, &__t3514) }; let __t3518 = v_V5557.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3516, __t3517, __t3518])?; let __t3519 = { let __t3515 = v_W5599.clone(); rt::apply_value(interp, v_W5594.clone(), &[__t3515])? }; if rt::is_truthy(interp, &rt::eq(&__t3519, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3516, __t3518, __t3519])? } else { __t3519 } }; rt::apply_direct(interp, "shen.gc", &[__t3512, __t3520])? }); } } else { break Ok(Value::bool(false)); } } } } } } } } else { { let __t3522 = { let __t3521 = v_W5588.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3521])? }; if match rt::is_truthy(interp, &__t3522) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5600 = { let __t3523 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3523])? }; break Ok({ let __t3524 = v_V5557.clone(); let __t3539 = { let v_W5601 = { let __t3525 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3525])? }; { let __t3526 = v_V5557.clone(); let __t3538 = { let __t3534 = v_W5588.clone(); let __t3535 = { let __t3527 = v_W5600.clone(); let __t3530 = { let __t3528 = v_W5601.clone(); let __t3529 = Value::nil(); rt::cons(&__t3528, &__t3529) }; rt::cons(&__t3527, &__t3530) }; let __t3536 = v_V5557.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3534, __t3535, __t3536])?; let __t3537 = { let __t3532 = { let __t3531 = v_W5600.clone(); rt::apply_value(interp, v_W5589.clone(), &[__t3531])? }; let __t3533 = v_W5601.clone(); rt::apply_value(interp, __t3532, &[__t3533])? }; if rt::is_truthy(interp, &rt::eq(&__t3537, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3534, __t3536, __t3537])? } else { __t3537 } }; rt::apply_direct(interp, "shen.gc", &[__t3526, __t3538])? } }; rt::apply_direct(interp, "shen.gc", &[__t3524, __t3539])? }); } } else { break Ok(Value::bool(false)); } } } } } } } } else { { let __t3541 = { let __t3540 = v_W5581.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3540])? }; if match rt::is_truthy(interp, &__t3541) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5602 = { let __t3542 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3542])? }; break Ok({ let __t3543 = v_V5557.clone(); let __t3565 = { let v_W5603 = { let __t3544 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3544])? }; { let __t3545 = v_V5557.clone(); let __t3564 = { let v_W5604 = { let __t3546 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3546])? }; { let __t3547 = v_V5557.clone(); let __t3563 = { let __t3559 = v_W5581.clone(); let __t3560 = { let __t3548 = v_W5602.clone(); let __t3553 = { let __t3549 = v_W5603.clone(); let __t3552 = { let __t3550 = v_W5604.clone(); let __t3551 = Value::nil(); rt::cons(&__t3550, &__t3551) }; rt::cons(&__t3549, &__t3552) }; rt::cons(&__t3548, &__t3553) }; let __t3561 = v_V5557.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3559, __t3560, __t3561])?; let __t3562 = { let __t3557 = { let __t3555 = { let __t3554 = v_W5602.clone(); rt::apply_value(interp, v_W5582.clone(), &[__t3554])? }; let __t3556 = v_W5603.clone(); rt::apply_value(interp, __t3555, &[__t3556])? }; let __t3558 = v_W5604.clone(); rt::apply_value(interp, __t3557, &[__t3558])? }; if rt::is_truthy(interp, &rt::eq(&__t3562, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3559, __t3561, __t3562])? } else { __t3562 } }; rt::apply_direct(interp, "shen.gc", &[__t3547, __t3563])? } }; rt::apply_direct(interp, "shen.gc", &[__t3545, __t3564])? } }; rt::apply_direct(interp, "shen.gc", &[__t3543, __t3565])? }); } } else { break Ok(Value::bool(false)); } } } } } } } else { { let __t3567 = { let __t3566 = v_W5575.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3566])? }; if match rt::is_truthy(interp, &__t3567) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5605 = { let __t3568 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3568])? }; break Ok({ let __t3569 = v_V5557.clone(); let __t3598 = { let v_W5606 = { let __t3570 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3570])? }; { let __t3571 = v_V5557.clone(); let __t3597 = { let v_W5607 = { let __t3572 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3572])? }; { let __t3573 = v_V5557.clone(); let __t3596 = { let v_W5608 = { let __t3574 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3574])? }; { let __t3575 = v_V5557.clone(); let __t3595 = { let __t3591 = v_W5575.clone(); let __t3592 = { let __t3582 = { let __t3576 = v_W5605.clone(); let __t3581 = { let __t3577 = v_W5606.clone(); let __t3580 = { let __t3578 = v_W5607.clone(); let __t3579 = Value::nil(); rt::cons(&__t3578, &__t3579) }; rt::cons(&__t3577, &__t3580) }; rt::cons(&__t3576, &__t3581) }; let __t3583 = v_W5608.clone(); rt::cons(&__t3582, &__t3583) }; let __t3593 = v_V5557.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3591, __t3592, __t3593])?; let __t3594 = { let __t3589 = { let __t3587 = { let __t3585 = { let __t3584 = v_W5605.clone(); rt::apply_value(interp, v_W5576.clone(), &[__t3584])? }; let __t3586 = v_W5606.clone(); rt::apply_value(interp, __t3585, &[__t3586])? }; let __t3588 = v_W5607.clone(); rt::apply_value(interp, __t3587, &[__t3588])? }; let __t3590 = v_W5608.clone(); rt::apply_value(interp, __t3589, &[__t3590])? }; if rt::is_truthy(interp, &rt::eq(&__t3594, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3591, __t3593, __t3594])? } else { __t3594 } }; rt::apply_direct(interp, "shen.gc", &[__t3575, __t3595])? } }; rt::apply_direct(interp, "shen.gc", &[__t3573, __t3596])? } }; rt::apply_direct(interp, "shen.gc", &[__t3571, __t3597])? } }; rt::apply_direct(interp, "shen.gc", &[__t3569, __t3598])? }); } } else { break Ok(Value::bool(false)); } } } } } } } else { break Ok(Value::bool(false)); } } } } } else { break Ok(Value::bool(false)); } } } } else { break Ok(Value::bool(false)); }
+                                                                                    let __t3440 = Value::bool((v_W5571.clone()).as_sym() == Some(interp.intern_static("-->")));
+                                                                                    if match rt::is_truthy(interp, &__t3440) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5572 = { let __t3442 = { let __t3441 = v_W5570.clone(); rt::tl(&__t3441)? }; let __t3443 = v_V5557.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3442, __t3443])? }; { let __t3445 = { let __t3444 = v_W5572.clone(); rt::is_cons(&__t3444) }; if match rt::is_truthy(interp, &__t3445) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5573 = { let __t3446 = v_W5572.clone(); rt::hd(&__t3446)? }; { let v_W5574 = { let __t3448 = { let __t3447 = v_W5572.clone(); rt::tl(&__t3447)? }; let __t3449 = v_V5557.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3448, __t3449])? }; { let __t3450 = Value::bool((v_W5574.clone()).is_nil()); if match rt::is_truthy(interp, &__t3450) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5575 = { let __t3451 = v_V5556.clone(); let __t3452 = v_V5557.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3451, __t3452])? }; { let v_W5576 = { let v_V5557 = v_V5557.clone(); let v_V5558 = v_V5558.clone(); let v_V5559 = v_V5559.clone(); let v_V5560 = v_V5560.clone(); let v_W5566 = v_W5566.clone(); let v_W5567 = v_W5567.clone(); let v_W5569 = v_W5569.clone(); let v_W5573 = v_W5573.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5577 = args[0].clone(); Ok({ let v_V5557 = v_V5557.clone(); let v_V5558 = v_V5558.clone(); let v_V5559 = v_V5559.clone(); let v_V5560 = v_V5560.clone(); let v_W5566 = v_W5566.clone(); let v_W5567 = v_W5567.clone(); let v_W5569 = v_W5569.clone(); let v_W5573 = v_W5573.clone(); let v_Z5577 = v_Z5577.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5578 = args[0].clone(); Ok({ let v_V5557 = v_V5557.clone(); let v_V5558 = v_V5558.clone(); let v_V5559 = v_V5559.clone(); let v_V5560 = v_V5560.clone(); let v_W5566 = v_W5566.clone(); let v_W5567 = v_W5567.clone(); let v_W5569 = v_W5569.clone(); let v_W5573 = v_W5573.clone(); let v_Z5577 = v_Z5577.clone(); let v_Z5578 = v_Z5578.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5579 = args[0].clone(); Ok({ let v_V5557 = v_V5557.clone(); let v_V5558 = v_V5558.clone(); let v_V5559 = v_V5559.clone(); let v_V5560 = v_V5560.clone(); let v_W5566 = v_W5566.clone(); let v_W5567 = v_W5567.clone(); let v_W5569 = v_W5569.clone(); let v_W5573 = v_W5573.clone(); let v_Z5577 = v_Z5577.clone(); let v_Z5578 = v_Z5578.clone(); let v_Z5579 = v_Z5579.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5580 = args[0].clone(); Ok({ let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t3453 = v_W5569.clone(); let __t3454 = v_Z5579.clone(); let __t3455 = v_V5557.clone(); let __t3456 = v_V5558.clone(); let __t3457 = v_V5559.clone(); let __t3475 = { let v_V5557 = v_V5557.clone(); let v_V5558 = v_V5558.clone(); let v_V5559 = v_V5559.clone(); let v_V5560 = v_V5560.clone(); let v_W5566 = v_W5566.clone(); let v_W5567 = v_W5567.clone(); let v_W5573 = v_W5573.clone(); let v_Z5577 = v_Z5577.clone(); let v_Z5578 = v_Z5578.clone(); let v_Z5580 = v_Z5580.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let __t3458 = v_W5566.clone(); let __t3459 = v_Z5577.clone(); let __t3460 = v_V5557.clone(); let __t3461 = v_V5558.clone(); let __t3462 = v_V5559.clone(); let __t3474 = { let v_V5557 = v_V5557.clone(); let v_V5558 = v_V5558.clone(); let v_V5559 = v_V5559.clone(); let v_V5560 = v_V5560.clone(); let v_W5567 = v_W5567.clone(); let v_W5573 = v_W5573.clone(); let v_Z5578 = v_Z5578.clone(); let v_Z5580 = v_Z5580.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let __t3470 = v_Z5578.clone(); let __t3471 = Value::sym(interp.intern_static(":")); let __t3472 = v_V5557.clone(); let _ = v_V5558.clone(); let _ = v_V5559.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3470, __t3471, __t3472])?; let __t3473 = { let __t3463 = v_W5567.clone(); let __t3464 = v_W5573.clone(); let __t3465 = v_Z5580.clone(); let __t3466 = v_V5557.clone(); let __t3467 = v_V5558.clone(); let __t3468 = v_V5559.clone(); let __t3469 = v_V5560.clone(); aot_shen_x2e_myassume(interp, &[__t3463, __t3464, __t3465, __t3466, __t3467, __t3468, __t3469])? }; if rt::is_truthy(interp, &rt::eq(&__t3473, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3470, __t3472, __t3473])? } else { __t3473 } }), vec![v_V5557, v_V5558, v_V5559, v_V5560, v_W5567, v_W5573, v_Z5578, v_Z5580], interp) }; rt::apply_direct(interp, "is!", &[__t3458, __t3459, __t3460, __t3461, __t3462, __t3474])? }), vec![v_V5557, v_V5558, v_V5559, v_V5560, v_W5566, v_W5567, v_W5573, v_Z5577, v_Z5578, v_Z5580], interp) }; rt::apply_direct(interp, "is!", &[__t3453, __t3454, __t3455, __t3456, __t3457, __t3475])? } }) }, vec![v_V5557, v_V5558, v_V5559, v_V5560, v_W5566, v_W5567, v_W5569, v_W5573, v_Z5577, v_Z5578, v_Z5579], interp) }) }, vec![v_V5557, v_V5558, v_V5559, v_V5560, v_W5566, v_W5567, v_W5569, v_W5573, v_Z5577, v_Z5578], interp) }) }, vec![v_V5557, v_V5558, v_V5559, v_V5560, v_W5566, v_W5567, v_W5569, v_W5573, v_Z5577], interp) }) }, vec![v_V5557, v_V5558, v_V5559, v_V5560, v_W5566, v_W5567, v_W5569, v_W5573], interp) }; { let __t3477 = { let __t3476 = v_W5575.clone(); rt::is_cons(&__t3476) }; if match rt::is_truthy(interp, &__t3477) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5581 = { let __t3479 = { let __t3478 = v_W5575.clone(); rt::hd(&__t3478)? }; let __t3480 = v_V5557.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3479, __t3480])? }; { let v_W5582 = { let v_W5575 = v_W5575.clone(); let v_W5576 = v_W5576.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5583 = args[0].clone(); Ok({ let v_W5575 = v_W5575.clone(); let v_W5576 = v_W5576.clone(); let v_Z5583 = v_Z5583.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5584 = args[0].clone(); Ok({ let v_W5575 = v_W5575.clone(); let v_W5576 = v_W5576.clone(); let v_Z5583 = v_Z5583.clone(); let v_Z5584 = v_Z5584.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5585 = args[0].clone(); Ok({ let v_W5586 = { let __t3481 = v_W5575.clone(); rt::tl(&__t3481)? }; { let __t3487 = { let __t3485 = { let __t3483 = { let __t3482 = v_Z5583.clone(); rt::apply_value(interp, v_W5576.clone(), &[__t3482])? }; let __t3484 = v_Z5584.clone(); rt::apply_value(interp, __t3483, &[__t3484])? }; let __t3486 = v_Z5585.clone(); rt::apply_value(interp, __t3485, &[__t3486])? }; let __t3488 = v_W5586.clone(); rt::apply_value(interp, __t3487, &[__t3488])? } }) }, vec![v_W5575, v_W5576, v_Z5583, v_Z5584], interp) }) }, vec![v_W5575, v_W5576, v_Z5583], interp) }) }, vec![v_W5575, v_W5576], interp) }; { let __t3490 = { let __t3489 = v_W5581.clone(); rt::is_cons(&__t3489) }; if match rt::is_truthy(interp, &__t3490) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5587 = { let __t3491 = v_W5581.clone(); rt::hd(&__t3491)? }; { let v_W5588 = { let __t3493 = { let __t3492 = v_W5581.clone(); rt::tl(&__t3492)? }; let __t3494 = v_V5557.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3493, __t3494])? }; { let v_W5589 = { let v_W5582 = v_W5582.clone(); let v_W5587 = v_W5587.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5590 = args[0].clone(); Ok({ let v_W5582 = v_W5582.clone(); let v_W5587 = v_W5587.clone(); let v_Z5590 = v_Z5590.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5591 = args[0].clone(); Ok({ let __t3498 = { let __t3496 = { let __t3495 = v_W5587.clone(); rt::apply_value(interp, v_W5582.clone(), &[__t3495])? }; let __t3497 = v_Z5590.clone(); rt::apply_value(interp, __t3496, &[__t3497])? }; let __t3499 = v_Z5591.clone(); rt::apply_value(interp, __t3498, &[__t3499])? }) }, vec![v_W5582, v_W5587, v_Z5590], interp) }) }, vec![v_W5582, v_W5587], interp) }; { let __t3501 = { let __t3500 = v_W5588.clone(); rt::is_cons(&__t3500) }; if match rt::is_truthy(interp, &__t3501) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5592 = { let __t3502 = v_W5588.clone(); rt::hd(&__t3502)? }; { let v_W5593 = { let __t3504 = { let __t3503 = v_W5588.clone(); rt::tl(&__t3503)? }; let __t3505 = v_V5557.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3504, __t3505])? }; { let v_W5594 = { let v_W5589 = v_W5589.clone(); let v_W5592 = v_W5592.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5595 = args[0].clone(); Ok({ let __t3507 = { let __t3506 = v_W5592.clone(); rt::apply_value(interp, v_W5589.clone(), &[__t3506])? }; let __t3508 = v_Z5595.clone(); rt::apply_value(interp, __t3507, &[__t3508])? }) }, vec![v_W5589, v_W5592], interp) }; { let __t3510 = { let __t3509 = v_W5593.clone(); rt::is_cons(&__t3509) }; if match rt::is_truthy(interp, &__t3510) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5596 = { let __t3511 = v_W5593.clone(); rt::hd(&__t3511)? }; { let v_W5597 = { let __t3513 = { let __t3512 = v_W5593.clone(); rt::tl(&__t3512)? }; let __t3514 = v_V5557.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3513, __t3514])? }; { let v_W5598 = { let v_W5594 = v_W5594.clone(); let v_W5596 = v_W5596.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let __t3515 = v_W5596.clone(); rt::apply_value(interp, v_W5594.clone(), &[__t3515])? }), vec![v_W5594, v_W5596], interp) }; { let __t3516 = Value::bool((v_W5597.clone()).is_nil()); if match rt::is_truthy(interp, &__t3516) { Ok(b) => b, Err(e) => break Err(e), } { break Ok(rt::apply_value(interp, v_W5598.clone(), &[])?); } else { { let __t3518 = { let __t3517 = v_W5597.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3517])? }; if match rt::is_truthy(interp, &__t3518) { Ok(b) => b, Err(e) => break Err(e), } { break Ok({ let __t3519 = v_W5597.clone(); let __t3520 = Value::nil(); let __t3521 = v_V5557.clone(); let __t3522 = v_W5598.clone(); rt::apply_direct(interp, "shen.bind!", &[__t3519, __t3520, __t3521, __t3522])? }); } else { break Ok(Value::bool(false)); } } } } } } } } else { { let __t3524 = { let __t3523 = v_W5593.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3523])? }; if match rt::is_truthy(interp, &__t3524) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5599 = { let __t3525 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3525])? }; break Ok({ let __t3526 = v_V5557.clone(); let __t3534 = { let __t3530 = v_W5593.clone(); let __t3531 = { let __t3527 = v_W5599.clone(); let __t3528 = Value::nil(); rt::cons(&__t3527, &__t3528) }; let __t3532 = v_V5557.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3530, __t3531, __t3532])?; let __t3533 = { let __t3529 = v_W5599.clone(); rt::apply_value(interp, v_W5594.clone(), &[__t3529])? }; if rt::is_truthy(interp, &rt::eq(&__t3533, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3530, __t3532, __t3533])? } else { __t3533 } }; rt::apply_direct(interp, "shen.gc", &[__t3526, __t3534])? }); } } else { break Ok(Value::bool(false)); } } } } } } } } else { { let __t3536 = { let __t3535 = v_W5588.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3535])? }; if match rt::is_truthy(interp, &__t3536) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5600 = { let __t3537 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3537])? }; break Ok({ let __t3538 = v_V5557.clone(); let __t3553 = { let v_W5601 = { let __t3539 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3539])? }; { let __t3540 = v_V5557.clone(); let __t3552 = { let __t3548 = v_W5588.clone(); let __t3549 = { let __t3541 = v_W5600.clone(); let __t3544 = { let __t3542 = v_W5601.clone(); let __t3543 = Value::nil(); rt::cons(&__t3542, &__t3543) }; rt::cons(&__t3541, &__t3544) }; let __t3550 = v_V5557.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3548, __t3549, __t3550])?; let __t3551 = { let __t3546 = { let __t3545 = v_W5600.clone(); rt::apply_value(interp, v_W5589.clone(), &[__t3545])? }; let __t3547 = v_W5601.clone(); rt::apply_value(interp, __t3546, &[__t3547])? }; if rt::is_truthy(interp, &rt::eq(&__t3551, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3548, __t3550, __t3551])? } else { __t3551 } }; rt::apply_direct(interp, "shen.gc", &[__t3540, __t3552])? } }; rt::apply_direct(interp, "shen.gc", &[__t3538, __t3553])? }); } } else { break Ok(Value::bool(false)); } } } } } } } } else { { let __t3555 = { let __t3554 = v_W5581.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3554])? }; if match rt::is_truthy(interp, &__t3555) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5602 = { let __t3556 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3556])? }; break Ok({ let __t3557 = v_V5557.clone(); let __t3579 = { let v_W5603 = { let __t3558 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3558])? }; { let __t3559 = v_V5557.clone(); let __t3578 = { let v_W5604 = { let __t3560 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3560])? }; { let __t3561 = v_V5557.clone(); let __t3577 = { let __t3573 = v_W5581.clone(); let __t3574 = { let __t3562 = v_W5602.clone(); let __t3567 = { let __t3563 = v_W5603.clone(); let __t3566 = { let __t3564 = v_W5604.clone(); let __t3565 = Value::nil(); rt::cons(&__t3564, &__t3565) }; rt::cons(&__t3563, &__t3566) }; rt::cons(&__t3562, &__t3567) }; let __t3575 = v_V5557.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3573, __t3574, __t3575])?; let __t3576 = { let __t3571 = { let __t3569 = { let __t3568 = v_W5602.clone(); rt::apply_value(interp, v_W5582.clone(), &[__t3568])? }; let __t3570 = v_W5603.clone(); rt::apply_value(interp, __t3569, &[__t3570])? }; let __t3572 = v_W5604.clone(); rt::apply_value(interp, __t3571, &[__t3572])? }; if rt::is_truthy(interp, &rt::eq(&__t3576, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3573, __t3575, __t3576])? } else { __t3576 } }; rt::apply_direct(interp, "shen.gc", &[__t3561, __t3577])? } }; rt::apply_direct(interp, "shen.gc", &[__t3559, __t3578])? } }; rt::apply_direct(interp, "shen.gc", &[__t3557, __t3579])? }); } } else { break Ok(Value::bool(false)); } } } } } } } else { { let __t3581 = { let __t3580 = v_W5575.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3580])? }; if match rt::is_truthy(interp, &__t3581) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5605 = { let __t3582 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3582])? }; break Ok({ let __t3583 = v_V5557.clone(); let __t3612 = { let v_W5606 = { let __t3584 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3584])? }; { let __t3585 = v_V5557.clone(); let __t3611 = { let v_W5607 = { let __t3586 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3586])? }; { let __t3587 = v_V5557.clone(); let __t3610 = { let v_W5608 = { let __t3588 = v_V5557.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3588])? }; { let __t3589 = v_V5557.clone(); let __t3609 = { let __t3605 = v_W5575.clone(); let __t3606 = { let __t3596 = { let __t3590 = v_W5605.clone(); let __t3595 = { let __t3591 = v_W5606.clone(); let __t3594 = { let __t3592 = v_W5607.clone(); let __t3593 = Value::nil(); rt::cons(&__t3592, &__t3593) }; rt::cons(&__t3591, &__t3594) }; rt::cons(&__t3590, &__t3595) }; let __t3597 = v_W5608.clone(); rt::cons(&__t3596, &__t3597) }; let __t3607 = v_V5557.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3605, __t3606, __t3607])?; let __t3608 = { let __t3603 = { let __t3601 = { let __t3599 = { let __t3598 = v_W5605.clone(); rt::apply_value(interp, v_W5576.clone(), &[__t3598])? }; let __t3600 = v_W5606.clone(); rt::apply_value(interp, __t3599, &[__t3600])? }; let __t3602 = v_W5607.clone(); rt::apply_value(interp, __t3601, &[__t3602])? }; let __t3604 = v_W5608.clone(); rt::apply_value(interp, __t3603, &[__t3604])? }; if rt::is_truthy(interp, &rt::eq(&__t3608, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3605, __t3607, __t3608])? } else { __t3608 } }; rt::apply_direct(interp, "shen.gc", &[__t3589, __t3609])? } }; rt::apply_direct(interp, "shen.gc", &[__t3587, __t3610])? } }; rt::apply_direct(interp, "shen.gc", &[__t3585, __t3611])? } }; rt::apply_direct(interp, "shen.gc", &[__t3583, __t3612])? }); } } else { break Ok(Value::bool(false)); } } } } } } } else { break Ok(Value::bool(false)); } } } } } else { break Ok(Value::bool(false)); } } } } else { break Ok(Value::bool(false)); }
                                                                                 }
                                                                             }
                                                                         } else {
@@ -9331,122 +9438,122 @@ pub fn aot_shen_x2e_freshterms(interp: &mut Interp, args: &[Value]) -> ShenResul
     #[allow(clippy::never_loop)]
     loop {
         {
-            let __t3627 = Value::bool((v_V5611.clone()).is_nil());
-            if match rt::is_truthy(interp, &__t3627) {
+            let __t3641 = Value::bool((v_V5611.clone()).is_nil());
+            if match rt::is_truthy(interp, &__t3641) {
                 Ok(b) => b,
                 Err(e) => break Err(e),
             } {
                 break Ok(Value::nil());
             } else {
                 {
-                    let __t3626 = {
-                        let __t3619 = {
-                            let __t3616 = v_V5611.clone();
-                            rt::is_cons(&__t3616)
+                    let __t3640 = {
+                        let __t3633 = {
+                            let __t3630 = v_V5611.clone();
+                            rt::is_cons(&__t3630)
                         };
-                        if !rt::is_truthy(interp, &__t3619)? {
+                        if !rt::is_truthy(interp, &__t3633)? {
                             Value::bool(false)
                         } else {
-                            let __t3620 = {
-                                let __t3618 = {
-                                    let __t3617 = v_V5611.clone();
-                                    rt::hd(&__t3617)?
+                            let __t3634 = {
+                                let __t3632 = {
+                                    let __t3631 = v_V5611.clone();
+                                    rt::hd(&__t3631)?
                                 };
-                                rt::is_cons(&__t3618)
+                                rt::is_cons(&__t3632)
                             };
-                            Value::bool(rt::is_truthy(interp, &__t3620)?)
+                            Value::bool(rt::is_truthy(interp, &__t3634)?)
                         }
                     };
-                    if match rt::is_truthy(interp, &__t3626) {
+                    if match rt::is_truthy(interp, &__t3640) {
                         Ok(b) => b,
                         Err(e) => break Err(e),
                     } {
                         {
-                            let __t3625 = {
-                                let __t3622 = {
-                                    let __t3621 = v_V5611.clone();
-                                    rt::hd(&__t3621)?
+                            let __t3639 = {
+                                let __t3636 = {
+                                    let __t3635 = v_V5611.clone();
+                                    rt::hd(&__t3635)?
                                 };
-                                let __t3624 = {
-                                    let __t3623 = v_V5611.clone();
-                                    rt::tl(&__t3623)?
+                                let __t3638 = {
+                                    let __t3637 = v_V5611.clone();
+                                    rt::tl(&__t3637)?
                                 };
-                                rt::apply_direct(interp, "append", &[__t3622, __t3624])?
+                                rt::apply_direct(interp, "append", &[__t3636, __t3638])?
                             };
-                            v_V5611 = __t3625;
+                            v_V5611 = __t3639;
                             continue;
                         }
                     } else {
                         {
-                            let __t3615 = {
-                                let __t3608 = {
-                                    let __t3605 = v_V5611.clone();
-                                    rt::is_cons(&__t3605)
+                            let __t3629 = {
+                                let __t3622 = {
+                                    let __t3619 = v_V5611.clone();
+                                    rt::is_cons(&__t3619)
                                 };
-                                if !rt::is_truthy(interp, &__t3608)? {
+                                if !rt::is_truthy(interp, &__t3622)? {
                                     Value::bool(false)
                                 } else {
-                                    let __t3609 = {
-                                        let __t3607 = {
-                                            let __t3606 = v_V5611.clone();
-                                            rt::hd(&__t3606)?
+                                    let __t3623 = {
+                                        let __t3621 = {
+                                            let __t3620 = v_V5611.clone();
+                                            rt::hd(&__t3620)?
                                         };
-                                        aot_shen_x2e_freshterm_x3f_(interp, &[__t3607])?
+                                        aot_shen_x2e_freshterm_x3f_(interp, &[__t3621])?
                                     };
-                                    Value::bool(rt::is_truthy(interp, &__t3609)?)
+                                    Value::bool(rt::is_truthy(interp, &__t3623)?)
                                 }
                             };
-                            if match rt::is_truthy(interp, &__t3615) {
+                            if match rt::is_truthy(interp, &__t3629) {
                                 Ok(b) => b,
                                 Err(e) => break Err(e),
                             } {
                                 break Ok({
-                                    let __t3611 = {
-                                        let __t3610 = v_V5611.clone();
-                                        rt::hd(&__t3610)?
+                                    let __t3625 = {
+                                        let __t3624 = v_V5611.clone();
+                                        rt::hd(&__t3624)?
                                     };
-                                    let __t3614 = {
-                                        let __t3613 = {
-                                            let __t3612 = v_V5611.clone();
-                                            rt::tl(&__t3612)?
+                                    let __t3628 = {
+                                        let __t3627 = {
+                                            let __t3626 = v_V5611.clone();
+                                            rt::tl(&__t3626)?
                                         };
-                                        aot_shen_x2e_freshterms(interp, &[__t3613])?
+                                        aot_shen_x2e_freshterms(interp, &[__t3627])?
                                     };
-                                    rt::apply_direct(interp, "adjoin", &[__t3611, __t3614])?
+                                    rt::apply_direct(interp, "adjoin", &[__t3625, __t3628])?
                                 });
                             } else {
                                 {
-                                    let __t3604 = {
-                                        let __t3601 = v_V5611.clone();
-                                        rt::is_cons(&__t3601)
+                                    let __t3618 = {
+                                        let __t3615 = v_V5611.clone();
+                                        rt::is_cons(&__t3615)
                                     };
-                                    if match rt::is_truthy(interp, &__t3604) {
+                                    if match rt::is_truthy(interp, &__t3618) {
                                         Ok(b) => b,
                                         Err(e) => break Err(e),
                                     } {
                                         {
-                                            let __t3603 = {
-                                                let __t3602 = v_V5611.clone();
-                                                rt::tl(&__t3602)?
+                                            let __t3617 = {
+                                                let __t3616 = v_V5611.clone();
+                                                rt::tl(&__t3616)?
                                             };
-                                            v_V5611 = __t3603;
+                                            v_V5611 = __t3617;
                                             continue;
                                         }
                                     } else {
                                         {
-                                            let __t3600 = Value::bool(true);
-                                            if match rt::is_truthy(interp, &__t3600) {
+                                            let __t3614 = Value::bool(true);
+                                            if match rt::is_truthy(interp, &__t3614) {
                                                 Ok(b) => b,
                                                 Err(e) => break Err(e),
                                             } {
                                                 break Ok({
-                                                    let __t3599 = Value::sym(
+                                                    let __t3613 = Value::sym(
                                                         interp.intern_static("shen.freshterms"),
                                                     );
                                                     rt::apply_direct(
                                                         interp,
                                                         "shen.f-error",
-                                                        &[__t3599],
+                                                        &[__t3613],
                                                     )?
                                                 });
                                             } else {
@@ -9495,28 +9602,28 @@ pub fn aot_shen_x2e_p_x2d_hyps(interp: &mut Interp, args: &[Value]) -> ShenResul
     loop {
         {
             let v_W5618 = {
-                let __t3641 = {
-                    let __t3628 = v_V5615.clone();
-                    rt::apply_direct(interp, "shen.unlocked?", &[__t3628])?
+                let __t3655 = {
+                    let __t3642 = v_V5615.clone();
+                    rt::apply_direct(interp, "shen.unlocked?", &[__t3642])?
                 };
-                if rt::is_truthy(interp, &__t3641)? {
+                if rt::is_truthy(interp, &__t3655)? {
                     {
                         let v_W5619 = {
-                            let __t3629 = v_V5612.clone();
-                            let __t3630 = v_V5614.clone();
-                            rt::apply_direct(interp, "shen.lazyderef", &[__t3629, __t3630])?
+                            let __t3643 = v_V5612.clone();
+                            let __t3644 = v_V5614.clone();
+                            rt::apply_direct(interp, "shen.lazyderef", &[__t3643, __t3644])?
                         };
                         {
-                            let __t3640 = Value::bool((v_W5619.clone()).is_nil());
-                            if rt::is_truthy(interp, &__t3640)? {
+                            let __t3654 = Value::bool((v_W5619.clone()).is_nil());
+                            if rt::is_truthy(interp, &__t3654)? {
                                 {
                                     let v_W5620 = {
-                                        let __t3631 = v_V5613.clone();
-                                        let __t3632 = v_V5614.clone();
+                                        let __t3645 = v_V5613.clone();
+                                        let __t3646 = v_V5614.clone();
                                         rt::apply_direct(
                                             interp,
                                             "shen.lazyderef",
-                                            &[__t3631, __t3632],
+                                            &[__t3645, __t3646],
                                         )?
                                     };
                                     {
@@ -9546,31 +9653,31 @@ pub fn aot_shen_x2e_p_x2d_hyps(interp: &mut Interp, args: &[Value]) -> ShenResul
                                             )
                                         };
                                         {
-                                            let __t3639 = Value::bool((v_W5620.clone()).is_nil());
-                                            if rt::is_truthy(interp, &__t3639)? {
+                                            let __t3653 = Value::bool((v_W5620.clone()).is_nil());
+                                            if rt::is_truthy(interp, &__t3653)? {
                                                 rt::apply_value(interp, v_W5621.clone(), &[])?
                                             } else {
                                                 {
-                                                    let __t3638 = {
-                                                        let __t3633 = v_W5620.clone();
+                                                    let __t3652 = {
+                                                        let __t3647 = v_W5620.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.pvar?",
-                                                            &[__t3633],
+                                                            &[__t3647],
                                                         )?
                                                     };
-                                                    if rt::is_truthy(interp, &__t3638)? {
+                                                    if rt::is_truthy(interp, &__t3652)? {
                                                         {
-                                                            let __t3634 = v_W5620.clone();
-                                                            let __t3635 = Value::nil();
-                                                            let __t3636 = v_V5614.clone();
-                                                            let __t3637 = v_W5621.clone();
+                                                            let __t3648 = v_W5620.clone();
+                                                            let __t3649 = Value::nil();
+                                                            let __t3650 = v_V5614.clone();
+                                                            let __t3651 = v_W5621.clone();
                                                             rt::apply_direct(
                                                                 interp,
                                                                 "shen.bind!",
                                                                 &[
-                                                                    __t3634, __t3635, __t3636,
-                                                                    __t3637,
+                                                                    __t3648, __t3649, __t3650,
+                                                                    __t3651,
                                                                 ],
                                                             )?
                                                         }
@@ -9592,57 +9699,57 @@ pub fn aot_shen_x2e_p_x2d_hyps(interp: &mut Interp, args: &[Value]) -> ShenResul
                 }
             };
             {
-                let __t3644 = {
-                    let __t3642 = v_W5618.clone();
-                    let __t3643 = Value::bool(false);
-                    rt::eq(&__t3642, &__t3643)
+                let __t3658 = {
+                    let __t3656 = v_W5618.clone();
+                    let __t3657 = Value::bool(false);
+                    rt::eq(&__t3656, &__t3657)
                 };
-                if match rt::is_truthy(interp, &__t3644) {
+                if match rt::is_truthy(interp, &__t3658) {
                     Ok(b) => b,
                     Err(e) => break Err(e),
                 } {
                     {
-                        let __t3646 = {
-                            let __t3645 = v_V5615.clone();
-                            rt::apply_direct(interp, "shen.unlocked?", &[__t3645])?
+                        let __t3660 = {
+                            let __t3659 = v_V5615.clone();
+                            rt::apply_direct(interp, "shen.unlocked?", &[__t3659])?
                         };
-                        if match rt::is_truthy(interp, &__t3646) {
+                        if match rt::is_truthy(interp, &__t3660) {
                             Ok(b) => b,
                             Err(e) => break Err(e),
                         } {
                             {
                                 let v_W5622 = {
-                                    let __t3647 = v_V5612.clone();
-                                    let __t3648 = v_V5614.clone();
-                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3647, __t3648])?
+                                    let __t3661 = v_V5612.clone();
+                                    let __t3662 = v_V5614.clone();
+                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3661, __t3662])?
                                 };
                                 {
-                                    let __t3650 = {
-                                        let __t3649 = v_W5622.clone();
-                                        rt::is_cons(&__t3649)
+                                    let __t3664 = {
+                                        let __t3663 = v_W5622.clone();
+                                        rt::is_cons(&__t3663)
                                     };
-                                    if match rt::is_truthy(interp, &__t3650) {
+                                    if match rt::is_truthy(interp, &__t3664) {
                                         Ok(b) => b,
                                         Err(e) => break Err(e),
                                     } {
                                         {
                                             let v_W5623 = {
-                                                let __t3651 = v_W5622.clone();
-                                                rt::hd(&__t3651)?
+                                                let __t3665 = v_W5622.clone();
+                                                rt::hd(&__t3665)?
                                             };
                                             {
                                                 let v_W5624 = {
-                                                    let __t3652 = v_W5622.clone();
-                                                    rt::tl(&__t3652)?
+                                                    let __t3666 = v_W5622.clone();
+                                                    rt::tl(&__t3666)?
                                                 };
                                                 {
                                                     let v_W5625 = {
-                                                        let __t3653 = v_V5613.clone();
-                                                        let __t3654 = v_V5614.clone();
+                                                        let __t3667 = v_V5613.clone();
+                                                        let __t3668 = v_V5614.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.lazyderef",
-                                                            &[__t3653, __t3654],
+                                                            &[__t3667, __t3668],
                                                         )?
                                                     };
                                                     {
@@ -9712,7 +9819,7 @@ pub fn aot_shen_x2e_p_x2d_hyps(interp: &mut Interp, args: &[Value]) -> ShenResul
                                                                                         v_Z5628
                                                                                             .clone(
                                                                                             );
-                                                                                    rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5629 = args[0].clone(); Ok({ let v_V5614 = v_V5614.clone(); let v_V5615 = v_V5615.clone(); let v_V5616 = v_V5616.clone(); let v_V5617 = v_V5617.clone(); let v_W5623 = v_W5623.clone(); let v_W5624 = v_W5624.clone(); let v_Z5627 = v_Z5627.clone(); let v_Z5628 = v_Z5628.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5630 = args[0].clone(); Ok({ let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t3665 = v_Z5627.clone(); let __t3666 = v_W5623.clone(); let __t3667 = v_V5614.clone(); let _ = v_V5615.clone(); let _ = v_V5616.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3665, __t3666, __t3667])?; let __t3668 = { let __t3661 = v_Z5628.clone(); let __t3662 = Value::sym(interp.intern_static(":")); let __t3663 = v_V5614.clone(); let _ = v_V5615.clone(); let _ = v_V5616.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3661, __t3662, __t3663])?; let __t3664 = { let __t3655 = v_W5624.clone(); let __t3656 = v_Z5630.clone(); let __t3657 = v_V5614.clone(); let __t3658 = v_V5615.clone(); let __t3659 = v_V5616.clone(); let __t3660 = v_V5617.clone(); aot_shen_x2e_p_x2d_hyps(interp, &[__t3655, __t3656, __t3657, __t3658, __t3659, __t3660])? }; if rt::is_truthy(interp, &rt::eq(&__t3664, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3661, __t3663, __t3664])? } else { __t3664 } }; if rt::is_truthy(interp, &rt::eq(&__t3668, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3665, __t3667, __t3668])? } else { __t3668 } } }) }, vec![v_V5614, v_V5615, v_V5616, v_V5617, v_W5623, v_W5624, v_Z5627, v_Z5628], interp) }) }, vec![v_V5614, v_V5615, v_V5616, v_V5617, v_W5623, v_W5624, v_Z5627, v_Z5628], interp)
+                                                                                    rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5629 = args[0].clone(); Ok({ let v_V5614 = v_V5614.clone(); let v_V5615 = v_V5615.clone(); let v_V5616 = v_V5616.clone(); let v_V5617 = v_V5617.clone(); let v_W5623 = v_W5623.clone(); let v_W5624 = v_W5624.clone(); let v_Z5627 = v_Z5627.clone(); let v_Z5628 = v_Z5628.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5630 = args[0].clone(); Ok({ let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let __t3679 = v_Z5627.clone(); let __t3680 = v_W5623.clone(); let __t3681 = v_V5614.clone(); let _ = v_V5615.clone(); let _ = v_V5616.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3679, __t3680, __t3681])?; let __t3682 = { let __t3675 = v_Z5628.clone(); let __t3676 = Value::sym(interp.intern_static(":")); let __t3677 = v_V5614.clone(); let _ = v_V5615.clone(); let _ = v_V5616.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3675, __t3676, __t3677])?; let __t3678 = { let __t3669 = v_W5624.clone(); let __t3670 = v_Z5630.clone(); let __t3671 = v_V5614.clone(); let __t3672 = v_V5615.clone(); let __t3673 = v_V5616.clone(); let __t3674 = v_V5617.clone(); aot_shen_x2e_p_x2d_hyps(interp, &[__t3669, __t3670, __t3671, __t3672, __t3673, __t3674])? }; if rt::is_truthy(interp, &rt::eq(&__t3678, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3675, __t3677, __t3678])? } else { __t3678 } }; if rt::is_truthy(interp, &rt::eq(&__t3682, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3679, __t3681, __t3682])? } else { __t3682 } } }) }, vec![v_V5614, v_V5615, v_V5616, v_V5617, v_W5623, v_W5624, v_Z5627, v_Z5628], interp) }) }, vec![v_V5614, v_V5615, v_V5616, v_V5617, v_W5623, v_W5624, v_Z5627, v_Z5628], interp)
                                                                                 })
                                                                             },
                                                                             vec![
@@ -9733,28 +9840,28 @@ pub fn aot_shen_x2e_p_x2d_hyps(interp: &mut Interp, args: &[Value]) -> ShenResul
                                                             )
                                                         };
                                                         {
-                                                            let __t3670 = {
-                                                                let __t3669 = v_W5625.clone();
-                                                                rt::is_cons(&__t3669)
+                                                            let __t3684 = {
+                                                                let __t3683 = v_W5625.clone();
+                                                                rt::is_cons(&__t3683)
                                                             };
-                                                            if match rt::is_truthy(interp, &__t3670)
+                                                            if match rt::is_truthy(interp, &__t3684)
                                                             {
                                                                 Ok(b) => b,
                                                                 Err(e) => break Err(e),
                                                             } {
                                                                 {
                                                                     let v_W5631 = {
-                                                                        let __t3672 = {
-                                                                            let __t3671 =
+                                                                        let __t3686 = {
+                                                                            let __t3685 =
                                                                                 v_W5625.clone();
-                                                                            rt::hd(&__t3671)?
+                                                                            rt::hd(&__t3685)?
                                                                         };
-                                                                        let __t3673 =
+                                                                        let __t3687 =
                                                                             v_V5614.clone();
                                                                         rt::apply_direct(
                                                                             interp,
                                                                             "shen.lazyderef",
-                                                                            &[__t3672, __t3673],
+                                                                            &[__t3686, __t3687],
                                                                         )?
                                                                     };
                                                                     {
@@ -9763,18 +9870,18 @@ pub fn aot_shen_x2e_p_x2d_hyps(interp: &mut Interp, args: &[Value]) -> ShenResul
                                                                                 v_W5625.clone();
                                                                             let v_W5626 =
                                                                                 v_W5626.clone();
-                                                                            rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5633 = args[0].clone(); Ok({ let v_W5625 = v_W5625.clone(); let v_W5626 = v_W5626.clone(); let v_Z5633 = v_Z5633.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5634 = args[0].clone(); Ok({ let v_W5625 = v_W5625.clone(); let v_W5626 = v_W5626.clone(); let v_Z5633 = v_Z5633.clone(); let v_Z5634 = v_Z5634.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5635 = args[0].clone(); Ok({ let v_W5636 = { let __t3674 = v_W5625.clone(); rt::tl(&__t3674)? }; { let __t3680 = { let __t3678 = { let __t3676 = { let __t3675 = v_Z5633.clone(); rt::apply_value(interp, v_W5626.clone(), &[__t3675])? }; let __t3677 = v_Z5634.clone(); rt::apply_value(interp, __t3676, &[__t3677])? }; let __t3679 = v_Z5635.clone(); rt::apply_value(interp, __t3678, &[__t3679])? }; let __t3681 = v_W5636.clone(); rt::apply_value(interp, __t3680, &[__t3681])? } }) }, vec![v_W5625, v_W5626, v_Z5633, v_Z5634], interp) }) }, vec![v_W5625, v_W5626, v_Z5633], interp) }) }, vec![v_W5625, v_W5626], interp)
+                                                                            rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5633 = args[0].clone(); Ok({ let v_W5625 = v_W5625.clone(); let v_W5626 = v_W5626.clone(); let v_Z5633 = v_Z5633.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5634 = args[0].clone(); Ok({ let v_W5625 = v_W5625.clone(); let v_W5626 = v_W5626.clone(); let v_Z5633 = v_Z5633.clone(); let v_Z5634 = v_Z5634.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5635 = args[0].clone(); Ok({ let v_W5636 = { let __t3688 = v_W5625.clone(); rt::tl(&__t3688)? }; { let __t3694 = { let __t3692 = { let __t3690 = { let __t3689 = v_Z5633.clone(); rt::apply_value(interp, v_W5626.clone(), &[__t3689])? }; let __t3691 = v_Z5634.clone(); rt::apply_value(interp, __t3690, &[__t3691])? }; let __t3693 = v_Z5635.clone(); rt::apply_value(interp, __t3692, &[__t3693])? }; let __t3695 = v_W5636.clone(); rt::apply_value(interp, __t3694, &[__t3695])? } }) }, vec![v_W5625, v_W5626, v_Z5633, v_Z5634], interp) }) }, vec![v_W5625, v_W5626, v_Z5633], interp) }) }, vec![v_W5625, v_W5626], interp)
                                                                         };
                                                                         {
-                                                                            let __t3683 = {
-                                                                                let __t3682 =
+                                                                            let __t3697 = {
+                                                                                let __t3696 =
                                                                                     v_W5631.clone();
                                                                                 rt::is_cons(
-                                                                                    &__t3682,
+                                                                                    &__t3696,
                                                                                 )
                                                                             };
                                                                             if match rt::is_truthy(
-                                                                                interp, &__t3683,
+                                                                                interp, &__t3697,
                                                                             ) {
                                                                                 Ok(b) => b,
                                                                                 Err(e) => {
@@ -9783,38 +9890,38 @@ pub fn aot_shen_x2e_p_x2d_hyps(interp: &mut Interp, args: &[Value]) -> ShenResul
                                                                             } {
                                                                                 {
                                                                                     let v_W5637 = {
-                                                                                        let __t3684 = v_W5631.clone();
-                                                                                        rt::hd(&__t3684)?
+                                                                                        let __t3698 = v_W5631.clone();
+                                                                                        rt::hd(&__t3698)?
                                                                                     };
                                                                                     {
                                                                                         let v_W5638 = {
-                                                                                            let __t3686 = {
-                                                                                                let __t3685 = v_W5631.clone();
-                                                                                                rt::tl(&__t3685)?
+                                                                                            let __t3700 = {
+                                                                                                let __t3699 = v_W5631.clone();
+                                                                                                rt::tl(&__t3699)?
                                                                                             };
-                                                                                            let __t3687 = v_V5614.clone();
-                                                                                            rt::apply_direct(interp, "shen.lazyderef", &[__t3686, __t3687])?
+                                                                                            let __t3701 = v_V5614.clone();
+                                                                                            rt::apply_direct(interp, "shen.lazyderef", &[__t3700, __t3701])?
                                                                                         };
                                                                                         {
                                                                                             let v_W5639 = {
                                                                                                 let v_W5632 = v_W5632.clone();
                                                                                                 let v_W5637 = v_W5637.clone();
-                                                                                                rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5640 = args[0].clone(); Ok({ let v_W5632 = v_W5632.clone(); let v_W5637 = v_W5637.clone(); let v_Z5640 = v_Z5640.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5641 = args[0].clone(); Ok({ let __t3691 = { let __t3689 = { let __t3688 = v_W5637.clone(); rt::apply_value(interp, v_W5632.clone(), &[__t3688])? }; let __t3690 = v_Z5640.clone(); rt::apply_value(interp, __t3689, &[__t3690])? }; let __t3692 = v_Z5641.clone(); rt::apply_value(interp, __t3691, &[__t3692])? }) }, vec![v_W5632, v_W5637, v_Z5640], interp) }) }, vec![v_W5632, v_W5637], interp)
+                                                                                                rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5640 = args[0].clone(); Ok({ let v_W5632 = v_W5632.clone(); let v_W5637 = v_W5637.clone(); let v_Z5640 = v_Z5640.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5641 = args[0].clone(); Ok({ let __t3705 = { let __t3703 = { let __t3702 = v_W5637.clone(); rt::apply_value(interp, v_W5632.clone(), &[__t3702])? }; let __t3704 = v_Z5640.clone(); rt::apply_value(interp, __t3703, &[__t3704])? }; let __t3706 = v_Z5641.clone(); rt::apply_value(interp, __t3705, &[__t3706])? }) }, vec![v_W5632, v_W5637, v_Z5640], interp) }) }, vec![v_W5632, v_W5637], interp)
                                                                                             };
                                                                                             {
-                                                                                                let __t3694 = { let __t3693 = v_W5638.clone(); rt::is_cons(&__t3693) };
-                                                                                                if match rt::is_truthy(interp, &__t3694) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5642 = { let __t3695 = v_W5638.clone(); rt::hd(&__t3695)? }; { let v_W5643 = { let __t3697 = { let __t3696 = v_W5638.clone(); rt::tl(&__t3696)? }; let __t3698 = v_V5614.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3697, __t3698])? }; { let v_W5644 = { let v_W5639 = v_W5639.clone(); let v_W5642 = v_W5642.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5645 = args[0].clone(); Ok({ let __t3700 = { let __t3699 = v_W5642.clone(); rt::apply_value(interp, v_W5639.clone(), &[__t3699])? }; let __t3701 = v_Z5645.clone(); rt::apply_value(interp, __t3700, &[__t3701])? }) }, vec![v_W5639, v_W5642], interp) }; { let __t3703 = { let __t3702 = v_W5643.clone(); rt::is_cons(&__t3702) }; if match rt::is_truthy(interp, &__t3703) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5646 = { let __t3704 = v_W5643.clone(); rt::hd(&__t3704)? }; { let v_W5647 = { let __t3706 = { let __t3705 = v_W5643.clone(); rt::tl(&__t3705)? }; let __t3707 = v_V5614.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3706, __t3707])? }; { let v_W5648 = { let v_W5644 = v_W5644.clone(); let v_W5646 = v_W5646.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let __t3708 = v_W5646.clone(); rt::apply_value(interp, v_W5644.clone(), &[__t3708])? }), vec![v_W5644, v_W5646], interp) }; { let __t3709 = Value::bool((v_W5647.clone()).is_nil()); if match rt::is_truthy(interp, &__t3709) { Ok(b) => b, Err(e) => break Err(e), } { break Ok(rt::apply_value(interp, v_W5648.clone(), &[])?); } else { { let __t3711 = { let __t3710 = v_W5647.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3710])? }; if match rt::is_truthy(interp, &__t3711) { Ok(b) => b, Err(e) => break Err(e), } { break Ok({ let __t3712 = v_W5647.clone(); let __t3713 = Value::nil(); let __t3714 = v_V5614.clone(); let __t3715 = v_W5648.clone(); rt::apply_direct(interp, "shen.bind!", &[__t3712, __t3713, __t3714, __t3715])? }); } else { break Ok(Value::bool(false)); } } } } } } } } else { { let __t3717 = { let __t3716 = v_W5643.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3716])? }; if match rt::is_truthy(interp, &__t3717) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5649 = { let __t3718 = v_V5614.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3718])? }; break Ok({ let __t3719 = v_V5614.clone(); let __t3727 = { let __t3723 = v_W5643.clone(); let __t3724 = { let __t3720 = v_W5649.clone(); let __t3721 = Value::nil(); rt::cons(&__t3720, &__t3721) }; let __t3725 = v_V5614.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3723, __t3724, __t3725])?; let __t3726 = { let __t3722 = v_W5649.clone(); rt::apply_value(interp, v_W5644.clone(), &[__t3722])? }; if rt::is_truthy(interp, &rt::eq(&__t3726, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3723, __t3725, __t3726])? } else { __t3726 } }; rt::apply_direct(interp, "shen.gc", &[__t3719, __t3727])? }); } } else { break Ok(Value::bool(false)); } } } } } } } } else { { let __t3729 = { let __t3728 = v_W5638.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3728])? }; if match rt::is_truthy(interp, &__t3729) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5650 = { let __t3730 = v_V5614.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3730])? }; break Ok({ let __t3731 = v_V5614.clone(); let __t3746 = { let v_W5651 = { let __t3732 = v_V5614.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3732])? }; { let __t3733 = v_V5614.clone(); let __t3745 = { let __t3741 = v_W5638.clone(); let __t3742 = { let __t3734 = v_W5650.clone(); let __t3737 = { let __t3735 = v_W5651.clone(); let __t3736 = Value::nil(); rt::cons(&__t3735, &__t3736) }; rt::cons(&__t3734, &__t3737) }; let __t3743 = v_V5614.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3741, __t3742, __t3743])?; let __t3744 = { let __t3739 = { let __t3738 = v_W5650.clone(); rt::apply_value(interp, v_W5639.clone(), &[__t3738])? }; let __t3740 = v_W5651.clone(); rt::apply_value(interp, __t3739, &[__t3740])? }; if rt::is_truthy(interp, &rt::eq(&__t3744, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3741, __t3743, __t3744])? } else { __t3744 } }; rt::apply_direct(interp, "shen.gc", &[__t3733, __t3745])? } }; rt::apply_direct(interp, "shen.gc", &[__t3731, __t3746])? }); } } else { break Ok(Value::bool(false)); } } }
+                                                                                                let __t3708 = { let __t3707 = v_W5638.clone(); rt::is_cons(&__t3707) };
+                                                                                                if match rt::is_truthy(interp, &__t3708) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5642 = { let __t3709 = v_W5638.clone(); rt::hd(&__t3709)? }; { let v_W5643 = { let __t3711 = { let __t3710 = v_W5638.clone(); rt::tl(&__t3710)? }; let __t3712 = v_V5614.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3711, __t3712])? }; { let v_W5644 = { let v_W5639 = v_W5639.clone(); let v_W5642 = v_W5642.clone(); rt::make_aot_closure("<lambda>", 1, move |interp, args| { let v_Z5645 = args[0].clone(); Ok({ let __t3714 = { let __t3713 = v_W5642.clone(); rt::apply_value(interp, v_W5639.clone(), &[__t3713])? }; let __t3715 = v_Z5645.clone(); rt::apply_value(interp, __t3714, &[__t3715])? }) }, vec![v_W5639, v_W5642], interp) }; { let __t3717 = { let __t3716 = v_W5643.clone(); rt::is_cons(&__t3716) }; if match rt::is_truthy(interp, &__t3717) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5646 = { let __t3718 = v_W5643.clone(); rt::hd(&__t3718)? }; { let v_W5647 = { let __t3720 = { let __t3719 = v_W5643.clone(); rt::tl(&__t3719)? }; let __t3721 = v_V5614.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3720, __t3721])? }; { let v_W5648 = { let v_W5644 = v_W5644.clone(); let v_W5646 = v_W5646.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let __t3722 = v_W5646.clone(); rt::apply_value(interp, v_W5644.clone(), &[__t3722])? }), vec![v_W5644, v_W5646], interp) }; { let __t3723 = Value::bool((v_W5647.clone()).is_nil()); if match rt::is_truthy(interp, &__t3723) { Ok(b) => b, Err(e) => break Err(e), } { break Ok(rt::apply_value(interp, v_W5648.clone(), &[])?); } else { { let __t3725 = { let __t3724 = v_W5647.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3724])? }; if match rt::is_truthy(interp, &__t3725) { Ok(b) => b, Err(e) => break Err(e), } { break Ok({ let __t3726 = v_W5647.clone(); let __t3727 = Value::nil(); let __t3728 = v_V5614.clone(); let __t3729 = v_W5648.clone(); rt::apply_direct(interp, "shen.bind!", &[__t3726, __t3727, __t3728, __t3729])? }); } else { break Ok(Value::bool(false)); } } } } } } } } else { { let __t3731 = { let __t3730 = v_W5643.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3730])? }; if match rt::is_truthy(interp, &__t3731) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5649 = { let __t3732 = v_V5614.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3732])? }; break Ok({ let __t3733 = v_V5614.clone(); let __t3741 = { let __t3737 = v_W5643.clone(); let __t3738 = { let __t3734 = v_W5649.clone(); let __t3735 = Value::nil(); rt::cons(&__t3734, &__t3735) }; let __t3739 = v_V5614.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3737, __t3738, __t3739])?; let __t3740 = { let __t3736 = v_W5649.clone(); rt::apply_value(interp, v_W5644.clone(), &[__t3736])? }; if rt::is_truthy(interp, &rt::eq(&__t3740, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3737, __t3739, __t3740])? } else { __t3740 } }; rt::apply_direct(interp, "shen.gc", &[__t3733, __t3741])? }); } } else { break Ok(Value::bool(false)); } } } } } } } } else { { let __t3743 = { let __t3742 = v_W5638.clone(); rt::apply_direct(interp, "shen.pvar?", &[__t3742])? }; if match rt::is_truthy(interp, &__t3743) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5650 = { let __t3744 = v_V5614.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3744])? }; break Ok({ let __t3745 = v_V5614.clone(); let __t3760 = { let v_W5651 = { let __t3746 = v_V5614.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3746])? }; { let __t3747 = v_V5614.clone(); let __t3759 = { let __t3755 = v_W5638.clone(); let __t3756 = { let __t3748 = v_W5650.clone(); let __t3751 = { let __t3749 = v_W5651.clone(); let __t3750 = Value::nil(); rt::cons(&__t3749, &__t3750) }; rt::cons(&__t3748, &__t3751) }; let __t3757 = v_V5614.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3755, __t3756, __t3757])?; let __t3758 = { let __t3753 = { let __t3752 = v_W5650.clone(); rt::apply_value(interp, v_W5639.clone(), &[__t3752])? }; let __t3754 = v_W5651.clone(); rt::apply_value(interp, __t3753, &[__t3754])? }; if rt::is_truthy(interp, &rt::eq(&__t3758, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3755, __t3757, __t3758])? } else { __t3758 } }; rt::apply_direct(interp, "shen.gc", &[__t3747, __t3759])? } }; rt::apply_direct(interp, "shen.gc", &[__t3745, __t3760])? }); } } else { break Ok(Value::bool(false)); } } }
                                                                                             }
                                                                                         }
                                                                                     }
                                                                                 }
                                                                             } else {
                                                                                 {
-                                                                                    let __t3748 = {
-                                                                                        let __t3747 = v_W5631.clone();
-                                                                                        rt::apply_direct(interp, "shen.pvar?", &[__t3747])?
+                                                                                    let __t3762 = {
+                                                                                        let __t3761 = v_W5631.clone();
+                                                                                        rt::apply_direct(interp, "shen.pvar?", &[__t3761])?
                                                                                     };
-                                                                                    if match rt::is_truthy(interp, &__t3748) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5652 = { let __t3749 = v_V5614.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3749])? }; break Ok({ let __t3750 = v_V5614.clone(); let __t3772 = { let v_W5653 = { let __t3751 = v_V5614.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3751])? }; { let __t3752 = v_V5614.clone(); let __t3771 = { let v_W5654 = { let __t3753 = v_V5614.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3753])? }; { let __t3754 = v_V5614.clone(); let __t3770 = { let __t3766 = v_W5631.clone(); let __t3767 = { let __t3755 = v_W5652.clone(); let __t3760 = { let __t3756 = v_W5653.clone(); let __t3759 = { let __t3757 = v_W5654.clone(); let __t3758 = Value::nil(); rt::cons(&__t3757, &__t3758) }; rt::cons(&__t3756, &__t3759) }; rt::cons(&__t3755, &__t3760) }; let __t3768 = v_V5614.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3766, __t3767, __t3768])?; let __t3769 = { let __t3764 = { let __t3762 = { let __t3761 = v_W5652.clone(); rt::apply_value(interp, v_W5632.clone(), &[__t3761])? }; let __t3763 = v_W5653.clone(); rt::apply_value(interp, __t3762, &[__t3763])? }; let __t3765 = v_W5654.clone(); rt::apply_value(interp, __t3764, &[__t3765])? }; if rt::is_truthy(interp, &rt::eq(&__t3769, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3766, __t3768, __t3769])? } else { __t3769 } }; rt::apply_direct(interp, "shen.gc", &[__t3754, __t3770])? } }; rt::apply_direct(interp, "shen.gc", &[__t3752, __t3771])? } }; rt::apply_direct(interp, "shen.gc", &[__t3750, __t3772])? }); } } else { break Ok(Value::bool(false)); }
+                                                                                    if match rt::is_truthy(interp, &__t3762) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5652 = { let __t3763 = v_V5614.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3763])? }; break Ok({ let __t3764 = v_V5614.clone(); let __t3786 = { let v_W5653 = { let __t3765 = v_V5614.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3765])? }; { let __t3766 = v_V5614.clone(); let __t3785 = { let v_W5654 = { let __t3767 = v_V5614.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3767])? }; { let __t3768 = v_V5614.clone(); let __t3784 = { let __t3780 = v_W5631.clone(); let __t3781 = { let __t3769 = v_W5652.clone(); let __t3774 = { let __t3770 = v_W5653.clone(); let __t3773 = { let __t3771 = v_W5654.clone(); let __t3772 = Value::nil(); rt::cons(&__t3771, &__t3772) }; rt::cons(&__t3770, &__t3773) }; rt::cons(&__t3769, &__t3774) }; let __t3782 = v_V5614.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3780, __t3781, __t3782])?; let __t3783 = { let __t3778 = { let __t3776 = { let __t3775 = v_W5652.clone(); rt::apply_value(interp, v_W5632.clone(), &[__t3775])? }; let __t3777 = v_W5653.clone(); rt::apply_value(interp, __t3776, &[__t3777])? }; let __t3779 = v_W5654.clone(); rt::apply_value(interp, __t3778, &[__t3779])? }; if rt::is_truthy(interp, &rt::eq(&__t3783, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3780, __t3782, __t3783])? } else { __t3783 } }; rt::apply_direct(interp, "shen.gc", &[__t3768, __t3784])? } }; rt::apply_direct(interp, "shen.gc", &[__t3766, __t3785])? } }; rt::apply_direct(interp, "shen.gc", &[__t3764, __t3786])? }); } } else { break Ok(Value::bool(false)); }
                                                                                 }
                                                                             }
                                                                         }
@@ -9822,61 +9929,61 @@ pub fn aot_shen_x2e_p_x2d_hyps(interp: &mut Interp, args: &[Value]) -> ShenResul
                                                                 }
                                                             } else {
                                                                 {
-                                                                    let __t3774 = {
-                                                                        let __t3773 =
+                                                                    let __t3788 = {
+                                                                        let __t3787 =
                                                                             v_W5625.clone();
                                                                         rt::apply_direct(
                                                                             interp,
                                                                             "shen.pvar?",
-                                                                            &[__t3773],
+                                                                            &[__t3787],
                                                                         )?
                                                                     };
                                                                     if match rt::is_truthy(
-                                                                        interp, &__t3774,
+                                                                        interp, &__t3788,
                                                                     ) {
                                                                         Ok(b) => b,
                                                                         Err(e) => break Err(e),
                                                                     } {
                                                                         {
                                                                             let v_W5655 = {
-                                                                                let __t3775 =
+                                                                                let __t3789 =
                                                                                     v_V5614.clone();
                                                                                 rt::apply_direct(
                                                                                     interp,
                                                                                     "shen.newpv",
-                                                                                    &[__t3775],
+                                                                                    &[__t3789],
                                                                                 )?
                                                                             };
                                                                             break Ok({
-                                                                                let __t3776 =
+                                                                                let __t3790 =
                                                                                     v_V5614.clone();
-                                                                                let __t3805 = {
+                                                                                let __t3819 = {
                                                                                     let v_W5656 = {
-                                                                                        let __t3777 = v_V5614.clone();
-                                                                                        rt::apply_direct(interp, "shen.newpv", &[__t3777])?
+                                                                                        let __t3791 = v_V5614.clone();
+                                                                                        rt::apply_direct(interp, "shen.newpv", &[__t3791])?
                                                                                     };
                                                                                     {
-                                                                                        let __t3778 = v_V5614.clone();
-                                                                                        let __t3804 = {
+                                                                                        let __t3792 = v_V5614.clone();
+                                                                                        let __t3818 = {
                                                                                             let v_W5657 = {
-                                                                                                let __t3779 = v_V5614.clone();
-                                                                                                rt::apply_direct(interp, "shen.newpv", &[__t3779])?
+                                                                                                let __t3793 = v_V5614.clone();
+                                                                                                rt::apply_direct(interp, "shen.newpv", &[__t3793])?
                                                                                             };
                                                                                             {
-                                                                                                let __t3780 = v_V5614.clone();
-                                                                                                let __t3803 = { let v_W5658 = { let __t3781 = v_V5614.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3781])? }; { let __t3782 = v_V5614.clone(); let __t3802 = { let __t3798 = v_W5625.clone(); let __t3799 = { let __t3789 = { let __t3783 = v_W5655.clone(); let __t3788 = { let __t3784 = v_W5656.clone(); let __t3787 = { let __t3785 = v_W5657.clone(); let __t3786 = Value::nil(); rt::cons(&__t3785, &__t3786) }; rt::cons(&__t3784, &__t3787) }; rt::cons(&__t3783, &__t3788) }; let __t3790 = v_W5658.clone(); rt::cons(&__t3789, &__t3790) }; let __t3800 = v_V5614.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3798, __t3799, __t3800])?; let __t3801 = { let __t3796 = { let __t3794 = { let __t3792 = { let __t3791 = v_W5655.clone(); rt::apply_value(interp, v_W5626.clone(), &[__t3791])? }; let __t3793 = v_W5656.clone(); rt::apply_value(interp, __t3792, &[__t3793])? }; let __t3795 = v_W5657.clone(); rt::apply_value(interp, __t3794, &[__t3795])? }; let __t3797 = v_W5658.clone(); rt::apply_value(interp, __t3796, &[__t3797])? }; if rt::is_truthy(interp, &rt::eq(&__t3801, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3798, __t3800, __t3801])? } else { __t3801 } }; rt::apply_direct(interp, "shen.gc", &[__t3782, __t3802])? } };
-                                                                                                rt::apply_direct(interp, "shen.gc", &[__t3780, __t3803])?
+                                                                                                let __t3794 = v_V5614.clone();
+                                                                                                let __t3817 = { let v_W5658 = { let __t3795 = v_V5614.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3795])? }; { let __t3796 = v_V5614.clone(); let __t3816 = { let __t3812 = v_W5625.clone(); let __t3813 = { let __t3803 = { let __t3797 = v_W5655.clone(); let __t3802 = { let __t3798 = v_W5656.clone(); let __t3801 = { let __t3799 = v_W5657.clone(); let __t3800 = Value::nil(); rt::cons(&__t3799, &__t3800) }; rt::cons(&__t3798, &__t3801) }; rt::cons(&__t3797, &__t3802) }; let __t3804 = v_W5658.clone(); rt::cons(&__t3803, &__t3804) }; let __t3814 = v_V5614.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3812, __t3813, __t3814])?; let __t3815 = { let __t3810 = { let __t3808 = { let __t3806 = { let __t3805 = v_W5655.clone(); rt::apply_value(interp, v_W5626.clone(), &[__t3805])? }; let __t3807 = v_W5656.clone(); rt::apply_value(interp, __t3806, &[__t3807])? }; let __t3809 = v_W5657.clone(); rt::apply_value(interp, __t3808, &[__t3809])? }; let __t3811 = v_W5658.clone(); rt::apply_value(interp, __t3810, &[__t3811])? }; if rt::is_truthy(interp, &rt::eq(&__t3815, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3812, __t3814, __t3815])? } else { __t3815 } }; rt::apply_direct(interp, "shen.gc", &[__t3796, __t3816])? } };
+                                                                                                rt::apply_direct(interp, "shen.gc", &[__t3794, __t3817])?
                                                                                             }
                                                                                         };
-                                                                                        rt::apply_direct(interp, "shen.gc", &[__t3778, __t3804])?
+                                                                                        rt::apply_direct(interp, "shen.gc", &[__t3792, __t3818])?
                                                                                     }
                                                                                 };
                                                                                 rt::apply_direct(
                                                                                     interp,
                                                                                     "shen.gc",
                                                                                     &[
-                                                                                        __t3776,
-                                                                                        __t3805,
+                                                                                        __t3790,
+                                                                                        __t3819,
                                                                                     ],
                                                                                 )?
                                                                             });
@@ -9941,118 +10048,118 @@ pub fn aot_shen_x2e_t_x2a__x2d_correct(interp: &mut Interp, args: &[Value]) -> S
     loop {
         {
             let v_W5666 = {
-                let __t3806 = v_V5664.clone();
-                let __t3807 = Value::int(1i64);
-                rt::add(&__t3806, &__t3807)?
+                let __t3820 = v_V5664.clone();
+                let __t3821 = Value::int(1i64);
+                rt::add(&__t3820, &__t3821)?
             };
             {
                 let v_W5667 = {
-                    let __t3867 = {
-                        let __t3808 = v_V5663.clone();
-                        rt::apply_direct(interp, "shen.unlocked?", &[__t3808])?
+                    let __t3881 = {
+                        let __t3822 = v_V5663.clone();
+                        rt::apply_direct(interp, "shen.unlocked?", &[__t3822])?
                     };
-                    if rt::is_truthy(interp, &__t3867)? {
+                    if rt::is_truthy(interp, &__t3881)? {
                         {
                             let v_W5668 = {
-                                let __t3809 = v_V5659.clone();
-                                let __t3810 = v_V5662.clone();
-                                rt::apply_direct(interp, "shen.lazyderef", &[__t3809, __t3810])?
+                                let __t3823 = v_V5659.clone();
+                                let __t3824 = v_V5662.clone();
+                                rt::apply_direct(interp, "shen.lazyderef", &[__t3823, __t3824])?
                             };
                             {
-                                let __t3866 = {
-                                    let __t3811 = v_W5668.clone();
-                                    rt::is_cons(&__t3811)
+                                let __t3880 = {
+                                    let __t3825 = v_W5668.clone();
+                                    rt::is_cons(&__t3825)
                                 };
-                                if rt::is_truthy(interp, &__t3866)? {
+                                if rt::is_truthy(interp, &__t3880)? {
                                     {
                                         let v_W5669 = {
-                                            let __t3813 = {
-                                                let __t3812 = v_W5668.clone();
-                                                rt::hd(&__t3812)?
+                                            let __t3827 = {
+                                                let __t3826 = v_W5668.clone();
+                                                rt::hd(&__t3826)?
                                             };
-                                            let __t3814 = v_V5662.clone();
+                                            let __t3828 = v_V5662.clone();
                                             rt::apply_direct(
                                                 interp,
                                                 "shen.lazyderef",
-                                                &[__t3813, __t3814],
+                                                &[__t3827, __t3828],
                                             )?
                                         };
                                         {
-                                            let __t3865 = Value::bool(
+                                            let __t3879 = Value::bool(
                                                 (v_W5669.clone()).as_sym()
                                                     == Some(interp.intern_static("where")),
                                             );
-                                            if rt::is_truthy(interp, &__t3865)? {
+                                            if rt::is_truthy(interp, &__t3879)? {
                                                 {
                                                     let v_W5670 = {
-                                                        let __t3816 = {
-                                                            let __t3815 = v_W5668.clone();
-                                                            rt::tl(&__t3815)?
+                                                        let __t3830 = {
+                                                            let __t3829 = v_W5668.clone();
+                                                            rt::tl(&__t3829)?
                                                         };
-                                                        let __t3817 = v_V5662.clone();
+                                                        let __t3831 = v_V5662.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.lazyderef",
-                                                            &[__t3816, __t3817],
+                                                            &[__t3830, __t3831],
                                                         )?
                                                     };
                                                     {
-                                                        let __t3864 = {
-                                                            let __t3818 = v_W5670.clone();
-                                                            rt::is_cons(&__t3818)
+                                                        let __t3878 = {
+                                                            let __t3832 = v_W5670.clone();
+                                                            rt::is_cons(&__t3832)
                                                         };
-                                                        if rt::is_truthy(interp, &__t3864)? {
+                                                        if rt::is_truthy(interp, &__t3878)? {
                                                             {
                                                                 let v_W5671 = {
-                                                                    let __t3819 = v_W5670.clone();
-                                                                    rt::hd(&__t3819)?
+                                                                    let __t3833 = v_W5670.clone();
+                                                                    rt::hd(&__t3833)?
                                                                 };
                                                                 {
                                                                     let v_W5672 = {
-                                                                        let __t3821 = {
-                                                                            let __t3820 =
+                                                                        let __t3835 = {
+                                                                            let __t3834 =
                                                                                 v_W5670.clone();
-                                                                            rt::tl(&__t3820)?
+                                                                            rt::tl(&__t3834)?
                                                                         };
-                                                                        let __t3822 =
+                                                                        let __t3836 =
                                                                             v_V5662.clone();
                                                                         rt::apply_direct(
                                                                             interp,
                                                                             "shen.lazyderef",
-                                                                            &[__t3821, __t3822],
+                                                                            &[__t3835, __t3836],
                                                                         )?
                                                                     };
                                                                     {
-                                                                        let __t3863 = {
-                                                                            let __t3823 =
+                                                                        let __t3877 = {
+                                                                            let __t3837 =
                                                                                 v_W5672.clone();
-                                                                            rt::is_cons(&__t3823)
+                                                                            rt::is_cons(&__t3837)
                                                                         };
                                                                         if rt::is_truthy(
-                                                                            interp, &__t3863,
+                                                                            interp, &__t3877,
                                                                         )? {
                                                                             {
                                                                                 let v_W5673 = {
-                                                                                    let __t3824 =
+                                                                                    let __t3838 =
                                                                                         v_W5672
                                                                                             .clone(
                                                                                             );
                                                                                     rt::hd(
-                                                                                        &__t3824,
+                                                                                        &__t3838,
                                                                                     )?
                                                                                 };
                                                                                 {
                                                                                     let v_W5674 = {
-                                                                                        let __t3826 = {
-                                                                                            let __t3825 = v_W5672.clone();
-                                                                                            rt::tl(&__t3825)?
+                                                                                        let __t3840 = {
+                                                                                            let __t3839 = v_W5672.clone();
+                                                                                            rt::tl(&__t3839)?
                                                                                         };
-                                                                                        let __t3827 = v_V5662.clone();
-                                                                                        rt::apply_direct(interp, "shen.lazyderef", &[__t3826, __t3827])?
+                                                                                        let __t3841 = v_V5662.clone();
+                                                                                        rt::apply_direct(interp, "shen.lazyderef", &[__t3840, __t3841])?
                                                                                     };
                                                                                     {
-                                                                                        let __t3862 = Value::bool((v_W5674.clone()).is_nil());
-                                                                                        if rt::is_truthy(interp, &__t3862)? { { let v_W5675 = { let __t3828 = v_V5662.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3828])? }; { let __t3829 = v_V5662.clone(); let __t3861 = { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let _ = v_V5662.clone(); let __t3860 = v_V5663.clone(); let __n = v_W5666.clone(); let __t3859 = { let __t3855 = v_W5675.clone(); let __t3856 = { let __t3830 = v_W5671.clone(); aot_shen_x2e_curry(interp, &[__t3830])? }; let __t3857 = v_V5662.clone(); let _ = v_V5663.clone(); let _ = v_W5666.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3855, __t3856, __t3857])?; let __t3858 = { let __t3831 = v_W5675.clone(); let __t3832 = Value::sym(interp.intern_static("boolean")); let __t3833 = v_V5661.clone(); let __t3834 = v_V5662.clone(); let __t3835 = v_V5663.clone(); let __t3836 = v_W5666.clone(); let __t3854 = { let v_V5660 = v_V5660.clone(); let v_V5661 = v_V5661.clone(); let v_V5662 = v_V5662.clone(); let v_V5663 = v_V5663.clone(); let v_V5665 = v_V5665.clone(); let v_W5666 = v_W5666.clone(); let v_W5673 = v_W5673.clone(); let v_W5675 = v_W5675.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let _ = v_V5662.clone(); let __t3853 = v_V5663.clone(); let __n = v_W5666.clone(); let __t3852 = { let __t3837 = v_W5673.clone(); let __t3838 = v_V5660.clone(); let __t3847 = { let __t3845 = { let __t3839 = v_W5675.clone(); let __t3844 = { let __t3840 = Value::sym(interp.intern_static(":")); let __t3843 = { let __t3841 = Value::sym(interp.intern_static("verified")); let __t3842 = Value::nil(); rt::cons(&__t3841, &__t3842) }; rt::cons(&__t3840, &__t3843) }; rt::cons(&__t3839, &__t3844) }; let __t3846 = v_V5661.clone(); rt::cons(&__t3845, &__t3846) }; let __t3848 = v_V5662.clone(); let __t3849 = v_V5663.clone(); let __t3850 = v_W5666.clone(); let __t3851 = v_V5665.clone(); aot_shen_x2e_t_x2a__x2d_correct(interp, &[__t3837, __t3838, __t3847, __t3848, __t3849, __t3850, __t3851])? }; if rt::is_truthy(interp, &rt::eq(&__t3852, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t3853])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t3853])?; } } __t3852 }), vec![v_V5660, v_V5661, v_V5662, v_V5663, v_V5665, v_W5666, v_W5673, v_W5675], interp) }; aot_shen_x2e_system_x2d_S_x2d_h(interp, &[__t3831, __t3832, __t3833, __t3834, __t3835, __t3836, __t3854])? }; if rt::is_truthy(interp, &rt::eq(&__t3858, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3855, __t3857, __t3858])? } else { __t3858 } }; if rt::is_truthy(interp, &rt::eq(&__t3859, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t3860])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t3860])?; } } __t3859 } }; rt::apply_direct(interp, "shen.gc", &[__t3829, __t3861])? } } } else { Value::bool(false) }
+                                                                                        let __t3876 = Value::bool((v_W5674.clone()).is_nil());
+                                                                                        if rt::is_truthy(interp, &__t3876)? { { let v_W5675 = { let __t3842 = v_V5662.clone(); rt::apply_direct(interp, "shen.newpv", &[__t3842])? }; { let __t3843 = v_V5662.clone(); let __t3875 = { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; { let _ = v_V5662.clone(); let __t3874 = v_V5663.clone(); let __n = v_W5666.clone(); let __t3873 = { let __t3869 = v_W5675.clone(); let __t3870 = { let __t3844 = v_W5671.clone(); aot_shen_x2e_curry(interp, &[__t3844])? }; let __t3871 = v_V5662.clone(); let _ = v_V5663.clone(); let _ = v_W5666.clone(); let _ = rt::apply_direct(interp, "shen.bindv", &[__t3869, __t3870, __t3871])?; let __t3872 = { let __t3845 = v_W5675.clone(); let __t3846 = Value::sym(interp.intern_static("boolean")); let __t3847 = v_V5661.clone(); let __t3848 = v_V5662.clone(); let __t3849 = v_V5663.clone(); let __t3850 = v_W5666.clone(); let __t3868 = { let v_V5660 = v_V5660.clone(); let v_V5661 = v_V5661.clone(); let v_V5662 = v_V5662.clone(); let v_V5663 = v_V5663.clone(); let v_V5665 = v_V5665.clone(); let v_W5666 = v_W5666.clone(); let v_W5673 = v_W5673.clone(); let v_W5675 = v_W5675.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let _ = v_V5662.clone(); let __t3867 = v_V5663.clone(); let __n = v_W5666.clone(); let __t3866 = { let __t3851 = v_W5673.clone(); let __t3852 = v_V5660.clone(); let __t3861 = { let __t3859 = { let __t3853 = v_W5675.clone(); let __t3858 = { let __t3854 = Value::sym(interp.intern_static(":")); let __t3857 = { let __t3855 = Value::sym(interp.intern_static("verified")); let __t3856 = Value::nil(); rt::cons(&__t3855, &__t3856) }; rt::cons(&__t3854, &__t3857) }; rt::cons(&__t3853, &__t3858) }; let __t3860 = v_V5661.clone(); rt::cons(&__t3859, &__t3860) }; let __t3862 = v_V5662.clone(); let __t3863 = v_V5663.clone(); let __t3864 = v_W5666.clone(); let __t3865 = v_V5665.clone(); aot_shen_x2e_t_x2a__x2d_correct(interp, &[__t3851, __t3852, __t3861, __t3862, __t3863, __t3864, __t3865])? }; if rt::is_truthy(interp, &rt::eq(&__t3866, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t3867])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t3867])?; } } __t3866 }), vec![v_V5660, v_V5661, v_V5662, v_V5663, v_V5665, v_W5666, v_W5673, v_W5675], interp) }; aot_shen_x2e_system_x2d_S_x2d_h(interp, &[__t3845, __t3846, __t3847, __t3848, __t3849, __t3850, __t3868])? }; if rt::is_truthy(interp, &rt::eq(&__t3872, &Value::bool(false)))? { rt::apply_direct(interp, "shen.unwind", &[__t3869, __t3871, __t3872])? } else { __t3872 } }; if rt::is_truthy(interp, &rt::eq(&__t3873, &Value::bool(false)))? { let __u = rt::apply_direct(interp, "shen.unlocked?", &[__t3874])?; if rt::is_truthy(interp, &__u)? { let _ = rt::apply_direct(interp, "shen.lock", &[__n, __t3874])?; } } __t3873 } }; rt::apply_direct(interp, "shen.gc", &[__t3843, __t3875])? } } } else { Value::bool(false) }
                                                                                     }
                                                                                 }
                                                                             }
@@ -10082,40 +10189,40 @@ pub fn aot_shen_x2e_t_x2a__x2d_correct(interp: &mut Interp, args: &[Value]) -> S
                     }
                 };
                 {
-                    let __t3870 = {
-                        let __t3868 = v_W5667.clone();
-                        let __t3869 = Value::bool(false);
-                        rt::eq(&__t3868, &__t3869)
+                    let __t3884 = {
+                        let __t3882 = v_W5667.clone();
+                        let __t3883 = Value::bool(false);
+                        rt::eq(&__t3882, &__t3883)
                     };
-                    if match rt::is_truthy(interp, &__t3870) {
+                    if match rt::is_truthy(interp, &__t3884) {
                         Ok(b) => b,
                         Err(e) => break Err(e),
                     } {
                         {
                             let v_W5676 = {
-                                let __t3880 = {
-                                    let __t3871 = v_V5663.clone();
-                                    rt::apply_direct(interp, "shen.unlocked?", &[__t3871])?
+                                let __t3894 = {
+                                    let __t3885 = v_V5663.clone();
+                                    rt::apply_direct(interp, "shen.unlocked?", &[__t3885])?
                                 };
-                                if rt::is_truthy(interp, &__t3880)? {
+                                if rt::is_truthy(interp, &__t3894)? {
                                     {
                                         let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? };
                                         {
-                                            let __t3873 = {
-                                                let __t3872 = v_V5659.clone();
-                                                aot_shen_x2e_curry(interp, &[__t3872])?
+                                            let __t3887 = {
+                                                let __t3886 = v_V5659.clone();
+                                                aot_shen_x2e_curry(interp, &[__t3886])?
                                             };
-                                            let __t3874 = v_V5660.clone();
-                                            let __t3875 = v_V5661.clone();
-                                            let __t3876 = v_V5662.clone();
-                                            let __t3877 = v_V5663.clone();
-                                            let __t3878 = v_W5666.clone();
-                                            let __t3879 = v_V5665.clone();
+                                            let __t3888 = v_V5660.clone();
+                                            let __t3889 = v_V5661.clone();
+                                            let __t3890 = v_V5662.clone();
+                                            let __t3891 = v_V5663.clone();
+                                            let __t3892 = v_W5666.clone();
+                                            let __t3893 = v_V5665.clone();
                                             aot_shen_x2e_system_x2d_S_x2d_h(
                                                 interp,
                                                 &[
-                                                    __t3873, __t3874, __t3875, __t3876, __t3877,
-                                                    __t3878, __t3879,
+                                                    __t3887, __t3888, __t3889, __t3890, __t3891,
+                                                    __t3892, __t3893,
                                                 ],
                                             )?
                                         }
@@ -10125,22 +10232,22 @@ pub fn aot_shen_x2e_t_x2a__x2d_correct(interp: &mut Interp, args: &[Value]) -> S
                                 }
                             };
                             {
-                                let __t3883 = {
-                                    let __t3881 = v_W5676.clone();
-                                    let __t3882 = Value::bool(false);
-                                    rt::eq(&__t3881, &__t3882)
+                                let __t3897 = {
+                                    let __t3895 = v_W5676.clone();
+                                    let __t3896 = Value::bool(false);
+                                    rt::eq(&__t3895, &__t3896)
                                 };
-                                if match rt::is_truthy(interp, &__t3883) {
+                                if match rt::is_truthy(interp, &__t3897) {
                                     Ok(b) => b,
                                     Err(e) => break Err(e),
                                 } {
                                     break Ok({
-                                        let __t3884 = v_V5663.clone();
-                                        let __t3885 = v_W5666.clone();
+                                        let __t3898 = v_V5663.clone();
+                                        let __t3899 = v_W5666.clone();
                                         rt::apply_direct(
                                             interp,
                                             "shen.unlock",
-                                            &[__t3884, __t3885],
+                                            &[__t3898, __t3899],
                                         )?
                                     });
                                 } else {
@@ -10190,33 +10297,33 @@ pub fn aot_shen_x2e_t_x2a__x2d_integrity(interp: &mut Interp, args: &[Value]) ->
     loop {
         {
             let v_W5685 = {
-                let __t3896 = {
-                    let __t3886 = v_V5682.clone();
-                    rt::apply_direct(interp, "shen.unlocked?", &[__t3886])?
+                let __t3910 = {
+                    let __t3900 = v_V5682.clone();
+                    rt::apply_direct(interp, "shen.unlocked?", &[__t3900])?
                 };
-                if rt::is_truthy(interp, &__t3896)? {
+                if rt::is_truthy(interp, &__t3910)? {
                     {
                         let v_W5686 = {
-                            let __t3887 = v_V5677.clone();
-                            let __t3888 = v_V5681.clone();
-                            rt::apply_direct(interp, "shen.lazyderef", &[__t3887, __t3888])?
+                            let __t3901 = v_V5677.clone();
+                            let __t3902 = v_V5681.clone();
+                            rt::apply_direct(interp, "shen.lazyderef", &[__t3901, __t3902])?
                         };
                         {
-                            let __t3895 = Value::bool((v_W5686.clone()).is_nil());
-                            if rt::is_truthy(interp, &__t3895)? {
+                            let __t3909 = Value::bool((v_W5686.clone()).is_nil());
+                            if rt::is_truthy(interp, &__t3909)? {
                                 {
                                     let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? };
                                     {
-                                        let __t3889 = v_V5678.clone();
-                                        let __t3890 = v_V5680.clone();
-                                        let __t3891 = v_V5681.clone();
-                                        let __t3892 = v_V5682.clone();
-                                        let __t3893 = v_V5683.clone();
-                                        let __t3894 = v_V5684.clone();
+                                        let __t3903 = v_V5678.clone();
+                                        let __t3904 = v_V5680.clone();
+                                        let __t3905 = v_V5681.clone();
+                                        let __t3906 = v_V5682.clone();
+                                        let __t3907 = v_V5683.clone();
+                                        let __t3908 = v_V5684.clone();
                                         rt::apply_direct(
                                             interp,
                                             "is!",
-                                            &[__t3889, __t3890, __t3891, __t3892, __t3893, __t3894],
+                                            &[__t3903, __t3904, __t3905, __t3906, __t3907, __t3908],
                                         )?
                                     }
                                 }
@@ -10230,115 +10337,115 @@ pub fn aot_shen_x2e_t_x2a__x2d_integrity(interp: &mut Interp, args: &[Value]) ->
                 }
             };
             {
-                let __t3899 = {
-                    let __t3897 = v_W5685.clone();
-                    let __t3898 = Value::bool(false);
-                    rt::eq(&__t3897, &__t3898)
+                let __t3913 = {
+                    let __t3911 = v_W5685.clone();
+                    let __t3912 = Value::bool(false);
+                    rt::eq(&__t3911, &__t3912)
                 };
-                if match rt::is_truthy(interp, &__t3899) {
+                if match rt::is_truthy(interp, &__t3913) {
                     Ok(b) => b,
                     Err(e) => break Err(e),
                 } {
                     {
-                        let __t3901 = {
-                            let __t3900 = v_V5682.clone();
-                            rt::apply_direct(interp, "shen.unlocked?", &[__t3900])?
+                        let __t3915 = {
+                            let __t3914 = v_V5682.clone();
+                            rt::apply_direct(interp, "shen.unlocked?", &[__t3914])?
                         };
-                        if match rt::is_truthy(interp, &__t3901) {
+                        if match rt::is_truthy(interp, &__t3915) {
                             Ok(b) => b,
                             Err(e) => break Err(e),
                         } {
                             {
                                 let v_W5687 = {
-                                    let __t3902 = v_V5677.clone();
-                                    let __t3903 = v_V5681.clone();
-                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3902, __t3903])?
+                                    let __t3916 = v_V5677.clone();
+                                    let __t3917 = v_V5681.clone();
+                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3916, __t3917])?
                                 };
                                 {
-                                    let __t3905 = {
-                                        let __t3904 = v_W5687.clone();
-                                        rt::is_cons(&__t3904)
+                                    let __t3919 = {
+                                        let __t3918 = v_W5687.clone();
+                                        rt::is_cons(&__t3918)
                                     };
-                                    if match rt::is_truthy(interp, &__t3905) {
+                                    if match rt::is_truthy(interp, &__t3919) {
                                         Ok(b) => b,
                                         Err(e) => break Err(e),
                                     } {
                                         {
                                             let v_W5688 = {
-                                                let __t3906 = v_W5687.clone();
-                                                rt::hd(&__t3906)?
+                                                let __t3920 = v_W5687.clone();
+                                                rt::hd(&__t3920)?
                                             };
                                             {
                                                 let v_W5689 = {
-                                                    let __t3907 = v_W5687.clone();
-                                                    rt::tl(&__t3907)?
+                                                    let __t3921 = v_W5687.clone();
+                                                    rt::tl(&__t3921)?
                                                 };
                                                 {
                                                     let v_W5690 = {
-                                                        let __t3908 = v_V5678.clone();
-                                                        let __t3909 = v_V5681.clone();
+                                                        let __t3922 = v_V5678.clone();
+                                                        let __t3923 = v_V5681.clone();
                                                         rt::apply_direct(
                                                             interp,
                                                             "shen.lazyderef",
-                                                            &[__t3908, __t3909],
+                                                            &[__t3922, __t3923],
                                                         )?
                                                     };
                                                     {
-                                                        let __t3911 = {
-                                                            let __t3910 = v_W5690.clone();
-                                                            rt::is_cons(&__t3910)
+                                                        let __t3925 = {
+                                                            let __t3924 = v_W5690.clone();
+                                                            rt::is_cons(&__t3924)
                                                         };
-                                                        if match rt::is_truthy(interp, &__t3911) {
+                                                        if match rt::is_truthy(interp, &__t3925) {
                                                             Ok(b) => b,
                                                             Err(e) => break Err(e),
                                                         } {
                                                             {
                                                                 let v_W5691 = {
-                                                                    let __t3912 = v_W5690.clone();
-                                                                    rt::hd(&__t3912)?
+                                                                    let __t3926 = v_W5690.clone();
+                                                                    rt::hd(&__t3926)?
                                                                 };
                                                                 {
                                                                     let v_W5692 = {
-                                                                        let __t3914 = {
-                                                                            let __t3913 =
+                                                                        let __t3928 = {
+                                                                            let __t3927 =
                                                                                 v_W5690.clone();
-                                                                            rt::tl(&__t3913)?
+                                                                            rt::tl(&__t3927)?
                                                                         };
-                                                                        let __t3915 =
+                                                                        let __t3929 =
                                                                             v_V5681.clone();
                                                                         rt::apply_direct(
                                                                             interp,
                                                                             "shen.lazyderef",
-                                                                            &[__t3914, __t3915],
+                                                                            &[__t3928, __t3929],
                                                                         )?
                                                                     };
                                                                     {
-                                                                        let __t3917 = {
-                                                                            let __t3916 =
+                                                                        let __t3931 = {
+                                                                            let __t3930 =
                                                                                 v_W5692.clone();
-                                                                            rt::is_cons(&__t3916)
+                                                                            rt::is_cons(&__t3930)
                                                                         };
                                                                         if match rt::is_truthy(
-                                                                            interp, &__t3917,
+                                                                            interp, &__t3931,
                                                                         ) {
                                                                             Ok(b) => b,
                                                                             Err(e) => break Err(e),
                                                                         } {
                                                                             {
                                                                                 let v_W5693 = {
-                                                                                    let __t3919 = {
-                                                                                        let __t3918 = v_W5692.clone();
-                                                                                        rt::hd(&__t3918)?
+                                                                                    let __t3933 = {
+                                                                                        let __t3932 = v_W5692.clone();
+                                                                                        rt::hd(&__t3932)?
                                                                                     };
-                                                                                    let __t3920 =
+                                                                                    let __t3934 =
                                                                                         v_V5681
                                                                                             .clone(
                                                                                             );
-                                                                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3919, __t3920])?
+                                                                                    rt::apply_direct(interp, "shen.lazyderef", &[__t3933, __t3934])?
                                                                                 };
                                                                                 {
-                                                                                    let __t3921 = Value::bool((v_W5693.clone()).as_sym() == Some(interp.intern_static("-->")));
-                                                                                    if match rt::is_truthy(interp, &__t3921) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5694 = { let __t3923 = { let __t3922 = v_W5692.clone(); rt::tl(&__t3922)? }; let __t3924 = v_V5681.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3923, __t3924])? }; { let __t3926 = { let __t3925 = v_W5694.clone(); rt::is_cons(&__t3925) }; if match rt::is_truthy(interp, &__t3926) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5695 = { let __t3927 = v_W5694.clone(); rt::hd(&__t3927)? }; { let v_W5696 = { let __t3929 = { let __t3928 = v_W5694.clone(); rt::tl(&__t3928)? }; let __t3930 = v_V5681.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3929, __t3930])? }; { let __t3931 = Value::bool((v_W5696.clone()).is_nil()); if match rt::is_truthy(interp, &__t3931) { Ok(b) => b, Err(e) => break Err(e), } { { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; break Ok({ let __t3932 = v_W5688.clone(); let __t3933 = v_W5691.clone(); let __t3934 = v_V5679.clone(); let __t3935 = v_V5681.clone(); let __t3936 = v_V5682.clone(); let __t3937 = v_V5683.clone(); let __t3946 = { let v_V5679 = v_V5679.clone(); let v_V5680 = v_V5680.clone(); let v_V5681 = v_V5681.clone(); let v_V5682 = v_V5682.clone(); let v_V5683 = v_V5683.clone(); let v_V5684 = v_V5684.clone(); let v_W5689 = v_W5689.clone(); let v_W5695 = v_W5695.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let __t3938 = v_W5689.clone(); let __t3939 = v_W5695.clone(); let __t3940 = v_V5679.clone(); let __t3941 = v_V5680.clone(); let __t3942 = v_V5681.clone(); let __t3943 = v_V5682.clone(); let __t3944 = v_V5683.clone(); let __t3945 = v_V5684.clone(); aot_shen_x2e_t_x2a__x2d_integrity(interp, &[__t3938, __t3939, __t3940, __t3941, __t3942, __t3943, __t3944, __t3945])? }), vec![v_V5679, v_V5680, v_V5681, v_V5682, v_V5683, v_V5684, v_W5689, v_W5695], interp) }; aot_shen_x2e_system_x2d_S_x2d_h(interp, &[__t3932, __t3933, __t3934, __t3935, __t3936, __t3937, __t3946])? }); } } else { break Ok(Value::bool(false)); } } } } } else { break Ok(Value::bool(false)); } } } } else { break Ok(Value::bool(false)); }
+                                                                                    let __t3935 = Value::bool((v_W5693.clone()).as_sym() == Some(interp.intern_static("-->")));
+                                                                                    if match rt::is_truthy(interp, &__t3935) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5694 = { let __t3937 = { let __t3936 = v_W5692.clone(); rt::tl(&__t3936)? }; let __t3938 = v_V5681.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3937, __t3938])? }; { let __t3940 = { let __t3939 = v_W5694.clone(); rt::is_cons(&__t3939) }; if match rt::is_truthy(interp, &__t3940) { Ok(b) => b, Err(e) => break Err(e), } { { let v_W5695 = { let __t3941 = v_W5694.clone(); rt::hd(&__t3941)? }; { let v_W5696 = { let __t3943 = { let __t3942 = v_W5694.clone(); rt::tl(&__t3942)? }; let __t3944 = v_V5681.clone(); rt::apply_direct(interp, "shen.lazyderef", &[__t3943, __t3944])? }; { let __t3945 = Value::bool((v_W5696.clone()).is_nil()); if match rt::is_truthy(interp, &__t3945) { Ok(b) => b, Err(e) => break Err(e), } { { let _ = { rt::apply_direct(interp, "shen.incinfs", &[])? }; break Ok({ let __t3946 = v_W5688.clone(); let __t3947 = v_W5691.clone(); let __t3948 = v_V5679.clone(); let __t3949 = v_V5681.clone(); let __t3950 = v_V5682.clone(); let __t3951 = v_V5683.clone(); let __t3960 = { let v_V5679 = v_V5679.clone(); let v_V5680 = v_V5680.clone(); let v_V5681 = v_V5681.clone(); let v_V5682 = v_V5682.clone(); let v_V5683 = v_V5683.clone(); let v_V5684 = v_V5684.clone(); let v_W5689 = v_W5689.clone(); let v_W5695 = v_W5695.clone(); rt::make_aot_closure("<freeze>", 0, move |interp, _args| Ok({ let __t3952 = v_W5689.clone(); let __t3953 = v_W5695.clone(); let __t3954 = v_V5679.clone(); let __t3955 = v_V5680.clone(); let __t3956 = v_V5681.clone(); let __t3957 = v_V5682.clone(); let __t3958 = v_V5683.clone(); let __t3959 = v_V5684.clone(); aot_shen_x2e_t_x2a__x2d_integrity(interp, &[__t3952, __t3953, __t3954, __t3955, __t3956, __t3957, __t3958, __t3959])? }), vec![v_V5679, v_V5680, v_V5681, v_V5682, v_V5683, v_V5684, v_W5689, v_W5695], interp) }; aot_shen_x2e_system_x2d_S_x2d_h(interp, &[__t3946, __t3947, __t3948, __t3949, __t3950, __t3951, __t3960])? }); } } else { break Ok(Value::bool(false)); } } } } } else { break Ok(Value::bool(false)); } } } } else { break Ok(Value::bool(false)); }
                                                                                 }
                                                                             }
                                                                         } else {
@@ -10391,25 +10498,25 @@ pub fn aot_shen_x2e_freshterm_x3f_(interp: &mut Interp, args: &[Value]) -> ShenR
     #[allow(clippy::never_loop)]
     loop {
         {
-            let __t3948 = {
-                let __t3947 = v_V5697.clone();
-                rt::is_absvector(&__t3947)
+            let __t3962 = {
+                let __t3961 = v_V5697.clone();
+                rt::is_absvector(&__t3961)
             };
-            if !match rt::is_truthy(interp, &__t3948) {
+            if !match rt::is_truthy(interp, &__t3962) {
                 Ok(b) => b,
                 Err(e) => break Err(e),
             } {
                 break Ok(Value::bool(false));
             } else {
                 {
-                    let __t3951 = {
-                        let __t3950 = {
-                            let __t3949 = v_V5697.clone();
-                            rt::is_string(&__t3949)
+                    let __t3965 = {
+                        let __t3964 = {
+                            let __t3963 = v_V5697.clone();
+                            rt::is_string(&__t3963)
                         };
-                        rt::not(interp, &__t3950)?
+                        rt::not(interp, &__t3964)?
                     };
-                    if !match rt::is_truthy(interp, &__t3951) {
+                    if !match rt::is_truthy(interp, &__t3965) {
                         Ok(b) => b,
                         Err(e) => break Err(e),
                     } {
@@ -10417,9 +10524,9 @@ pub fn aot_shen_x2e_freshterm_x3f_(interp: &mut Interp, args: &[Value]) -> ShenR
                     } else {
                         break Ok(Value::bool(
                             ({
-                                let __t3952 = v_V5697.clone();
-                                let __t3953 = Value::int(0i64);
-                                rt::address_ref(&__t3952, &__t3953)?
+                                let __t3966 = v_V5697.clone();
+                                let __t3967 = Value::int(0i64);
+                                rt::address_ref(&__t3966, &__t3967)?
                             })
                             .as_sym()
                                 == Some(interp.intern_static("shen.print-freshterm")),
@@ -10463,11 +10570,13 @@ pub fn install(interp: &mut Interp) {
     install_shen_x2e_rdecons(interp);
     install_shen_x2e_primitive(interp);
     install_shen_x2e_by_x2d_hypothesis(interp);
+    install_shen_x2e_by_x2d_hypothesis_x2d_h(interp);
     install_shen_x2e_lookupsig(interp);
     install_shen_x2e_sigf(interp);
     install_shen_x2e_freshterm(interp);
     install_shen_x2e_print_x2d_freshterm(interp);
     install_shen_x2e_search_x2d_user_x2d_datatypes(interp);
+    install_shen_x2e_search_x2d_user_x2d_datatypes_x2d_h(interp);
     install_shen_x2e_l_x2d_rules(interp);
     install_shen_x2e_t_x2a_(interp);
     install_shen_x2e_sigxrules(interp);
