@@ -19,6 +19,7 @@ fn kernel_klambda_dir() -> PathBuf {
     p.pop(); // workspace root
     p.push("kernel");
     p.push("klambda");
+    p.push(shen_rust::interp::boot::COMPILED_KERNEL);
     p
 }
 
@@ -49,13 +50,17 @@ fn version_global_is_set() {
     let mut interp = fresh_booted();
     let v = eval(&mut interp, "(value *version*)");
     if let Some(s) = v.as_str() {
-        assert_eq!(s, "43.4");
+        assert_eq!(s, shen_rust::interp::boot::COMPILED_KERNEL);
     } else {
         panic!("expected string, got {v:?}");
     }
     // `(version)` reports the ShenOSKernel release set by `init.kl`.
     let v = eval(&mut interp, "(version)");
-    assert_eq!(v.as_str(), Some("43.4"), "(version) = {v:?}");
+    assert_eq!(
+        v.as_str(),
+        Some(shen_rust::interp::boot::COMPILED_KERNEL),
+        "(version) = {v:?}"
+    );
 }
 
 #[test]

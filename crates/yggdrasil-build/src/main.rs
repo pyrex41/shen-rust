@@ -47,6 +47,30 @@ into run_toplevel. needs-eval=true keeps the interpreter feature only.
 --full links the default shen-rust feature set and tree-walks KL at boot
 (the historical builder). Use it to A/B binary size.";
 
+/// The kernel releases this builder is certified for, one per line.
+const KERNEL_VERSIONS: &str = include_str!("../../../kernel/VERSIONS");
+
+fn certified_kernels() -> impl Iterator<Item = &'static str> {
+    KERNEL_VERSIONS
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .filter_map(|l| l.split_whitespace().next())
+}
+
+/// A warning for a manifest from a kernel this port is not certified for.
+/// The shaken slice carries its own kernel, so the build still goes ahead.
+fn kernel_warning(version: &str) -> Option<String> {
+    if certified_kernels().any(|v| v == version) {
+        None
+    } else {
+        Some(format!(
+            "warning: kernel-version {version:?} is not certified (certified: {}); building anyway",
+            certified_kernels().collect::<Vec<_>>().join(", ")
+        ))
+    }
+}
+
 /// Parsed Yggdrasil manifest v2/v3/v4 (`key=value` lines; unknown keys ignored).
 #[derive(Debug, Default)]
 struct Manifest {
@@ -58,6 +82,8 @@ struct Manifest {
     fns: Vec<(String, usize)>,
     /// `needs-eval=true|false`, when the manifest says so.
     needs_eval: Option<bool>,
+    /// `kernel-version=`, when the manifest says so.
+    kernel_version: Option<String>,
     /// `cannot-reach=` capabilities (one per line).
     cannot_reach: Vec<String>,
 }
@@ -97,6 +123,7 @@ fn parse_manifest(path: &Path) -> Result<Manifest, String> {
                 ));
             }
             "kernel" => m.kernel = value.to_string(),
+            "kernel-version" => m.kernel_version = Some(value.to_string()),
             "init" => m.init = value.to_string(),
             "user" => m.users.push(value.to_string()),
             "needs-eval" => {
@@ -122,7 +149,7 @@ fn parse_manifest(path: &Path) -> Result<Manifest, String> {
                     .map_err(|e| format!("bad arity in fn= line {value:?}: {e}"))?;
                 m.fns.push((name.to_string(), arity));
             }
-            // kernel-version, primitive, primitive-optional, global,
+            // primitive, primitive-optional, global,
             // reaches: informational. *stinput*/*stoutput* are always
             // bound by boot. Unknown keys: ignored per contract.
             _ => {}
@@ -273,6 +300,9 @@ fn run() -> Result<(), String> {
     let manifest_path = shaken.join("yggdrasil.manifest.txt");
     let manifest = parse_manifest(&manifest_path)?;
     let aot_only = !full && eval_unreachable(&manifest);
+    if let Some(w) = manifest.kernel_version.as_deref().and_then(kernel_warning) {
+        eprintln!("yggdrasil-build: {w}");
+    }
     if manifest.init != "shen.initialise" {
         // boot_from_kl_source hard-codes shen.initialise (41.x contract).
         return Err(format!("unsupported init function {:?}", manifest.init));
@@ -564,6 +594,40 @@ fn main() -> ExitCode {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn parse(text: &str) -> Result<Manifest, String> {
+        let path = env::temp_dir().join(format!(
+            "yggdrasil-build-test-{}-{:?}.txt",
+            std::process::id(),
+            std::thread::current().id()
+        ));
+        fs::write(&path, text).expect("write manifest");
+        let result = parse_manifest(&path);
+        let _ = fs::remove_file(&path);
+        result
+    }
+
+    #[test]
+    fn certified_kernels_do_not_warn() {
+        for v in ["43.4", "43.7"] {
+            assert_eq!(kernel_warning(v), None, "{v}");
+        }
+    }
+
+    #[test]
+    fn an_uncertified_kernel_warns_and_still_parses() {
+        assert!(kernel_warning("44.0").is_some());
+        let m = parse("manifest-version=4\nkernel-version=44.0\nuser=u.kl\n").expect("parse");
+        assert_eq!(m.kernel_version.as_deref(), Some("44.0"));
+    }
+
+    #[test]
+    fn manifest_version_gate() {
+        for v in ["2", "3", "4"] {
+            assert!(parse(&format!("manifest-version={v}\nuser=u.kl\n")).is_ok());
+        }
+        assert!(parse("manifest-version=5\nuser=u.kl\n").is_err());
+    }
 
     #[test]
     fn cannot_reach_eval_selects_aot_only() {

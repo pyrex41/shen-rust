@@ -2332,33 +2332,49 @@ mod tests {
         p
     }
 
+    fn kernel_versions() -> Vec<String> {
+        std::fs::read_to_string(workspace_root().join("kernel/VERSIONS"))
+            .expect("kernel/VERSIONS")
+            .lines()
+            .map(str::trim)
+            .filter(|l| !l.is_empty() && !l.starts_with('#'))
+            .filter_map(|l| l.split_whitespace().next().map(str::to_string))
+            .collect()
+    }
+
     /// Pin the kernel skip set: with the kernel options, exactly the four
     /// `stlib.initialise-*` defuns of the vendored `stlib.kl` are
-    /// force-skipped across the kernel .kl files. A budget heuristic must
+    /// force-skipped across each kernel's .kl files. A budget heuristic must
     /// never silently change this — the kernel AOT bytes are frozen behind
     /// Gate 6.
     #[test]
     fn kernel_skip_set_is_exactly_the_legacy_four() {
-        let dir = workspace_root().join("kernel").join("klambda");
-        let mut slow_skipped = Vec::new();
-        for entry in std::fs::read_dir(&dir).expect("kernel/klambda") {
-            let path = entry.expect("dir entry").path();
-            if path.extension().and_then(|e| e.to_str()) != Some("kl") {
-                continue;
-            }
-            let src = std::fs::read_to_string(&path).expect("read .kl");
-            let opts = CompileOptions::kernel(path.display().to_string());
-            let (_, report) = compile_kl(&src, &opts).expect("compile");
-            for s in report.skipped {
-                if s.contains("known-slow-to-compile") {
-                    slow_skipped.push(s.split(':').next().unwrap().to_string());
+        for version in kernel_versions() {
+            let dir = workspace_root()
+                .join("kernel")
+                .join("klambda")
+                .join(&version);
+            let mut slow_skipped = Vec::new();
+            for entry in std::fs::read_dir(&dir).expect("kernel/klambda/<version>") {
+                let path = entry.expect("dir entry").path();
+                if path.extension().and_then(|e| e.to_str()) != Some("kl") {
+                    continue;
+                }
+                let src = std::fs::read_to_string(&path).expect("read .kl");
+                let opts = CompileOptions::kernel(path.display().to_string());
+                let (_, report) = compile_kl(&src, &opts).expect("compile");
+                for s in report.skipped {
+                    if s.contains("known-slow-to-compile") {
+                        slow_skipped.push(s.split(':').next().unwrap().to_string());
+                    }
                 }
             }
+            slow_skipped.sort();
+            let mut expected: Vec<String> =
+                KERNEL_SLOW_DEFUNS.iter().map(|s| s.to_string()).collect();
+            expected.sort();
+            assert_eq!(slow_skipped, expected, "kernel {version}");
         }
-        slow_skipped.sort();
-        let mut expected: Vec<String> = KERNEL_SLOW_DEFUNS.iter().map(|s| s.to_string()).collect();
-        expected.sort();
-        assert_eq!(slow_skipped, expected);
     }
 
     /// Captures are emitted in sorted order (the HashSet iteration is
@@ -2394,21 +2410,26 @@ mod tests {
     #[test]
     fn core_kl_defuns_require_install_all_to_call_core() {
         let root = workspace_root();
-        let core_kl =
-            std::fs::read_to_string(root.join("kernel/klambda/core.kl")).expect("core.kl");
-        let core_rs = std::fs::read_to_string(root.join("crates/shen-rust/src/aot/kernel/core.rs"))
+        let aot = root.join("crates/shen-rust/src/aot/kernel");
+        let mod_rs = std::fs::read_to_string(aot.join("mod.rs")).expect("mod.rs");
+        for version in kernel_versions() {
+            let core_kl =
+                std::fs::read_to_string(root.join(format!("kernel/klambda/{version}/core.kl")))
+                    .expect("core.kl");
+            let core_rs = std::fs::read_to_string(
+                aot.join(format!("v{}/core.rs", version.replace('.', "_"))),
+            )
             .expect("core.rs");
-        let mod_rs = std::fs::read_to_string(root.join("crates/shen-rust/src/aot/kernel/mod.rs"))
-            .expect("mod.rs");
-        let defun_count = core_kl.lines().filter(|l| l.starts_with("(defun ")).count();
-        assert!(
-            defun_count >= 50,
-            "core.kl should have ~60 defuns, found {defun_count}"
-        );
-        assert!(
-            core_rs.contains("pub fn install("),
-            "core.rs must expose pub fn install when core.kl has defuns"
-        );
+            let defun_count = core_kl.lines().filter(|l| l.starts_with("(defun ")).count();
+            assert!(
+                defun_count >= 50,
+                "{version} core.kl should have ~60 defuns, found {defun_count}"
+            );
+            assert!(
+                core_rs.contains("pub fn install("),
+                "{version} core.rs must expose pub fn install when core.kl has defuns"
+            );
+        }
         assert!(
             mod_rs
                 .lines()

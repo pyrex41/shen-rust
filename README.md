@@ -7,10 +7,9 @@ with native [AWS Cedar](https://www.cedarpolicy.com/) authorization integration.
 
 Shen is a functional language with an integrated logic engine and an optional,
 very expressive type system (a sequent-calculus theorem prover). `shen-rust`
-boots the community **ShenOSKernel 43.4** (`(version)` = `"43.4"`; upstream
-tag `shen-43.4`; see
-`kernel/klambda/PROVENANCE.md`) and passes its full conformance suite —
-**154 / 154 kernel tests**.
+boots the community **ShenOSKernel 43.7** by default and **43.4** on request
+(see [Selecting the kernel](#selecting-the-kernel) and
+`kernel/klambda/PROVENANCE.md`), and passes each release's kernel tests.
 
 The name follows the Shen-port convention (`shen-cl`, `shen-go`, `shen-ocaml`):
 the engine is `shen-rust`. The name `shen-cedar` is reused for the Shen **+**
@@ -28,7 +27,7 @@ cargo run --release --bin shen-rust
 # Long-running / served mode (enables the bytecode VM — ~2.3× warm)
 cargo run --release --bin shen-rust -- --served
 
-# Run the upstream Shen kernel conformance suite (expect 154/0)
+# Run the upstream Shen kernel conformance suite (expect 0 failures)
 cargo run --release --bin shen-rust -- --kernel-tests
 
 # Standard Shen launcher protocol (extension-launcher.kl), as in shen-cl:
@@ -42,6 +41,36 @@ cargo run --release --bin shen-rust -- --kernel-tests
 #  native pr override ignores *hush* entirely)
 target/release/shen-rust eval -e "(+ 1 2)"
 ```
+
+## Selecting the kernel
+
+`kernel/VERSIONS` lists the vendored ShenOSKernel releases (43.4 and 43.7);
+the last one is the default. `SHEN_KERNEL=<version>` picks another, and an
+unlisted version is an error that names the supported ones.
+
+```sh
+# At build time: this kernel is AOT-compiled and embedded in the binary,
+# and is what boots when SHEN_KERNEL is unset.
+SHEN_KERNEL=43.4 cargo build --release --bin shen-rust
+
+# At run time: boot another vendored kernel's sources. It works, but without
+# the AOT kernel (nor the JIT or tc-cache tiers) it runs interpreted and is
+# much slower; the binary says so on stderr.
+SHEN_KERNEL=43.4 target/release/shen-rust eval -e "(version)"
+
+# All gates for one kernel (CI runs each).
+SHEN_KERNEL=43.4 ./scripts/gates.sh
+```
+
+`SHEN_KERNEL_DIR` still overrides where the kernel is loaded from: either a
+directory of `.kl` files or one holding `<version>/` subdirectories.
+
+To add the next kernel: append its line (version, release commit, archive
+SHA-256) to `kernel/VERSIONS`, run `scripts/sync-kernel.sh <version>` and
+`scripts/codegen-kernel-aot.sh`, add it to the two CI matrices, then diff its
+`klambda/` against the previous one and check every native override
+(`primitives.rs`), the `klcompile` special cases and `install_all` against
+what changed.
 
 Rustup users get the pinned toolchain from `rust-toolchain.toml`
 automatically; a Nix flake (`nix develop`) provides a dev shell.
@@ -69,7 +98,8 @@ The same Shen semantics run on tiers chosen for the workload:
 | **AOT overlay** | opt-in, per `.shen` file | Known `.shen` files are compiled to Rust offline (`scripts/codegen-shen-aot.sh`, same klcompile) and committed; after a normal load (all side effects live) the host swaps the loaded defuns for the native versions via a verified manifest (`Interp::install_overlay_if_match` — source hash + kernel digest, silent fallback on mismatch). **~3.1× over the VM, ~11.7× over the tree-walker on served authz workloads** (`benches/authz_served.rs`). |
 | **Cranelift JIT** | `--features jit`, `SHEN_RUST_JIT=1` | Experimental; native codegen for runtime closures. Wins on compute loops but was falsified for the type-checker's CPS continuations — kept gated/off. See `design/jit-productionization-plan.md`. |
 
-Every tier is differentially tested against the tree-walker and held at 154/0.
+Every tier is differentially tested against the tree-walker and held at zero
+kernel-test failures.
 
 **Memory**: `Value` is a word-sized `Copy` tagged `u64` over a non-moving
 mark-sweep GC heap. Collection is opt-in (`SHEN_RUST_GC=1`): the heap stays
@@ -137,7 +167,7 @@ crates/klcompile/           build-time KL → Rust AOT compiler for the kernel
 crates/shengen-rust/        Shen sequent-calc specs → Rust guard types (backpressure)
 bin/shen-rust/              the REPL / CLI (`--served`, `--kernel-tests`)
 examples/shen-cedar-authz/  Shen + Cedar integration (gate / verify / generate)
-kernel/                     vendored ShenOSKernel 43.4 (klambda, stlib, tests)
+kernel/                     vendored ShenOSKernels (klambda/<v>/, tests/<v>/, VERSIONS)
 specs/                      backpressure specs in Shen sequent-calculus syntax
 design/                     architecture + performance design notes
 scripts/                    gates.sh (CI), benches, cross-port + warm benchmarks
@@ -261,8 +291,9 @@ The suite is split into two distinct tiers, kept separate on purpose:
   | `library.rs` | booted-kernel stdlib functions (reverse/append/map/remove/element?/length/…) |
 
 - **Canonical kernel suite** — the `kernel-tests` gate (`scripts/kernel-tests.sh`).
-  This runs the VENDORED ShenOSKernel conformance suite (`kernel/tests/`,
-  154 tests) end to end through the binary and is NOT modified by the port.
+  This runs the selected kernel's VENDORED conformance suite
+  (`kernel/tests/<version>/`: `kerneltests.shen` and the regressions) end to
+  end through the binary and is NOT modified by the port.
   It is the conformance bar; the port-authored tier is the regression net
   around the parts the kernel suite doesn't reach (CLI, adversarial inputs,
   the VM path, I/O edges).

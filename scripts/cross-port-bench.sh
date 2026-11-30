@@ -11,7 +11,7 @@ cd "$(dirname "$0")/.."
 
 SHEN_RUST_BIN="target/release/shen-rust"
 SHEN_CL_BIN="../shen-cl/bin/sbcl/shen"
-KERNEL_TESTS_INPUT="kernel/tests"
+KERNEL_TESTS_INPUT="kernel/tests/${SHEN_KERNEL:-43.7}"
 
 if [ ! -x "$SHEN_RUST_BIN" ]; then
     echo "Building shen-rust release..."

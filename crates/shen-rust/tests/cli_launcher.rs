@@ -221,10 +221,11 @@ fn version_prints_and_exits_zero() {
     let o = run(&["--version"], None, TIMEOUT);
     assert_no_backtrace(&o, "--version");
     assert!(o.success, "--version exited nonzero:\n{}", o.combined);
-    // shen-rust reports the kernel version 43.4 in the version line.
+    // shen-rust reports the booted kernel version in the version line.
     assert!(
-        o.combined.contains("43.4"),
-        "expected a 43.4 version string, got:\n{}",
+        o.combined
+            .contains(shen_rust::interp::boot::COMPILED_KERNEL),
+        "expected the kernel version string, got:\n{}",
         o.combined
     );
 }
@@ -399,4 +400,34 @@ fn repl_survives_adversarial_session() {
     );
     // Sanity: stderr-only check that no panic slipped through either pipe.
     let _ = &o.stderr;
+}
+
+/// `SHEN_KERNEL=<v> shen-rust eval -e EXPR`.
+fn run_with_kernel(version: &str, expr: &str) -> std::process::Output {
+    Command::new(shen_rust_bin())
+        .args(["eval", "-e", expr])
+        .env("SHEN_KERNEL", version)
+        .stdin(Stdio::null())
+        .output()
+        .expect("spawn shen-rust")
+}
+
+#[test]
+fn shen_kernel_selects_every_vendored_kernel_at_run_time() {
+    for v in shen_rust::interp::boot::supported_kernels() {
+        let o = run_with_kernel(v, "(version)");
+        let stdout = String::from_utf8_lossy(&o.stdout);
+        assert!(o.status.success(), "SHEN_KERNEL={v}: {o:?}");
+        assert!(stdout.contains(v), "SHEN_KERNEL={v}: {stdout}");
+    }
+}
+
+#[test]
+fn unknown_shen_kernel_is_an_error_listing_the_supported_ones() {
+    let o = run_with_kernel("1.0", "(version)");
+    let stderr = String::from_utf8_lossy(&o.stderr);
+    assert!(!o.status.success(), "unknown kernel booted: {o:?}");
+    for v in shen_rust::interp::boot::supported_kernels() {
+        assert!(stderr.contains(v), "{v} missing from: {stderr}");
+    }
 }

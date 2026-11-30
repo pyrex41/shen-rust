@@ -12,4 +12,6 @@ name = "klcompile"
 path = "src/main.rs"
 
 [dependencies]
-shen-rust = { workspace = true }
+# Only the KL parser and symbol table. No default features, so that
+# `cargo build -p klcompile` does not need the AOT kernel it generates.
+shen-rust = { path = "../shen-rust", default-features = false }

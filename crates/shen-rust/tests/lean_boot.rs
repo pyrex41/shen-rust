@@ -1,5 +1,5 @@
 //! Regression: a lean boot (`boot_aot_slice`, no default features) must
-//! register `value/or` before `shen.initialise`. Kernel 43.4's initialiser
+//! register `value/or` before `shen.initialise`. The kernel's initialiser
 //! calls `bound?`, and klcompile lowers that to `value/or`.
 
 use shen_rust::interp::lean_fib;

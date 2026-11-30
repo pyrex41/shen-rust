@@ -2,8 +2,11 @@
 //! `shen.initialise`, then publish primitive arity / lambda-form on the
 //! kernel's property vector so `(fn NAME)` resolves correctly.
 //!
-//! The vendored kernel is the community ShenOSKernel 43.4
-//! (`Shen-Language/shen-sources`, tag `shen-43.4`). Its `.kl` files contain only `defun`s (no
+//! The vendored kernels are community ShenOSKernel releases
+//! (`Shen-Language/shen-sources`), one directory per version under
+//! `kernel/klambda/`, listed in `kernel/VERSIONS`. `SHEN_KERNEL` selects one
+//! at build time ([`COMPILED_KERNEL`]) and, for the on-disk boot, again at
+//! run time ([`selected_kernel`]). Their `.kl` files contain only `defun`s (no
 //! top-level effects), so load order is cosmetic; the fixed order below
 //! follows shen-scheme 0.50's `*shen-files*` so diagnostics line up.
 //! Initialisation is explicit: `init.kl` defines `shen.initialise`, which
@@ -21,7 +24,75 @@ use crate::interp::eval::Interp;
 use crate::kl::parser::parse_all;
 use crate::value::{Stream, Value};
 
-/// File names in boot order. Vendored under `kernel/klambda/`.
+/// The kernel this build was selected for (`SHEN_KERNEL` at build time,
+/// default the last entry of `kernel/VERSIONS`). The AOT kernel linked into
+/// the crate is this one.
+pub const COMPILED_KERNEL: &str = env!("SHEN_KERNEL_COMPILED");
+
+/// Every vendored kernel version, comma-separated, oldest first.
+const SUPPORTED_KERNELS: &str = env!("SHEN_KERNEL_SUPPORTED");
+
+/// Every vendored kernel version, oldest first.
+pub fn supported_kernels() -> impl Iterator<Item = &'static str> {
+    SUPPORTED_KERNELS.split(',')
+}
+
+/// The kernel the on-disk boot loads: the run-time `SHEN_KERNEL` variable,
+/// or [`COMPILED_KERNEL`] when it is unset or empty. An unlisted version is
+/// an error naming the supported ones.
+pub fn selected_kernel() -> ShenResult<String> {
+    match std::env::var("SHEN_KERNEL") {
+        Ok(v) if !v.is_empty() => check_kernel_version(&v).map(|()| v),
+        _ => Ok(COMPILED_KERNEL.to_string()),
+    }
+}
+
+fn check_kernel_version(version: &str) -> ShenResult<()> {
+    if supported_kernels().any(|v| v == version) {
+        Ok(())
+    } else {
+        Err(ShenError::new(format!(
+            "unknown SHEN_KERNEL={version:?}; supported kernels: {}",
+            supported_kernels().collect::<Vec<_>>().join(", ")
+        )))
+    }
+}
+
+macro_rules! embedded {
+    ($($file:literal),* $(,)?) => {
+        &[$(include_str!(concat!(env!("SHEN_KERNEL_SRC"), "/", $file))),*]
+    };
+}
+
+/// The [`COMPILED_KERNEL`] sources, embedded at compile time in boot order
+/// (the same files as [`KERNEL_FILES`]). For hosts with no filesystem
+/// access; unused, it is not linked.
+pub const EMBEDDED_KERNEL: &[&str] = embedded![
+    "toplevel.kl",
+    "core.kl",
+    "sys.kl",
+    "dict.kl",
+    "sequent.kl",
+    "yacc.kl",
+    "reader.kl",
+    "prolog.kl",
+    "track.kl",
+    "load.kl",
+    "writer.kl",
+    "macros.kl",
+    "declarations.kl",
+    "types.kl",
+    "t-star.kl",
+    "init.kl",
+    "stlib.kl",
+    "extension-features.kl",
+    "extension-expand-dynamic.kl",
+    "extension-launcher.kl",
+    "extension-programmable-pattern-matching.kl",
+    "extension-namespaces.kl",
+];
+
+/// File names in boot order. Vendored under `kernel/klambda/<version>/`.
 ///
 /// The kernel set and its order follow the community 43.1 release: the 16 kernel modules, the precompiled standard
 /// library (`stlib.kl`), then the extensions shen-scheme 0.50 bundles
@@ -123,23 +194,28 @@ const PRIMITIVE_METADATA: &[(&str, usize)] = &[
     ("fn", 1),
 ];
 
-/// Locate the vendored `kernel/klambda` directory. Search order:
-/// 1. `SHEN_KERNEL_DIR` env var.
-/// 2. Walk parents looking for `kernel/klambda/core.kl`.
+/// Locate the directory of the [`selected_kernel`]. Search order:
+/// 1. `SHEN_KERNEL_DIR` env var: its `<version>/` subdirectory if there is
+///    one, else the directory itself (whatever kernel it holds).
+/// 2. Walk parents looking for `kernel/klambda/<version>/core.kl`.
 /// 3. Walk parents of the executable's directory (so `shen-rust eval …`
 ///    works from any cwd — e.g. hosting Yggdrasil from its own repo).
 /// 4. CWD-relative candidates.
 pub fn find_kernel_dir() -> ShenResult<PathBuf> {
+    let version = selected_kernel()?;
     if let Ok(dir) = std::env::var("SHEN_KERNEL_DIR") {
-        let p = PathBuf::from(dir);
-        if p.join("core.kl").exists() {
-            return Ok(p);
+        let root = PathBuf::from(dir);
+        for p in [root.join(&version), root] {
+            if p.join("core.kl").exists() {
+                return Ok(p);
+            }
         }
     }
+    let vendored = |dir: &Path| -> PathBuf { dir.join("kernel").join("klambda").join(&version) };
     let cwd = std::env::current_dir().map_err(|e| ShenError::new(format!("getcwd: {e}")))?;
     let mut dir = cwd.clone();
     for _ in 0..12 {
-        let candidate = dir.join("kernel").join("klambda");
+        let candidate = vendored(&dir);
         if candidate.join("core.kl").exists() {
             return Ok(candidate);
         }
@@ -151,7 +227,7 @@ pub fn find_kernel_dir() -> ShenResult<PathBuf> {
         let mut dir = exe;
         dir.pop(); // strip the binary name
         for _ in 0..12 {
-            let candidate = dir.join("kernel").join("klambda");
+            let candidate = vendored(&dir);
             if candidate.join("core.kl").exists() {
                 return Ok(candidate);
             }
@@ -160,13 +236,22 @@ pub fn find_kernel_dir() -> ShenResult<PathBuf> {
             }
         }
     }
-    let last = cwd.join("kernel").join("klambda");
+    let last = vendored(&cwd);
     if last.join("core.kl").exists() {
         return Ok(last);
     }
-    Err(ShenError::new(
-        "could not locate kernel/klambda; set SHEN_KERNEL_DIR or run from the shen-rust root",
-    ))
+    Err(ShenError::new(format!(
+        "could not locate kernel/klambda/{version}; set SHEN_KERNEL_DIR or run from the shen-rust root"
+    )))
+}
+
+/// The `*version*` the booted kernel reports.
+pub fn booted_kernel_version(interp: &mut Interp) -> Option<String> {
+    let sym = interp.intern("*version*");
+    interp
+        .env
+        .get_global(sym)
+        .and_then(|v| v.as_str().map(str::to_string))
 }
 
 /// Full boot sequence. After this returns `Ok(())`, the interpreter is
@@ -206,8 +291,14 @@ pub fn boot_with_kernel(interp: &mut Interp, kernel_dir: &Path) -> ShenResult<()
     // debugging whether a bug is in the AOT codegen or the tree-walker.
     // The precompiled full kernel is a default feature. Shaken binaries
     // leave `kernel-aot` off and install their own slice instead.
+    //
+    // It is compiled from one kernel. When another one was loaded
+    // (`SHEN_KERNEL` / `SHEN_KERNEL_DIR` at run time) the AOT modules, and
+    // the tiers layered on them, stay out and the loaded defuns are
+    // interpreted.
+    let aot_matches = booted_kernel_version(interp).as_deref() == Some(COMPILED_KERNEL);
     #[cfg(feature = "kernel-aot")]
-    if std::env::var_os("SHEN_RUST_NO_AOT").is_none() {
+    if aot_matches && std::env::var_os("SHEN_RUST_NO_AOT").is_none() {
         crate::aot::kernel::install_all(interp);
     }
 
@@ -225,12 +316,17 @@ pub fn boot_with_kernel(interp: &mut Interp, kernel_dir: &Path) -> ShenResult<()
     // *and* the `SHEN_RUST_JIT` env var, so it's a no-op unless both are on.
     // See `design/jit-j1-handoff.md`.
     #[cfg(feature = "jit")]
-    crate::jit::install_jit(interp);
+    if aot_matches {
+        crate::jit::install_jit(interp);
+    }
 
     // L1 load-time typecheck memoization, off unless `SHEN_RUST_TC_CACHE`
     // is set. Installed last so its `load` / `shen.typecheck` wrappers
     // land over the AOT registrations above. See `interp::tc_cache`.
-    crate::interp::tc_cache::install_from_env(interp, kernel_dir);
+    // Its wrappers call the AOT `load` / `shen.typecheck` directly.
+    if aot_matches {
+        crate::interp::tc_cache::install_from_env(interp, kernel_dir);
+    }
 
     // Run the standard-library and extension initialisers over the fully
     // installed kernel (AOT + native overrides), so their `declare`s go
@@ -423,7 +519,7 @@ fn set_standard_streams(interp: &mut Interp) {
 /// `*porters*` identify this port.
 fn set_port_metadata(interp: &mut Interp) {
     let pairs: &[(&str, &str)] = &[
-        ("*version*", "43.4"),
+        ("*version*", COMPILED_KERNEL),
         ("*language*", "Rust"),
         ("*implementation*", "shen-rust"),
         // Port version tracks the workspace crate version so `(release)`,

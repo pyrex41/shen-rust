@@ -155,7 +155,10 @@ fn kernel_name_redefinition_wins_through_apply_direct() {
     let mut dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     dir.pop();
     dir.pop(); // workspace root
-    let dir = dir.join("kernel").join("klambda");
+    let dir = dir
+        .join("kernel")
+        .join("klambda")
+        .join(shen_rust::interp::boot::COMPILED_KERNEL);
     shen_rust::interp::boot::boot_with_kernel(&mut interp, &dir)
         .unwrap_or_else(|e| panic!("kernel boot failed: {e}"));
 
