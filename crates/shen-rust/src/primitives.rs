@@ -51,7 +51,7 @@ fn override_kernel(interp: &mut Interp, name: &str, arity: usize, f: DirectFn) {
 /// `value/or`, `<-address/or` and `<-vector/or` are the others. They are not
 /// ShenOSKernel functions. klcompile lowers `(trap-error (value …) …)`,
 /// `(trap-error (<-address …) …)` and `(trap-error (<-vector …) …)` to them.
-/// Kernel 43.4's `shen.initialise` calls `bound?`, and the AOT `bound?`
+/// The kernel's `shen.initialise` calls `bound?`, and the AOT `bound?`
 /// calls `value/or`. `symbol?` reaches `vector?`, which calls
 /// `<-address/or`. None of those names exist until we register them, so a
 /// lean image (`boot_aot_slice`, no default features) crashes at boot if
@@ -65,7 +65,7 @@ pub fn register_early_overrides(interp: &mut Interp) {
     // *property-vector*, same reason as hash. The natives implement the
     // Tarver S4x pointer-list layout (`shen.change-pointer-value`), so they
     // are only installed over a kernel of that lineage (e.g. a shaken slice
-    // of it). The community ShenOSKernel (43.4, vendored) stores properties
+    // of it). The community ShenOSKernel (every vendored version) stores properties
     // in a `shen.dict` (`dict.kl`) and keeps its own `put`/`get`/`unput`.
     if kernel_defines(interp, "shen.change-pointer-value") {
         override_kernel(interp, "put", 4, hot_put);
@@ -1124,7 +1124,7 @@ fn register_core(interp: &mut Interp) {
             args[0]
         ))),
     });
-    // ShenOSKernel 43.4 dispatches character I/O through these public
+    // ShenOSKernel dispatches character I/O through these public
     // functions. Our streams are byte-oriented, so report false and keep
     // the character operations callable with explicit unsupported errors.
     interp.register_native("char-stream?", 1, |_, _args| Ok(Value::bool(false)));

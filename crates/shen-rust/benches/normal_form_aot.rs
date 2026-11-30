@@ -110,7 +110,10 @@ fn run() -> i32 {
     };
 
     let mut interp = Interp::new();
-    let kernel = workspace_root().join("kernel").join("klambda");
+    let kernel = workspace_root()
+        .join("kernel")
+        .join("klambda")
+        .join(shen_rust::interp::boot::COMPILED_KERNEL);
     eprint!("normal-form bench booting kernel [{engine}]… ");
     if let Err(e) = boot_with_kernel(&mut interp, &kernel) {
         eprintln!("FAILED\n  {e}");
@@ -119,7 +122,10 @@ fn run() -> i32 {
     eprintln!("ready.");
     interp.register_native("y-or-n?", 1, |_, _| Ok(Value::bool(true)));
 
-    let tests_dir = workspace_root().join("kernel").join("tests");
+    let tests_dir = workspace_root()
+        .join("kernel")
+        .join("tests")
+        .join(shen_rust::interp::boot::COMPILED_KERNEL);
     std::env::set_current_dir(&tests_dir).expect("chdir kernel/tests");
     eval_src(&mut interp, "(load \"interpreter.shen\")");
 

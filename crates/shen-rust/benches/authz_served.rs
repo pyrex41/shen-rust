@@ -140,7 +140,10 @@ fn run() -> i32 {
 
     let mut interp = Interp::new();
     let root = workspace_root();
-    let kernel = root.join("kernel").join("klambda");
+    let kernel = root
+        .join("kernel")
+        .join("klambda")
+        .join(shen_rust::interp::boot::COMPILED_KERNEL);
     eprint!("authz-served bench booting kernel [{engine}]… ");
     if let Err(e) = boot_with_kernel(&mut interp, &kernel) {
         eprintln!("FAILED\n  {e}");

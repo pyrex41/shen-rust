@@ -26,6 +26,7 @@ fn kernel_klambda_dir() -> PathBuf {
     p.pop(); // workspace root
     p.push("kernel");
     p.push("klambda");
+    p.push(shen_rust::interp::boot::COMPILED_KERNEL);
     p
 }
 
@@ -255,7 +256,7 @@ fn stdlib_has_real_arities() {
     // the stdlib as pre-compiled KLambda defuns without registering their
     // arities, so functions like `filter` ended up with the "unknown" arity
     // -1. That broke `(fn filter)` and top-level `(filter ...)` ("fn: filter
-    // is undefined"). ShenOSKernel 43.4's `stlib.kl` ships `stlib.initialise`
+    // is undefined"). ShenOSKernel's `stlib.kl` ships `stlib.initialise`
     // (41.1+), which boot calls to install arities and lambda forms. See
     // kernel/klambda/PROVENANCE.md.
     let mut i = fresh_booted();

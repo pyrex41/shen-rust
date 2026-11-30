@@ -1,6 +1,8 @@
 //! AOT-compiled kernel.
 //!
-//! `klcompile` emits one module here per `.kl` file in `kernel/klambda/`.
+//! `klcompile` emits one module per `.kl` file in `kernel/klambda/<version>/`,
+//! into a directory per kernel version. Only the version selected at build
+//! time (`SHEN_KERNEL`, see `interp::boot::COMPILED_KERNEL`) is compiled in.
 //! Each module exposes `pub fn install(interp: &mut Interp)` which
 //! registers every defun in that file as a native function on `interp`,
 //! overriding the tree-walked version installed during kernel boot.
@@ -14,40 +16,28 @@
 
 use crate::interp::eval::Interp;
 
+// One generated directory per kernel in `kernel/VERSIONS` (`v43_4/`,
+// `v43_7/`); `build.rs` declares the one selected by `SHEN_KERNEL` as
+// `selected`.
+include!(concat!(env!("OUT_DIR"), "/kernel_aot_select.rs"));
+
 // `extension-type-annotations` is vendored + generated so the Gate 6 audit
 // stays exhaustive, but deliberately NOT called from `install_all` — it is
 // not part of the boot list in `interp::boot::KERNEL_FILES` (shen-scheme
 // 0.50 does not bundle it either).
-pub mod core;
-pub mod declarations;
-pub mod dict;
-pub mod extension_expand_dynamic;
-pub mod extension_features;
-pub mod extension_launcher;
-pub mod extension_namespaces;
-pub mod extension_programmable_pattern_matching;
-pub mod extension_type_annotations;
-pub mod init;
-pub mod load;
-pub mod macros;
-pub mod prolog;
-pub mod reader;
-pub mod sequent;
-pub mod stlib;
-pub mod sys;
-pub mod t_star;
-pub mod toplevel;
-pub mod track;
-pub mod types;
-pub mod writer;
-pub mod yacc;
+pub use selected::{
+    core, declarations, dict, extension_expand_dynamic, extension_features, extension_launcher,
+    extension_namespaces, extension_programmable_pattern_matching, extension_type_annotations,
+    init, load, macros, prolog, reader, sequent, stlib, sys, t_star, toplevel, track, types,
+    writer, yacc,
+};
 
 /// Register every AOT-compiled kernel function on `interp`. Call after
 /// `shen.initialise` and `register_all_metadata`, so these overwrite the
 /// tree-walked versions while leaving property-vector setup intact.
 ///
 /// Order mirrors `interp::boot::KERNEL_FILES` (shen-scheme 0.50's
-/// ShenOSKernel 43.4 file order, then the bundled extensions).
+/// ShenOSKernel file order, then the bundled extensions).
 /// `extension_type_annotations` is intentionally absent — see above.
 /// `core` must be called whenever `core.rs` exposes `pub fn install`
 /// (`core.kl` has ~60 defuns; Gate 6 rejects omitting it).

@@ -68,7 +68,10 @@ fn run() -> i32 {
 
     // chdir into kernel/tests so `(load "c-minus.shen")` resolves with a
     // bare relative path (same as the real kernel-tests driver).
-    let tests_dir = workspace_root().join("kernel").join("tests");
+    let tests_dir = workspace_root()
+        .join("kernel")
+        .join("tests")
+        .join(shen_rust::interp::boot::COMPILED_KERNEL);
     if let Err(e) = std::env::set_current_dir(&tests_dir) {
         eprintln!("chdir {}: {e}", tests_dir.display());
         return 1;

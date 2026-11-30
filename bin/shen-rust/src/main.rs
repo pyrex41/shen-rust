@@ -18,6 +18,18 @@ use shen_rust::value::Value;
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
+    // A run-time `SHEN_KERNEL` other than the built one works, but without
+    // the AOT kernel; say so rather than just being slow. An unknown value
+    // is reported by boot.
+    use shen_rust::interp::boot::{selected_kernel, COMPILED_KERNEL};
+    if let Ok(v) = selected_kernel() {
+        if v != COMPILED_KERNEL {
+            eprintln!(
+                "shen-rust: SHEN_KERNEL={v} differs from the compiled-in {COMPILED_KERNEL}; \
+                 running it interpreted (build with SHEN_KERNEL={v} for the AOT kernel)."
+            );
+        }
+    }
     // `--served`: the long-running / served entrypoint. Enables the bytecode
     // VM for the whole process. The VM is ~2.3× faster than the tree-walker
     // once its per-closure compile cost amortizes across a served session
@@ -333,7 +345,7 @@ fn run_aot_gen(rest: &[String]) -> ExitCode {
 }
 
 /// Boot the kernel, override `y-or-n?` to always answer yes, then run
-/// `kernel/tests/runme.shen` non-interactively. Returns a non-zero exit
+/// `kernel/tests/<version>/runme.shen`'s loads non-interactively. Returns a non-zero exit
 /// code if `(value test-harness.*failed*)` is positive at the end.
 fn run_kernel_tests() -> ExitCode {
     let mut interp = Interp::new();
@@ -354,8 +366,11 @@ fn run_kernel_tests() -> ExitCode {
     // chdir the process. `(load "runme.shen")` opens the file with a
     // bare relative path, so we need the process cwd to actually be in
     // kernel/tests/. Do the chdir at the host level.
-    if let Err(e) = std::env::set_current_dir("kernel/tests") {
-        eprintln!("kernel-tests: chdir kernel/tests: {e}");
+    // Each kernel has its own suite: run the booted one's.
+    let version = shen_rust::interp::boot::booted_kernel_version(&mut interp).unwrap_or_default();
+    let tests_dir = format!("kernel/tests/{version}");
+    if let Err(e) = std::env::set_current_dir(&tests_dir) {
+        eprintln!("kernel-tests: chdir {tests_dir}: {e}");
         return ExitCode::from(1);
     }
 
@@ -371,10 +386,19 @@ fn run_kernel_tests() -> ExitCode {
         // a no-op so the `*passed*`/`*failed*` counters survive.
         "",
         "(load \"kerneltests.shen\")",
+        // The rest of upstream runme.shen. These raise on failure.
+        "(load \"regressions/factoriser-cond.shen\")",
+        "(load \"regressions/long-forms.shen\")",
     ];
     for src in steps {
         if src.is_empty() {
             interp.register_native("reset", 0, |_, _args| Ok(Value::nil()));
+            continue;
+        }
+        // `long-forms.shen` arrived in 43.7.
+        if src.contains("long-forms")
+            && !std::path::Path::new("regressions/long-forms.shen").exists()
+        {
             continue;
         }
         match parse_one(src, &mut interp.symbols) {

@@ -1,13 +1,31 @@
 # Kernel provenance
 
+`kernel/klambda/<version>/` and `kernel/tests/<version>/` hold the releases
+listed in `kernel/VERSIONS`, byte-identical to their archives
+(`scripts/sync-kernel.sh --check`). `compiler.kl` in each directory is a
+pre-existing local Shen-CL backend retained as an explicit port extra; it is
+part of no archive and is not in the Rust boot list.
+
+## ShenOSKernel 43.7 (community `shen-sources`) — default
+
+- Release `shen-43.7` of upstream `Shen-Language/shen-sources`, commit
+  `7b1d1305a4acab575cffda344c6048b14b0e37c7`, tag object
+  `4112f674b3d22a962324564b512bfcc2f9ee90ae`.
+- Archive: `ShenOSKernel-43.7.tar.gz`, from
+  https://github.com/Shen-Language/shen-sources/releases/download/shen-43.7/ShenOSKernel-43.7.tar.gz
+- Archive SHA-256: `55911dd95b719aa0eaeff8fbd926fcbbb9cfafab04dc01f6e283750b9461e487`
+- Against 43.4, ignoring variable renaming: 34 defuns added, 1 removed
+  (`shen.x.namespaces.import-name`), 17 changed (dictionary bucket rule via
+  the new `shen.dict-index`, namespace export/import/shadow, one-pass
+  `let` / `do` macros, list patterns in custom patterns, stlib exports,
+  `read-data` / `eval-data`, `*version*`).
+
 ## ShenOSKernel 43.4 (community `shen-sources`)
 
-The release `.kl` files in this directory are ShenOSKernel 43.4, the
+The release `.kl` files in `43.4/` are ShenOSKernel 43.4, the
 `shen-43.4` release of upstream `Shen-Language/shen-sources` (commit
 `f34b307b490880eedcfe1f5e5d3cc24ca3d2602e`, tag object
-`40fd335893cf7caf4c3a285e122ea0de06696430`). `compiler.kl` is a pre-existing
-local Shen-CL backend retained as an explicit port extra; it is not part of the
-43.4 archive and is not in the Rust boot list.
+`40fd335893cf7caf4c3a285e122ea0de06696430`).
 
 - Archive: `ShenOSKernel-43.4.tar.gz`, from
   https://github.com/Shen-Language/shen-sources/releases/download/shen-43.4/ShenOSKernel-43.4.tar.gz

@@ -26,6 +26,7 @@ use std::path::PathBuf;
 
 use shen_rust::interp::boot::{
     boot, boot_from_kl_source, boot_with_kernel, eval_kl_source, run_post_aot_initialisers,
+    EMBEDDED_KERNEL,
 };
 use shen_rust::interp::eval::Interp;
 use shen_rust::value::Value;
@@ -34,40 +35,6 @@ use shen_rust::value::Value;
 pub struct ShenCtx {
     interp: Interp,
 }
-
-/// The Shen kernel `.kl` sources, embedded into the binary at compile time in
-/// shen-rust's boot order (must match `interp::boot::KERNEL_FILES`). Lets
-/// `shen_boot_embedded` bring up the kernel with **no filesystem access** —
-/// the iOS-friendly path (no bundled resources, no sandbox path juggling).
-/// See `kernel/klambda/PROVENANCE.md` for the ShenOSKernel 43.4 set.
-///
-/// The precompiled standard library (`stlib.kl`) is embedded too;
-/// `shen_boot_embedded` runs `stlib.initialise` and the extension
-/// initialisers after the boot, like the on-disk boot does.
-const KERNEL_PARTS: &[&str] = &[
-    include_str!("../../../kernel/klambda/toplevel.kl"),
-    include_str!("../../../kernel/klambda/core.kl"),
-    include_str!("../../../kernel/klambda/sys.kl"),
-    include_str!("../../../kernel/klambda/dict.kl"),
-    include_str!("../../../kernel/klambda/sequent.kl"),
-    include_str!("../../../kernel/klambda/yacc.kl"),
-    include_str!("../../../kernel/klambda/reader.kl"),
-    include_str!("../../../kernel/klambda/prolog.kl"),
-    include_str!("../../../kernel/klambda/track.kl"),
-    include_str!("../../../kernel/klambda/load.kl"),
-    include_str!("../../../kernel/klambda/writer.kl"),
-    include_str!("../../../kernel/klambda/macros.kl"),
-    include_str!("../../../kernel/klambda/declarations.kl"),
-    include_str!("../../../kernel/klambda/types.kl"),
-    include_str!("../../../kernel/klambda/t-star.kl"),
-    include_str!("../../../kernel/klambda/init.kl"),
-    include_str!("../../../kernel/klambda/stlib.kl"),
-    include_str!("../../../kernel/klambda/extension-features.kl"),
-    include_str!("../../../kernel/klambda/extension-expand-dynamic.kl"),
-    include_str!("../../../kernel/klambda/extension-launcher.kl"),
-    include_str!("../../../kernel/klambda/extension-programmable-pattern-matching.kl"),
-    include_str!("../../../kernel/klambda/extension-namespaces.kl"),
-];
 
 /// Boots a Shen kernel and returns an owning handle, or NULL on failure.
 ///
@@ -99,7 +66,8 @@ pub extern "C" fn shen_boot(kernel_dir: *const c_char) -> *mut ShenCtx {
 #[no_mangle]
 pub extern "C" fn shen_boot_embedded() -> *mut ShenCtx {
     let mut interp = Interp::new();
-    let src = KERNEL_PARTS.join("\n");
+    // The compiled-in kernel (`SHEN_KERNEL` at build time), sources and AOT.
+    let src = EMBEDDED_KERNEL.join("\n");
     let booted = boot_from_kl_source(&mut interp, &src, Some(shen_rust::aot::kernel::install_all))
         .and_then(|()| run_post_aot_initialisers(&mut interp));
     match booted {

@@ -1,7 +1,9 @@
 #!/bin/bash
 # Run the upstream Shen kernel test suite against shen-rust.
 # Boots the kernel, overrides y-or-n? to always answer yes, then loads
-# kernel/tests/runme.shen which in turn runs harness.shen + kerneltests.shen.
+# the selected kernel's suite (kernel/tests/<version>/: harness.shen,
+# kerneltests.shen and the regressions runme.shen loads). `SHEN_KERNEL`
+# picks the version.
 # Exits non-zero if *failed* > 0.
 #
 # Pass --debug to run the unoptimized dev profile instead (~50s vs ~3s): used

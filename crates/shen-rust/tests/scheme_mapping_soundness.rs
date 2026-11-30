@@ -19,6 +19,7 @@ fn kernel_klambda_dir() -> PathBuf {
     p.pop();
     p.push("kernel");
     p.push("klambda");
+    p.push(shen_rust::interp::boot::COMPILED_KERNEL);
     p
 }
 

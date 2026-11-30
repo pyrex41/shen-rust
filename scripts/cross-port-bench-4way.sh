@@ -21,7 +21,7 @@ CL_BIN="../shen-cl/bin/sbcl/shen"
 LUA_DIR="../shen-lua"
 
 cat > /tmp/cl-in.shen <<EOF
-(cd "$PWD/kernel/tests")
+(cd "$PWD/kernel/tests/${SHEN_KERNEL:-43.7}")
 (load "runme.shen")
 (cl.exit)
 EOF

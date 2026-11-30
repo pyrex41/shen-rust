@@ -17,7 +17,9 @@ fn kernel_dir() -> PathBuf {
     let mut p = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     p.pop();
     p.pop();
-    p.join("kernel").join("klambda")
+    p.join("kernel")
+        .join("klambda")
+        .join(shen_rust::interp::boot::COMPILED_KERNEL)
 }
 
 fn run(interp: &mut Interp, src: &str) {

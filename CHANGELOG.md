@@ -4,6 +4,29 @@ Notable changes to shen-rust. Earlier history is summarised in `STATUS.md`.
 
 ## Unreleased
 
+### Added
+
+- **ShenOSKernel 43.7, the new default; 43.4 stays supported.** The community
+  `Shen-Language/shen-sources` release `shen-43.7` (commit
+  `7b1d1305a4acab575cffda344c6048b14b0e37c7`), `ShenOSKernel-43.7.tar.gz`
+  SHA-256 `55911dd95b719aa0eaeff8fbd926fcbbb9cfafab04dc01f6e283750b9461e487`.
+- **`SHEN_KERNEL=<version>`** selects the kernel: at build time the AOT and
+  embedded kernel, at run time the sources booted from disk (interpreted when
+  it differs from the build). Supported versions are listed in
+  `kernel/VERSIONS`.
+- `scripts/sync-kernel.sh` vendors or checks the kernels by archive hash.
+- `yggdrasil-build` warns, and still builds, on a manifest `kernel-version`
+  it is not certified for.
+
+### Changed
+
+- Layout: `kernel/klambda/<version>/`, `kernel/tests/<version>/` and
+  `src/aot/kernel/v<version>/`.
+- `--kernel-tests` runs the booted kernel's suite, including its
+  `regressions/`.
+- `klcompile` depends on shen-rust without default features, so the AOT
+  kernel can be generated before it exists.
+
 ## 0.1.2 — 2026-11-11
 
 ### Fixed
