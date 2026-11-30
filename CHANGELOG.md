@@ -4,6 +4,8 @@ Notable changes to shen-rust. Earlier history is summarised in `STATUS.md`.
 
 ## Unreleased
 
+## 0.2.0 — 2026-11-30
+
 ### Added
 
 - **ShenOSKernel 43.7, the new default; 43.4 stays supported.** The community
