@@ -1,11 +1,5 @@
 {
   "baseline": "43.7",
-  "digest": "55911dd95b719aa0eaeff8fbd926fcbbb9cfafab04dc01f6e283750b9461e487",
-  "stage": [
-    "python3",
-    "-B",
-    "port/bifrost/stage.py"
-  ],
   "build": [
     "sh",
     "-ec",
@@ -16,14 +10,22 @@
     "scripts/kernel-tests.sh",
     "--debug"
   ],
-  "probe": [
-    "target/debug/shen-rust",
-    "script"
-  ],
+  "digest": "55911dd95b719aa0eaeff8fbd926fcbbb9cfafab04dc01f6e283750b9461e487",
   "paths": [
     "kernel/VERSIONS",
     "kernel/klambda",
     "kernel/tests",
-    "crates/shen-rust/src/aot/kernel"
+    "crates/shen-rust/src/aot/kernel",
+    "bifrost-upgrade.json"
+  ],
+  "probe": [
+    "target/debug/shen-rust",
+    "script"
+  ],
+  "rolling": true,
+  "stage": [
+    "python3",
+    "-B",
+    "port/bifrost/stage.py"
   ]
 }
