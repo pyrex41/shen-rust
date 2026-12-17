@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "shen-rust",
+  "groups": [
+    {
+      "source": "sources",
+      "files": [
+        "sys.shen"
+      ],
+      "layers": [
+        "port/bifrost"
+      ],
+      "only_changed": true
+    }
+  ]
+}
