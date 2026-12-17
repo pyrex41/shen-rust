@@ -4,6 +4,11 @@ Notable changes to shen-rust. Earlier history is summarised in `STATUS.md`.
 
 ## Unreleased
 
+## 0.2.2
+
+- Bifrost 0.12 can now stage a verified Shen kernel in a disposable clone, build and certify it, and run the port’s composed runtime probe. Successful upgrades advance the review baseline. Rechecking an installed release requires a clean diff. Use shen-compose 0.4.0. This release preserves the current kernel selection.
+- Reject upstream compiler.kl collisions and discover vendored kernels in CI.
+
 ## 0.2.1
 
 - Adds an optional Bifrost kernel composition profile with port-specific upgrade checks. Use Bifrost v0.11.0 and shen-compose 0.4.0. Kernel defaults and supported versions are unchanged. Reference checks do not certify native 43.9 support.
