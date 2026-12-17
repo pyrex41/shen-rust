@@ -38,6 +38,10 @@ for v in "${versions[@]}"; do
     mkdir "$work/$v"
     tar -xzf "$work/$name.tar.gz" -C "$work/$v"
     src="$work/$v/$name"
+    if [ -e "$src/klambda/compiler.kl" ]; then
+        echo "sync-kernel: upstream compiler.kl conflicts with the port fixture for $v" >&2
+        exit 1
+    fi
     if [ $check -eq 1 ]; then
         diff -r -x compiler.kl "$src/klambda" "kernel/klambda/$v" || status=1
         diff -r "$src/tests" "kernel/tests/$v" || status=1
